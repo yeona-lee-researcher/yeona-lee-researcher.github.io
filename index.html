@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Home · Yeon Elina Lee</title>
   <link rel="stylesheet" href="/assets/style.css?v=eden-signature-20261125">
-  <link rel="stylesheet" href="/assets/personal.css?v=eden-download-20261125">
+  <link rel="stylesheet" href="/assets/personal.css?v=portraits-20261217">
   <meta name="description" content="Yeon Elina Lee — AI and ML systems engineer and current Research Assistant in the DECIDE Lab, Department of Medicine, at the University of Chicago.">
   <link rel="icon" href="/favicon.ico?v=eden-20261125" sizes="any">
   <link rel="icon" href="/assets/img/eden-icon-32.png?v=eden-20261125" type="image/png" sizes="32x32">
@@ -69,10 +69,17 @@
         <a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer">Scholar</a>
       </div>
     </div>
-    <figure class="personal-portrait">
-      <img src="/assets/img/elina-main-2026.png"
-           alt="Yeon Elina Lee smiling in a white blouse"
-           width="1342" height="925" fetchpriority="high" decoding="async">
+    <figure class="personal-portrait" aria-label="Portraits of Yeon Elina Lee">
+      <div aria-live="polite" aria-atomic="true">
+        <img src="/assets/img/profile.jpg?v=4f656921"
+             alt="Yeon Elina Lee in a white blouse, facing the camera"
+             width="1095" height="1003" fetchpriority="high" decoding="async">
+        <img src="/assets/img/elina-main-2026.png" aria-hidden="true"
+             alt="Yeon Elina Lee smiling with one hand by her hair"
+             width="1342" height="925" fetchpriority="low" decoding="async">
+      </div>
+      <button type="button" class="portrait-arrow" data-step="-1" aria-label="Previous portrait" hidden></button>
+      <button type="button" class="portrait-arrow" data-step="1" aria-label="Next portrait" hidden></button>
     </figure>
   </section>
 
@@ -372,7 +379,7 @@
   <div class="footer">© 2026 Yeon Elina Lee · Hosted on GitHub Pages</div>
 </main>
 
-<script src="/assets/main.js"></script>
+<script src="/assets/main.js?v=portraits-20261217"></script>
 </body>
 </html>
 
