@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-ko="중간고사 개념 다시 풀기 · Elina Lee">중간고사 개념 다시 풀기 · Elina Lee</title>
+  <meta name="description" content="Elina Lee, University of Chicago. Machine learning for semiconductor manufacturing, clinical prediction and collective reasoning.">
+  <link rel="icon" href="/assets/img/eden-icon-32.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/eden-icon-180.png">
+  <script>
+    // Reserve the first drawing for the first visit in this tab. Default to visible ink.
+    try {
+      if (!sessionStorage.getItem('elina-ink-seen') && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        document.documentElement.classList.add('ink-pending');
+      }
+    } catch { /* Storage unavailable. Hover remains available. */ }
+  </script>
+  <link rel="preload" as="image" href="/assets/img/elina-yeon-lee.png">
+  <link rel="stylesheet" href="/assets/archive.css?v=20261223-flow3">
+  <script src="/assets/archive.js?v=20261223-flow3" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main" data-ko="본문으로 이동">Skip to content</a>
+  <header class="mast shell">
+    <a class="signature" href="/" aria-label="Elina Yeon Lee home" data-ko-label="Elina Yeon Lee 홈">
+      <svg viewBox="0 145 2172 468" width="2172" height="468" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="ink-density" color-interpolation-filters="sRGB">
+            <feBlend in="SourceGraphic" in2="SourceGraphic" mode="multiply"/>
+          </filter>
+          <mask id="ink-trail" maskUnits="userSpaceOnUse" x="0" y="145" width="2172" height="468">
+            <g stroke="white" fill="none" stroke-width="36" stroke-linejoin="round" stroke-linecap="round">
+          <path class="pen-path" pathLength="1" style="--start:0ms;--time:619ms" d="M31 427 C35 385 117 330 236 306 C300 294 368 281 413 242 C450 211 440 189 402 206 C349 230 287 318 350 329 C303 327 188 396 194 459 C199 521 295 497 421 376 C474 327 574 224 555 210 C535 190 435 324 416 393 C397 465 478 430 544 354 C508 393 501 451 575 390 C598 371 636 327 622 366 L596 416 C617 387 684 326 674 368 C665 405 665 433 747 370 C769 344 793 334 798 350 C796 334 769 345 749 370 C702 432 785 400 809 344 C773 397 794 458 892 363"/>
+          <path class="pen-path" pathLength="1" style="--start:655ms;--time:38ms" d="M572 306 L578 301"/>
+          <path class="pen-path" pathLength="1" style="--start:729ms;--time:549ms" d="M933 313 C891 309 910 243 996 207 C1075 174 1081 191 1047 241 C928 418 988 429 1166 249 C1226 188 1184 194 1139 277 C1108 327 1085 386 1065 425 C1022 528 955 588 929 568 C899 538 970 452 1065 425 C1139 404 1207 377 1205 351 C1202 323 1131 387 1163 413 C1190 434 1258 373 1274 357 Q1286 350 1297 348 C1266 354 1236 414 1267 411 C1287 408 1315 377 1312 357 C1309 333 1278 365 1314 372 C1334 377 1370 359 1390 346 C1404 340 1365 398 1360 414 C1379 385 1442 330 1436 363 C1412 450 1483 412 1534 363"/>
+          <path class="pen-path" pathLength="1" style="--start:1314ms;--time:386ms" d="M1621 324 C1652 311 1734 321 1814 243 C1856 201 1842 171 1809 206 C1746 269 1683 419 1594 478 C1533 521 1513 461 1565 429 C1643 380 1703 501 1824 390 C1898 362 1883 321 1847 359 C1783 427 1859 449 1929 389 C2005 365 1983 318 1947 362 C1856 463 2071 427 2141 358"/>
+            </g>
+          </mask>
+        </defs>
+        <image href="/assets/img/elina-yeon-lee.png" width="2172" height="724" filter="url(#ink-density)"/>
+      </svg>
+    </a>
+    <nav class="nav" aria-label="Main navigation" data-ko-label="주요 메뉴"><a href="/work/" data-ko="경력">Work</a>
+<a href="/projects/" data-ko="프로젝트">Projects</a>
+<a href="/research/" data-ko="연구">Research</a>
+<a href="/course-notes/" aria-current="page" data-ko="수업 노트">Course Notes</a>
+<a href="/about/" data-ko="소개">About</a>
+</nav>
+    <button type="button" class="lang" id="lang" lang="ko" hidden>한국어</button>
+  </header>
+  <main class="shell" id="main">
+<article class="reading-page">
+  <div class="reading-head"><a href="/course-notes/foundations/#flow"><span data-ko="인공지능의 기초">Foundations of AI</span></a><span>·</span><a href="/course-notes/foundations/#walkthroughs"><span data-ko="전체 해설">All walkthroughs</span></a></div>
+  <h1 lang="ko">중간고사 개념 다시 풀기</h1>
+  
+  <div class="reading-relation"><span data-ko="한국어 상세 해설">Full text in Korean</span><span>·</span><a href="/course-notes/foundations/#midterm"><span data-ko="한영 개념과 연습 문제">Bilingual lesson &amp; practice</span></a></div>
+  <div class="book-grid"><aside class="chapters"><div class="read-progress"><span data-ko="이 장의 목차">In this chapter</span><button type="button" aria-pressed="false" id="open-work"><span data-ko="풀이 모두 열기">Expand all</span></button></div>
+  <nav aria-label="On this page" data-ko-label="이 장의 목차"><a lang="ko" href="#q1">1. 팽이가 얼마나 오래 돌까?</a><a lang="ko" href="#q2">2. 종이비행기는 어느 각도에서 가장 멀리 날까?</a><a lang="ko" href="#q3">3. 나무 세 그루가 투표하면 더 잘 맞힐까?</a></nav>
+  </aside><div class="read-prose" lang="ko"><h2 id="q1">1. 팽이가 얼마나 오래 돌까?</h2>
+<p>과학 동아리에서 똑같은 팽이를 같은 바닥에 네 번 돌렸어. 멈출 때까지 걸린 시간은 <strong>4초, 6초, 8초, 14초</strong>였어. 다음 차례에 친구가 두 가지를 물어봐. “몇 초쯤 돌 것 같아?” 그리고 “7초 뒤에도 돌고 있을까?”</p>
+<p>첫 질문에는 시간으로, 두 번째 질문에는 확률로 답해 보자. 앞으로 실제로 얼마나 돌지 아직 몰라서 그 시간을 대문자 T로 쓰고, 이미 잰 시간 하나를 소문자 t로 쓸게.</p>
+
+<h3 id="q1-a">평균이 8초면 7초는 무조건 넘길까?</h3>
+<p>네 번의 기록을 모두 대표할 숫자 하나를 골라 보자. 예측이 실제와 3초 다르면 벌점은 3² = 9점이야. 이 방식으로 평균 벌점을 가장 작게 하는 숫자는 얼마일까?</p>
+<details class="solution"><summary>시간을 맞히는 계산과 확률을 세는 계산</summary>
+<div class="solution-content">
+<p><strong>먼저 평균을 내자.</strong> 네 시간을 더하면 32초야. 4로 나누면 8초지. 8초라고 했을 때 실제 시간에서 예상을 빼면 −4, −2, 0, 6이 남아. 이 네 수의 합은 0이야.</p>
+<p><strong>이제 8초에서 조금 옮겨 보자.</strong> 8보다 d초 더 길게 예측하면 각 차이에서 d를 빼야 해. 첫 기록의 새 벌점은 (−4 − d)² = 16 + 8d + d²이 돼. 네 벌점을 더하면 d에 곱해진 수들이 8 + 4 + 0 − 12 = 0으로 사라져.</p>
+<math display="block"><mrow><mfrac><mrow><mn>56</mn><mo>+</mo><mn>4</mn><msup><mi>d</mi><mn>2</mn></msup></mrow><mn>4</mn></mfrac><mo>=</mo><mn>14</mn><mo>+</mo><msup><mi>d</mi><mn>2</mn></msup></mrow></math>
+<p>d²은 음수가 될 수 없으니까 d = 0일 때가 가장 좋아. 그래서 8초를 고른 거야. 그런데 7초 넘게 돈 날은 8초와 14초, 두 번뿐이야. 관찰한 비율은 2/4이야. 아주 길었던 한 번이 평균을 높일 수 있어.</p>
+<p><strong>확인해 보기.</strong> 매번 8초씩 도는 다른 팽이가 있다면 평균은 같아. 그 팽이는 네 번 모두 7초를 넘겨. 평균만 알면 두 팽이를 구별할 수 있을까?</p>
+</div></details>
+
+<h3 id="q1-b">서로 다른 시간에 대한 확률은 어떻게 구할까?</h3>
+<p>친구가 7초 대신 11초를 묻는다면 어떨까? 매번 새로운 기준에 맞춰 답할 수 있도록 시간 전체의 분포를 하나 가정해 보자.</p>
+<details class="solution"><summary>지수분포로 7초와 11초를 비교하기</summary>
+<div class="solution-content">
+<p>연습용으로 <strong>지수분포</strong>를 써 볼게. 아직 돌고 있는 팽이가 다음 1초를 버틸 확률이 지금까지 돈 시간과 상관없이 같다고 가정해. 실제 팽이는 느려지면서 곧 멈추기 쉬워질 수 있어. 이 가정이 맞는지는 새 기록으로 살펴봐야 해.</p>
+<p>평균 시간을 m초라고 쓰자. 지수분포에서 s초가 지나도 돌고 있을 확률을 생존확률이라고 불러. 아래에서 e는 약 2.718인 수야.</p>
+<math display="block"><mrow><mi>P</mi><mo>(</mo><mi>T</mi><mo>&gt;</mo><mi>s</mi><mo>)</mo><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>s</mi><mo>/</mo><mi>m</mi></mrow></msup></mrow></math>
+<p>m에 8을 넣고 계산기의 exp 버튼을 써 봐. 7초라면 exp(−7/8) ≈ 0.417, 11초라면 exp(−11/8) ≈ 0.253이야. 11초를 넘긴 팽이는 반드시 7초도 넘겼을 테니 확률이 더 작은 게 자연스러워.</p>
+<p>네 기록에서 센 0.5와 식이 알려 준 0.417이 달라도 돼. 앞의 값은 네 번 중 성공 비율이고, 뒤의 값은 네 기록의 평균과 분포 가정을 함께 써서 얻은 추정치야.</p>
+</div></details>
+
+<h3 id="q1-c">분포를 정한 뒤에도 왜 8을 쓸까?</h3>
+<p>평균으로 5초와 8초를 제안한 두 친구가 있어. 지금까지 본 기록을 어느 쪽이 더 잘 설명하는지 <strong>우도</strong>로 비교해 보자.</p>
+<details class="solution"><summary>밀도를 곱하고 로그를 취한 뒤 최솟값 찾기</summary>
+<div class="solution-content">
+<p>시간을 아주 잘게 잴 때는 딱 한 시각에 멈출 확률 대신, 그 근처에 기록이 얼마나 빽빽하게 모이는지 나타내는 <strong>밀도</strong>를 써. 평균 m인 지수분포에서 t초의 밀도는 exp(−t/m) ÷ m이야.</p>
+<p>네 번을 서로 독립이라고 가정하면 이 밀도 네 개를 곱해서 우도를 구해. 곱셈에 자연로그 ln을 취하면 덧셈으로 바뀌어. 앞에 마이너스까지 붙이면 우도가 클수록 벌점이 작아져. 한 번의 벌점은 ln m + t/m이야.</p>
+<p>네 벌점의 평균을 내면 t 자리에는 네 시간의 평균 8이 들어가. 아래 L은 그 평균 벌점이고, L′은 m을 살짝 키울 때 벌점이 변하는 방향과 속도를 알려 줘.</p>
+<math display="block"><mrow><mi>L</mi><mo>(</mo><mi>m</mi><mo>)</mo><mo>=</mo><mi>ln</mi><mi>m</mi><mo>+</mo><mfrac><mn>8</mn><mi>m</mi></mfrac></mrow></math>
+<math display="block"><mrow><msup><mi>L</mi><mo>′</mo></msup><mo>(</mo><mi>m</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mi>m</mi></mfrac><mo>−</mo><mfrac><mn>8</mn><msup><mi>m</mi><mn>2</mn></msup></mfrac><mo>=</mo><mfrac><mrow><mi>m</mi><mo>−</mo><mn>8</mn></mrow><msup><mi>m</mi><mn>2</mn></msup></mfrac></mrow></math>
+<p>분모는 늘 양수야. m이 5라면 기울기가 음수라서 m을 늘리면 벌점이 내려가. 8을 넘기면 양수라서 오히려 올라가. 따라서 8에서 가장 낮아져. 앞에서는 제곱오차로, 여기서는 지수분포의 우도로 같은 답을 얻었어.</p>
+</div></details>
+
+<h3 id="q1-d">기록을 한 번에 하나씩 읽어도 배울 수 있을까?</h3>
+<p>기록이 아주 많아졌다고 하자. 현재 평균 예측은 8초야. 무작위로 한 줄을 뽑았더니 14초였어. 그 한 줄만 보고 예측을 어떻게 바꿀까?</p>
+<details class="solution"><summary>양수인 평균을 유지하며 한 걸음 움직이기</summary>
+<div class="solution-content">
+<p>시간은 양수여야 해. 그래서 모델이 만든 숫자 z를 그대로 쓰기 전에 m = exp(z)로 바꿔. z가 음수여도 m은 양수야. 아까 한 줄의 벌점 ln m + t/m에 대입하면 z + t exp(−z)가 돼.</p>
+<p>z를 미분하면 1, exp(−z)를 미분하면 −exp(−z)야. 뒤의 마이너스는 괄호 속 −z를 미분해서 생겨. 그래서 한 줄의 기울기는 1 − t/m이야.</p>
+<math display="block"><mrow><mn>1</mn><mo>−</mo><mfrac><mn>14</mn><mn>8</mn></mfrac><mo>=</mo><mo>−</mo><mn>0.75</mn></mrow></math>
+<p>학습률을 0.2로 정하면 z에서 0.2 × (−0.75)를 빼. 결국 z가 0.15 커져. 바뀐 시간은 8 × exp(0.15) ≈ 9.29초야. z에 0.15를 더했기 때문에 시간 쪽에서는 곱셈이 돼.</p>
+<p><strong>검산.</strong> 네 줄 각각의 기울기는 0.5, 0.25, 0, −0.75야. 평균은 0이지. 한 줄씩 같은 확률로 뽑으면 지금 위치에서 기울기의 기댓값은 전체 기울기와 같아. 그래도 매번 뽑는 줄에 따라 예측은 흔들려. 이게 확률적 경사하강법에서 말하는 무작위성이야.</p>
+</div></details>
+
+<h3 id="q1-e">성공할 확률이 절반보다 작아도 도전할까?</h3>
+<p>7초를 넘기면 별 3개를 얻고, 7초 이내에 멈추면 2개를 잃어. 도전하지 않으면 별은 그대로야. 별의 평균 개수를 최대한 늘리는 게 목표라면 어떤 선택을 할까?</p>
+<details class="solution"><summary>성공과 실패의 값을 함께 계산하기</summary>
+<div class="solution-content">
+<p>성공 확률을 p라고 두면 실패 확률은 1 − p야. 성공으로 얻는 별에 성공 확률을 곱하고, 실패로 잃는 별에도 실패 확률을 곱해 빼자.</p>
+<math display="block"><mrow><mn>3</mn><mi>p</mi><mo>−</mo><mn>2</mn><mo>(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>)</mo><mo>=</mo><mn>5</mn><mi>p</mi><mo>−</mo><mn>2</mn></mrow></math>
+<p>도전하지 않을 때의 변화량 0보다 크려면 p가 2/5, 즉 0.4보다 커야 해. 추정한 확률을 쓰면 평균 이득은 약 0.084개라서 도전하는 쪽이 조금 앞서. 다만 관측이 네 번뿐이고 기준선과도 아주 가까워. 추정치가 0.38로 달라지면 평균 이득이 −0.1개가 되어 선택이 바뀌어.</p>
+</div></details>
+
+<h2 id="q2">2. 종이비행기는 어느 각도에서 가장 멀리 날까?</h2>
+<p>종이비행기의 기준 발사 각도를 하나 정했어. 그 각도보다 2도 낮게, 똑같이, 2도 높게 던질 때 날아간 거리는 차례대로 <strong>5m, 9m, 5m</strong>였어. 기준 각도와의 차이를 x라고 하면 입력은 −2, 0, 2야.</p>
+
+<h3 id="q2-a">직선이 놓치는 모양을 어떻게 나타낼까?</h3>
+<p>각도가 1도 커질 때마다 거리가 일정하게 변하는 직선 하나로 세 기록을 다 맞힐 수 있을까?</p>
+<details class="solution"><summary>입력에 새로운 칸을 만들어 보기</summary>
+<div class="solution-content">
+<p>왼쪽 끝에서 가운데로 오면 2도 동안 4m 늘었어. 한 도에 2m씩이야. 가운데에서 오른쪽 끝으로 가면 같은 2도 동안 4m 줄어. 직선은 기울기가 하나뿐이어서 두 방향을 동시에 표현하기 어려워.</p>
+<p>양쪽 끝에서 똑같은 수가 나오도록 <strong>φ(x) = (x/2)²</strong>이라는 새 칸을 만들자. φ는 입력을 바꾸는 규칙에 붙인 이름이야. −2를 넣으면 (−1)² = 1, 0을 넣으면 0, 2를 넣으면 1이야.</p>
+<p>이번에는 가운데 예상 거리를 9m로 고정하고, 양 끝에서 몇 m를 줄일지 w 하나만 배우자.</p>
+<math display="block"><mrow><mover><mi>y</mi><mo>^</mo></mover><mo>=</mo><mn>9</mn><mo>−</mo><mi>w</mi><mi>φ</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>
+<p>w를 4로 잡으면 9 − 4, 9 − 0, 9 − 4가 되어 세 기록이 딱 맞아. x에 대해서는 휘어진 모양이지만 배우는 숫자 w는 한 번만 곱해져. 이렇게 변환한 특징을 쓰면 선형 모델로도 곡선을 그릴 수 있어.</p>
+</div></details>
+
+<h3 id="q2-b">세 기록을 다 맞히는 게 꼭 좋을까?</h3>
+<p>양 끝을 던질 때 맞바람이 불어 거리가 짧아졌을 수도 있어. 곡선이 너무 많이 휘면 추가 벌점을 주기로 했어. 세 제곱오차의 <strong>합</strong>에 2w²을 더하면 어느 w가 이길까?</p>
+<details class="solution"><summary>릿지 정규화가 계수를 줄이는 과정을 한 줄씩 풀기</summary>
+<div class="solution-content">
+<p>가운데 예측은 늘 9라서 오차가 0이야. 양 끝에서는 예상 거리 9 − w에서 실제 거리 5를 빼면 4 − w가 남아. 두 끝에 같은 오차가 있으니 제곱한 뒤 두 배로 해.</p>
+<math display="block"><mrow><mi>J</mi><mo>(</mo><mi>w</mi><mo>)</mo><mo>=</mo><mn>2</mn><msup><mrow><mo>(</mo><mn>4</mn><mo>−</mo><mi>w</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mn>2</mn><msup><mi>w</mi><mn>2</mn></msup></mrow></math>
+<p>앞부분은 32 − 16w + 2w²이야. 뒤의 2w²을 더하면 4w² − 16w + 32가 돼. 여기서 4(w − 2)²을 펼치면 4w² − 16w + 16이므로, 16을 한 번 더 더하면 원래 식이야.</p>
+<math display="block"><mrow><mi>J</mi><mo>(</mo><mi>w</mi><mo>)</mo><mo>=</mo><mn>4</mn><msup><mrow><mo>(</mo><mi>w</mi><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mn>16</mn></mrow></math>
+<p>제곱이 0인 w = 2에서 가장 작아. 이제 양 끝의 예측은 7m야. 제곱오차 합 8과 추가 벌점 8을 합쳐 16점이지. 예전의 w = 4는 제곱오차가 0이지만 추가 벌점만 32점이야. 제곱한 계수에 벌점을 주는 이 방법을 릿지 정규화라고 불러.</p>
+<p>제곱오차 합을 평균으로 바꾼다면 전체 식을 3으로 나눠야 같은 답을 얻어. 오차 쪽만 3으로 나누면 추가 벌점이 상대적으로 세져.</p>
+</div></details>
+
+<h3 id="q2-c">특징이 많아지면 무엇을 확인해야 할까?</h3>
+<p>새 특징을 (x/2)² 대신 x²으로 바꾸거나, 무작위로 만든 특징을 여러 개 더 넣으면 같은 방식으로 비교할 수 있을까?</p>
+<details class="solution"><summary>단위의 영향과 새 기록에서의 성능 비교하기</summary>
+<div class="solution-content">
+<p>처음에 쓴 4 × (x/2)²은 1 × x²과 같아. 예상 거리는 그대로인데 계수는 4에서 1로 줄었지. 똑같은 2w²을 매기면 벌점은 32에서 2로 떨어져. 그래서 서로 다른 단위의 특징을 쓸 때는 훈련 자료로 각 열의 크기를 맞추고 같은 변환을 새 자료에 적용하는 일이 중요해.</p>
+<p>기준점을 임의로 하나 뽑아서 그 점부터 오른쪽으로 얼마나 멀어졌는지 새 칸에 써 볼 수도 있어. 예를 들어 기준점을 1로 잡아 보자. x가 1 이하면 0, 1보다 크면 x − 1을 적어. 기준점을 여럿 뽑아 고정하고 각 칸에 곱할 숫자만 배우면 무작위 특징을 쓰는 모델이 돼.</p>
+<p><strong>새 기록으로 비교해 보자.</strong> 따로 남긴 날에 x = 2로 던졌더니 8m를 날았어. w = 4의 예상은 5m라 벌점 9, w = 2의 예상은 7m라 벌점 1이야. 오늘은 덜 휘는 쪽이 이겼어. 다음 날에도 그럴지는 여러 번 더 던져 봐야 해. 이 비교를 보고 모델을 고른 순간, 이 기록은 검증에 쓴 자료가 돼.</p>
+</div></details>
+
+<h2 id="q3">3. 나무 세 그루가 투표하면 더 잘 맞힐까?</h2>
+<p>학교 정원에서 사진을 보고 꽃이 폈는지 맞히는 프로그램을 만들어 보자. 꽃잎 색과 잎 크기 같은 특징으로 질문을 하나씩 따라가다가 마지막에 ‘폈다’ 또는 ‘안 폈다’를 고르는 규칙을 결정 트리라고 해.</p>
+
+<h3 id="q3-a">틀리는 날이 서로 다르면 어떤 일이 생길까?</h3>
+<p>세 나무가 각각 네 번 중 한 번꼴로 틀린다고 하자. 세 표 중 두 표 이상을 받은 답을 채택하면 틀릴 확률이 얼마일까?</p>
+<details class="solution"><summary>세 나무의 실수가 서로 독립인 경우부터 세어 보기</summary>
+<div class="solution-content">
+<p>먼저 각 나무가 틀리는 사건들이 서로 독립이라고 가정하자. 다수결이 틀리려면 정확히 두 나무가 틀리거나 세 나무가 전부 틀려야 해.</p>
+<p>첫째와 둘째가 틀리고 셋째만 맞을 확률은 (1/4) × (1/4) × (3/4) = 3/64야. 혼자 맞히는 나무는 셋 중 하나니까 이런 경우의 확률은 3배인 9/64야. 모두 틀릴 확률은 (1/4)³ = 1/64이지.</p>
+<math display="block"><mrow><mfrac><mn>9</mn><mn>64</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>64</mn></mfrac><mo>=</mo><mfrac><mn>5</mn><mn>32</mn></mfrac><mo>≈</mo><mn>15.6</mn><mo>%</mo></mrow></math>
+<p>반대로 세 나무가 똑같은 어두운 사진에서만 틀린다면 투표해도 오류율은 25% 그대로야. 랜덤 포레스트는 같은 사진이 여러 번 뽑힐 수 있도록 학습 사진을 다시 뽑고, 갈림길마다 질문 후보로 쓸 특징 일부를 무작위로 뽑아 나무들이 조금씩 다르게 자라도록 해. 그래도 실수가 완전히 독립이 된다는 보장은 없어.</p>
+</div></details>
+
+<h3 id="q3-b">검증 사진에서 6장 틀렸다면 앞으로도 그럴까?</h3>
+<p>나무 세 개와 다수결 하나를 먼저 만들어 놓았어. 이 네 후보를 같은 환경에서 새로 뽑은 독립적인 사진 50장으로 비교했어. 가장 좋은 후보가 6장을 틀렸다면, 새 사진에서의 오류율은 어디까지 커질 수 있을까?</p>
+<details class="solution"><summary>관측한 오류율에 여유를 더하는 이유</summary>
+<div class="solution-content">
+<p>관측한 오류율은 6/50 = 0.12야. 진짜 오류율을 R, 검증 사진에서 구한 오류율을 R̂이라고 하자. 우연히 쉬운 사진이 많이 뽑히면 R̂이 R보다 작아질 수 있어. 그 차이가 ε보다 클 가능성을 제한하고 싶어. ε은 우리가 붙일 여유 폭이야.</p>
+<p>한 장마다 맞히면 0, 틀리면 1을 기록해. 이렇게 값의 범위가 정해진 독립 관측치의 평균에는 <strong>회프딩 부등식</strong>을 쓸 수 있어. 후보 하나를 미리 고정했다면 사진 n장에 대해 다음 식이 성립해.</p>
+<math display="block"><mrow><mi>P</mi><mo>(</mo><mi>R</mi><mo>−</mo><mover><mi>R</mi><mo>^</mo></mover><mo>&gt;</mo><mi>ε</mi><mo>)</mo><mo>≤</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>n</mi><msup><mi>ε</mi><mn>2</mn></msup></mrow></msup></mrow></math>
+<p>네 후보 가운데 하나라도 여유 폭을 넘길 확률은 네 확률을 모두 더한 값 이하여야 해. 겹치는 경우를 중복해서 세더라도 빠지는 경우는 없으니까. 이게 <strong>합집합 상한</strong>이야. 여기서는 후보끼리 독립일 필요가 없어.</p>
+<p>네 후보 중 하나라도 상한을 벗어날 확률을 0.08 이하로 두자. 후보 하나에는 0.08 ÷ 4 = 0.02씩 허용해. n = 50을 넣으면 exp(−100ε²) = 0.02가 돼. 양쪽에 자연로그를 취하면 −100ε² = −ln 50이 남아.</p>
+<math display="block"><mrow><mi>ε</mi><mo>=</mo><msqrt><mfrac><mrow><mi>ln</mi><mn>50</mn></mrow><mn>100</mn></mfrac></msqrt><mo>≈</mo><mn>0.198</mn></mrow></math>
+<p>선택한 후보의 상한은 0.12 + 0.198 ≈ 0.318이야. 31.8%는 새 사진에서 예상하는 오류율보다 훨씬 넉넉할 수 있어. 같은 방식으로 검증용 사진 묶음을 거듭 새로 뽑으면 적어도 92%의 경우에는 네 후보 모두의 실제 오류율이 각자의 상한 안에 들어온다는 뜻이야.</p>
+</div></details>
+
+<h3 id="q3-c">사진을 더 모을까, 후보를 더 만들까?</h3>
+<p>지금보다 여유 폭을 절반으로 줄이고 싶어. 같은 네 후보를 비교할 때 검증 사진을 두 배로 늘리면 충분할까? 사진을 본 뒤에 다수결 조합도 계속 바꿔 보면 어떨까?</p>
+<details class="solution"><summary>사진 수와 후보 수가 들어가는 자리를 찾아보기</summary>
+<div class="solution-content">
+<p>후보 수를 M, 상한을 벗어날 확률의 허용치를 δ라고 쓰자. 앞에서 계산한 0.02 자리에 δ/M을 넣고 똑같이 풀면 아래와 같아.</p>
+<math display="block"><mrow><mi>ε</mi><mo>=</mo><msqrt><mfrac><mrow><mi>ln</mi><mo>(</mo><mi>M</mi><mo>/</mo><mi>δ</mi><mo>)</mo></mrow><mrow><mn>2</mn><mi>n</mi></mrow></mfrac></msqrt></mrow></math>
+<p>n은 제곱근 안의 분모에 있어. 여유 폭을 절반으로 만들려면 제곱근 속이 1/4이 되어야 해. 사진을 50장에서 200장으로 늘려야 약 0.099가 돼. 후보를 늘리면 분자의 ln 값이 커져서 여유 폭은 다시 넓어져.</p>
+<p>나무가 많아도 처음부터 한 가지 투표 규칙만 정했다면 그 투표 결과는 후보 하나야. 반면 여러 조합의 검증 성적을 보고 가장 좋은 것을 고르면 찾아본 조합들을 고려해야 해. 검증 사진에 맞춰 새 규칙까지 계속 만든 뒤에 처음의 네 후보용 상한을 그대로 쓸 수는 없어.</p>
+<p><strong>마지막 확인.</strong> 훈련 사진으로 나무를 키우고, 검증 사진으로 투표 규칙을 정하자. 선택을 끝내면 처음부터 따로 둔 시험 사진에서 딱 한 번 성적을 재. 이때까지 시험 사진을 열어 보지 않아야 그 성적을 새 사진을 만났을 때의 실력으로 해석하기 좋아.</p>
+</div></details></div></div><nav class="next-read" aria-label="Continue reading" data-ko-label="다른 해설"><a href="/course-notes/foundations/hw-4/"><small><span data-ko="이전 해설">Previous</span></small><span lang="ko">HW4 · 관찰과 인과효과의 차이</span></a><a href="/course-notes/foundations/mock-01/"><small><span data-ko="다음 해설">Next</span></small><span lang="ko">모의고사 01 · 수명 예측에서 결정과 인과효과까지</span></a></nav></article>
+  </main>
+  <footer class="shell footer"><span>© 2026 Elina Lee</span>
+  <div class="links"><a href="mailto:elianalee@uchicago.edu">elianalee@uchicago.edu</a>
+<a href="#top" data-ko="맨 위로">Back to top</a></div>
+  </footer>
+</body>
+</html>
