@@ -17,8 +17,40 @@
     signature.addEventListener('animationend',e=>{
       if(e.animationName==='write-ink' && e.target.matches('.pen-path:last-child')) finish();
     });
-    motion.addEventListener?.('change',finish);
-    window.addEventListener('pagehide',finish);
+    const socials = document.querySelector('.socials');
+    const root = document.documentElement;
+    const clearIntro = () => {
+      root.classList.remove('ink-pending');
+      socials?.classList.remove('greeting');
+    };
+    const reset = () => { clearIntro(); finish() };
+    motion.addEventListener?.('change',reset);
+    window.addEventListener('pagehide',reset);
+    if (root.classList.contains('ink-pending')) {
+      const showIntro = () => {
+        if (!root.classList.contains('ink-pending')) return;
+        if (document.hidden) {
+          document.addEventListener('visibilitychange', showIntro, {once:true});
+          return;
+        }
+        try { sessionStorage.setItem('elina-ink-seen','1') } catch {}
+        root.classList.remove('ink-pending');
+        replay();
+        if (socials) {
+          socials.querySelectorAll('a').forEach((link,i) => {
+            link.style.setProperty('--delay',(160 + i*205) + 'ms');
+            link.addEventListener('pointerenter', () => link.classList.add('visited'),{once:true});
+          });
+          socials.classList.add('greeting');
+          setTimeout(clearIntro,1700);
+        }
+      };
+      // Start with the first stroke even on a cold image cache.
+      const pen = new Image();
+      pen.onload = showIntro;
+      pen.onerror = clearIntro;
+      pen.src = ink.getAttribute('href');
+    }
   }
   const key = 'elina-lee-language';
   const button = document.getElementById('lang');
@@ -74,13 +106,14 @@
   const picker = document.querySelector('.demo-picker');
   const tabs = picker ? [...picker.querySelectorAll('a')] : [];
   const panels = tabs.map(tab=>document.getElementById(tab.hash.slice(1)));
-  function showVideo(index) {
+  function showProject(index) {
     tabs.forEach((tab,i)=>{
       const selected=i===index;
       tab.tabIndex=selected ? 0 : -1;
       tab.setAttribute('aria-selected',String(selected));
       panels[i].hidden=!selected;
       const player=panels[i].querySelector('.player');
+      if (!player) return;
       const frame=player.querySelector('iframe');
       // Unmount the old player so it can't keep playing under a different title.
       if(!selected) frame?.remove();
@@ -88,7 +121,7 @@
     });
   }
   function choose(index){
-    showVideo(index);
+    showProject(index);
     history.replaceState(null,'',tabs[index].hash);
   }
   if(picker){
@@ -123,9 +156,9 @@
       return;
     }
     if(picker){
-      const i=panels.indexOf(target);
-      if(i!==-1 || !picker.querySelector('[aria-selected=true]'))showVideo(Math.max(i,0));
-      if(i!==-1){
+      const i=panels.indexOf(target?.closest(".demo-panel"));
+      if(i!==-1 || !picker.querySelector('[aria-selected=true]'))showProject(Math.max(i,0));
+      if(i!==-1 && panels[i]===target){
         const start=document.querySelector('.hero') ? document.getElementById('projects') : document.body;
         requestAnimationFrame(()=>start.scrollIntoView({block:'start',behavior:'instant'}));
       }
@@ -137,6 +170,44 @@
   }
   followLink();
   window.addEventListener('hashchange',followLink);
+})();
+;(() => {
+  let audio;
+  const frequencies = {above:740,center:494,below:330};
+  async function playTone(button, pitch) {
+    try {
+      audio ??= new (window.AudioContext || window.webkitAudioContext)();
+      if (audio.state !== 'running') await audio.resume();
+      const start=audio.currentTime;
+      for (const delay of [0,.27,.46,.59]) {
+        const osc=audio.createOscillator();
+        const gain=audio.createGain();
+        osc.frequency.value=frequencies[pitch];
+        const t=start+delay;
+        gain.gain.setValueAtTime(0,t);
+        gain.gain.linearRampToValueAtTime(.06,t+.012);
+        gain.gain.exponentialRampToValueAtTime(.0001,t+.10);
+        osc.connect(gain).connect(audio.destination);
+        osc.start(t);
+        osc.stop(t+.11);
+      }
+    } catch {
+      button.hidden=true;
+    }
+  }
+  for (const demo of document.querySelectorAll('.hci-example')) {
+    const picks=[...demo.querySelectorAll('[data-signal]')];
+    const play=demo.querySelector('.play-tone');
+    for(const pick of picks) pick.addEventListener('click',()=>{
+      picks.forEach(p=>p.setAttribute('aria-pressed',String(p===pick)));
+      demo.querySelectorAll('[data-display]').forEach(item=>
+        item.toggleAttribute('hidden',item.dataset.display!==pick.dataset.signal));
+    });
+    if (play) {
+      play.hidden=!(window.AudioContext||window.webkitAudioContext);
+      play.addEventListener('click',()=>playTone(play,picks.find(p=>p.matches('[aria-pressed=true]')).dataset.signal));
+    }
+  }
 })();
 
 ;(() => {
@@ -195,4 +266,51 @@
   sigma.addEventListener('input', drawTrip);
   window.addEventListener('languagechange', drawTrip);
   drawTrip();
+})();
+
+;(() => {
+  const toc=document.querySelector('.course-index');
+  if (!toc) return;
+  const topics=[...toc.querySelectorAll('a[href^="#"]')];
+  const pages=topics.map(a=>document.getElementById(a.hash.slice(1)));
+  const nav=document.createElement('nav');
+  nav.className='reading-nav';
+  pages.at(-1).after(nav);
+  let selected=0;
+  function updateNav(){
+    const ko=document.documentElement.lang==='ko';
+    nav.setAttribute('aria-label',ko?'노트 이동':'Note navigation');
+    nav.replaceChildren();
+    const add=(href,cls,label)=>{
+      const a=document.createElement('a');
+      a.href=href;
+      a.className=cls;
+      a.textContent=label;
+      nav.append(a);
+    };
+    const prev=topics[selected-1],next=topics[selected+1];
+    if (prev) add(prev.hash,'prev-note','← '+prev.textContent);
+    add('#contents','back-index',ko?'목차':'Index');
+    if (next) add(next.hash,'next-note',next.textContent+' →');
+  }
+  function selectNote(scroll) {
+    const index=topics.findIndex(a=>a.hash===location.hash);
+    if(index<0 && location.hash && nav.childElementCount) return;
+    selected=Math.max(index,0);
+    pages.forEach((page,i)=>{
+      page.hidden=i!==selected;
+      if(i===selected) topics[i].setAttribute('aria-current','location');
+      else topics[i].removeAttribute('aria-current');
+    });
+    updateNav();
+    if(index>=0 && scroll) {
+      const active=pages[index];
+      active.tabIndex=-1;
+      active.focus({preventScroll:true});
+      active.scrollIntoView({block:'start',behavior:'instant'});
+    }
+  }
+  selectNote(true);
+  window.addEventListener('hashchange',()=>selectNote(true));
+  window.addEventListener('languagechange',updateNav);
 })();

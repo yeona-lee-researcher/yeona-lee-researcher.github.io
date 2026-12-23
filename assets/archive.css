@@ -196,13 +196,32 @@ html[lang=ko] .demo-description :is(h2,h3){font-size:clamp(1.45rem,2vw,1.78rem);
 
 /* Affiliation marks and icon-only profile links */
 .socials {display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-left:-8px}
-.socials a {display:grid;place-items:center;width:39px;height:40px;color:#244a90;border-radius:50%;transition:color .16s,background-color .16s}
+.socials a {display:grid;place-items:center;position:relative;isolation:isolate;width:40px;height:40px;color:#244a90;border-radius:50%;transition:color .16s}
 .socials svg {display:block;pointer-events:none}
 .socials .email svg {width:24px;height:24px}
 .socials .linkedin svg {width:20px;height:20px}
 .socials .youtube svg {width:25px;height:25px}
 .socials .tistory svg {width:20px;height:20px}
-.socials a:hover,.socials a:focus-visible {background:#e9f1ff;color:var(--ink)}
+.socials a:hover,.socials a:focus-visible {color:var(--ink)}
+.socials a .ink-loop {
+ position:absolute;inset:-2px;z-index:-1;width:44px;height:44px;
+ stroke:#80a5ee;stroke-width:1.25;stroke-linecap:round;fill:#e8f1ff;
+ stroke-dasharray:1.02;opacity:0
+}
+.socials a:is(:hover,:focus-visible) .ink-loop {opacity:1}
+@media (prefers-reduced-motion:no-preference) {
+ @keyframes ink-ring {
+  from {stroke-dashoffset:1.02;fill-opacity:0;opacity:1}
+  to {stroke-dashoffset:0;fill-opacity:1;opacity:1}
+ }
+ @keyframes ink-greeting {
+  0% {stroke-dashoffset:1.02;fill-opacity:0;opacity:1}
+  55%,72% {stroke-dashoffset:0;fill-opacity:1;opacity:1}
+  100% {stroke-dashoffset:0;opacity:0}
+ }
+ .socials.greeting a:not(:hover,:focus-visible,.visited) .ink-loop {animation:ink-greeting .72s ease-out var(--delay)}
+ .socials a:is(:hover,:focus-visible) .ink-loop {animation:ink-ring .38s ease-out}
+}
 .socials .linkedin:hover {color:#0a66c2}
 .socials .youtube:hover {color:#c8131a}
 .socials .tistory:hover {color:#e74f17}
@@ -249,7 +268,11 @@ html[lang=ko] .demo-description :is(h2,h3){font-size:clamp(1.45rem,2vw,1.78rem);
 @media(max-width:450px) {.player {aspect-ratio:auto;height:224px}}
 .label span {text-wrap:balance}
 
-/* The original ink stays fully visible until a pointer or keyboard initiates a replay. */
+/* Keep the original wordmark visible outside the pen animation. */
+@keyframes pending-ink {from {visibility:hidden} to {visibility:visible}}
+@media (prefers-reduced-motion:no-preference) {
+ .ink-pending .signature:not(.writing) svg {animation:pending-ink 0s 2.6s backwards}
+}
 .signature {display:flex;align-items:center;min-height:44px;width:clamp(224px,20.5vw,274px);mix-blend-mode:multiply}
 .signature svg {display:block;width:100%;height:auto;pointer-events:none;filter:saturate(1.75) contrast(1.075)}
 @keyframes write-ink {
@@ -271,6 +294,44 @@ html[lang=ko] .demo-description :is(h2,h3){font-size:clamp(1.45rem,2vw,1.78rem);
  .signature {width:clamp(180px,51vw,234px)}
 }
 @media(max-width:360px){.nav {gap:5px}}
+
+/* HCI software and illustrative interaction diagrams */
+.hci-intro {display:flex;align-items:baseline;justify-content:space-between;gap:10px 22px;flex-wrap:wrap;margin:3px 0 24px}
+.hci-intro :is(h2,h3) {font-size:clamp(1.9rem,3.6vw,2.7rem)}
+.hci-intro a {font-size:.95rem}
+.hci-program summary {grid-template-columns:27% 1fr 26px}
+.hci-program .question {font-size:clamp(1.6rem,2.25vw,1.9rem);line-height:1.17;text-wrap:pretty}
+.hci-program[open] .question {color:var(--blue)}
+.program-body {display:grid;grid-template-columns:minmax(0,1.24fr) minmax(325px,1fr);gap:6%;margin:0 0 35px;align-items:center}
+.program-body p {line-height:1.76;max-width:57ch}
+.program-body .links {margin-top:17px;font-size:.93rem}
+.hci-example {background:#eff4fc;border-radius:5px;padding:19px 23px 15px}
+.signal-title,.signal-reading,.signal-picker {display:flex;align-items:center;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;color:var(--muted);font-size:.87rem}
+.signal-title b {font-size:1rem;color:var(--blue);font-weight:580}
+.hci-example svg {display:block;margin:8px auto;width:100%;max-width:400px;color:var(--blue);fill:currentColor}
+.hci-example .trace,.hci-example .route,.hci-example .ruler {fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.hci-example .route {stroke-width:2;stroke-dasharray:5 6}
+.hci-example .ruler {stroke:#c6d5ef;stroke-width:1}
+.signal-picker {flex-wrap:nowrap;border-bottom:1px solid #cad9ef;gap:0}
+.signal-picker button {min-height:42px;flex:1;border-bottom:2px solid transparent;margin-bottom:-1px;font-size:.93rem}
+.signal-picker :is([aria-pressed=true],button:hover) {border-color:var(--blue);color:var(--blue)}
+.signal-picker [aria-pressed=true] {font-weight:650}
+.signal-reading {margin-top:12px;min-height:26px}
+.play-tone {color:var(--blue);text-decoration:underline;text-underline-offset:3px;min-height:30px}
+.play-tone:before {content:"▶";margin-right:6px;font-size:.72em}
+@media (max-width:800px) {
+ .program-body {grid-template-columns:1fr;gap:22px}
+ .hci-example {max-width:530px;padding:14px 15px}
+ .hci-program summary {grid-template-columns:minmax(0,1fr) 26px}
+ .hci-program .question {grid-area:2/1/3/3;font-size:1.45rem}
+ .hci-program summary:after {grid-area:1/2}
+ .hci-program .label {flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:4px 14px}
+}
+@media (max-width:500px) {
+ .demo-picker {justify-content:space-between;gap:6px}
+ .demo-picker a {font-size:clamp(.78rem,3.82vw,1rem);white-space:nowrap}
+ .signal-picker button {font-size:.87rem}
+}
 
 .lesson{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:6%;align-items:center}
 .lesson h2{font-size:clamp(2rem,3.35vw,3.05rem);margin:16px 0 20px;line-height:1.11;text-wrap:balance}
@@ -296,3 +357,39 @@ html[lang=ko] .demo-description :is(h2,h3){font-size:clamp(1.45rem,2vw,1.78rem);
 .lesson .lesson-stat{justify-content:space-between;flex-wrap:wrap;color:var(--muted);font-size:.96rem;margin:20px 0 6px;gap:6px}
 .lesson :is(input,button):focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 @media(max-width:800px){.lesson{grid-template-columns:minmax(0,1fr);gap:25px}.lesson .lesson-demo{max-width:560px;width:100%;box-sizing:border-box}}
+
+/* Course index and reading pane */
+.course-index {display:grid;grid-template-columns:1fr 1fr 1.16fr;gap:clamp(20px,4vw,64px);border-top:1px solid var(--line);padding:29px 0 36px}
+.course-index .course-code {color:var(--blue);font-size:.91rem;font-variant-numeric:tabular-nums;letter-spacing:.05em}
+.course-index h2 {font-size:clamp(1.42rem,2.1vw,1.85rem);margin:6px 0 15px;line-height:1.18;letter-spacing:-.029em}
+html[lang=ko] .course-index h2 {font-size:clamp(1.24rem,2vw,1.6rem)}
+.course-index ul {list-style:none;padding:0;margin:0}
+.course-index a {display:inline-flex;align-items:baseline;gap:.65em;padding:4px 0;color:var(--muted);text-decoration:none;line-height:1.45}
+.course-index a:before {content:"";flex:none;align-self:center;width:5px;height:5px;border-radius:50%;background:#bfcde4}
+.course-index a:is(:hover,[aria-current]) {color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.course-index a[aria-current]:before {background:currentColor}
+.lesson {scroll-margin-top:10px}
+.lesson[tabindex="-1"]:focus {outline:none}
+.lesson .links {margin-top:17px}
+.lesson .formula {font:400 clamp(1.75rem,3.2vw,2.7rem)/1.3 var(--serif);letter-spacing:-.025em;white-space:pre-wrap;color:var(--blue);margin:16px 0 20px}
+.lesson .math-example p.sample-label {color:var(--blue);margin:0;font-size:.93rem;font-weight:580}
+.lesson .math-example p:last-child {margin:0;font-size:1rem}
+.reading-nav {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:20px;align-items:baseline;border-top:1px solid var(--line);padding:23px 0 30px;font-size:.96rem}
+.reading-nav a {display:inline-flex;align-items:baseline;gap:.5em;text-decoration:none;justify-self:start}
+.reading-nav a:hover {text-decoration:underline}
+.reading-nav .back-index {grid-column:2;grid-row:1;color:var(--muted);justify-self:center}
+.reading-nav .next-note {justify-self:end;grid-column:3;grid-row:1;text-align:right}
+.reading-nav .prev-note {grid-column:1;grid-row:1}
+@media(max-width:980px){
+ .course-index{gap:16px}.course-index h2{min-height:2.36em;margin-bottom:7px}
+}
+@media(max-width:740px){
+ .course-index{grid-template-columns:1fr;gap:20px;padding:24px 0 29px}
+ .course-index h2{display:inline;font-size:1.33rem;vertical-align:baseline}
+ .course-index .course-code{display:inline-block;margin-right:10px;font-size:.83rem}
+ .course-index ul{display:flex;flex-wrap:wrap;gap:1px 14px;margin-top:7px}
+ .course-index a {font-size:.92rem;padding:4px 0}
+ .lesson .formula {font-size:clamp(1.48rem,5.5vw,2rem)}
+ .reading-nav{font-size:.89rem;gap:10px}
+ .reading-nav .back-index {white-space:nowrap}
+}
