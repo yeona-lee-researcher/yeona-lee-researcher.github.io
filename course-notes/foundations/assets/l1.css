@@ -1,0 +1,26 @@
+.read-prose .l1-guide{margin:0 0 22px;border-left:3px solid #3b61ac;padding:10px 16px;background:#f1f5fc;color:#2e496b;line-height:1.7;font-size:.97rem}
+.l1-count{display:inline-block;margin-left:10px;color:#123f97;font-weight:650}
+.read-prose .l1-guide+h2{margin-top:0;padding:0;border:0}
+.read-prose .open-page{display:block;background:transparent;font-size:.91rem;line-height:1.5;color:#214eaa;margin:-5px 0 16px;font-weight:600;padding:4px 0}
+.open-page span{font-size:.85rem}.open-page:hover{text-decoration:underline;text-underline-offset:4px}
+.slide-pane{background:#eff4ff;color:#182c49;padding:12px;font:normal .96rem/1.5 system-ui,sans-serif;border:1px solid #d6deec;border-radius:5px;min-width:0;max-height:92vh;overflow:auto;z-index:5}
+.slide-pane button{font-size:.92rem;padding:5px 3px;color:#174897}.slide-pane .slide-top,.slide-nav{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}.slide-nav{margin:6px 0 10px}.slide-pane select{font:inherit;color:inherit;padding:4px 5px;border:1px solid #adbfdd;background:white;border-radius:4px}
+.slide-pane .zoom-slide{display:block;width:100%;background:white;cursor:zoom-in;padding:0}.slide-pane .zoom-slide img{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:contain}
+.slide-pane .slide-hint,.read-prose .slide-pane .slide-hint{font-size:.9rem;margin:.6rem 0;color:#3b516e}.slide-text{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.slide-pane button:disabled{opacity:.5;cursor:default}
+@media(min-width:941px){.reading-page .book-grid.paired{grid-template-columns:minmax(0,43%) minmax(0,1fr);gap:3%}.paired>.chapters{display:none}.paired>.slide-pane{position:sticky;align-self:start;top:14px;max-height:calc(100vh - 28px)}}
+@media(max-width:940px){.reading-page .book-grid.paired{grid-template-columns:1fr;gap:16px}.paired>.chapters{display:none}.slide-pane{max-height:none;margin:0 0 20px}}
+.slide-pane.zoomed,.reading-page .book-grid.paired .slide-pane.zoomed{position:fixed;z-index:99;top:3vh;left:50%;transform:translateX(-50%);width:min(94vw,1120px);max-height:94vh;box-shadow:0 0 0 100vmax #0f223bb5;overscroll-behavior:contain}
+.zoomed .zoom-slide{cursor:zoom-out}.zoomed img{max-height:62vh}
+.l1-test,.loss-demo{padding:clamp(14px,2.1vw,24px);background:#f1f5ff;border:1px solid #dbe3f2;margin:22px 0 28px;border-radius:6px}
+.l1-test small{color:#2352a7;font-weight:620;font-size:.92rem}.read-prose .l1-test p{margin:5px 0 12px}
+.l1-test form{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:8px 0 16px}
+.l1-test label{flex:1 1 110px;display:grid;gap:4px;font-size:.94rem}.l1-test input{min-width:0;width:100%;font:inherit;border:1px solid #a9bbd3;color:var(--ink);background:white;padding:5px 10px;min-height:44px;border-radius:4px}
+.l1-test input[aria-invalid=true]{border:2px solid #ae441e}.l1-test button,.guess-set button{background:var(--blue);border-radius:4px;color:white;padding:6px 14px;font-size:.97rem;min-height:44px}
+.l1-test button:hover,.guess-set button:hover{background:#153972}.l1-message{color:#a23e1a;margin:8px 0;font-weight:590;font-size:.98rem}.solved .l1-message{color:#0a654e}.l1-test.solved{border-color:#84b4a5}
+.l1-test details.l1-hint,.l1-test details.solution{margin:0;border:0;background:transparent;padding:0}.l1-test details.l1-hint summary,.l1-test details.solution summary{display:flex;justify-content:space-between;color:#214c92;font-size:.98rem;line-height:1.5;font-weight:570;padding:9px 0;margin:0;border-top:1px solid #c1d1f1}
+.l1-test details summary:after{font:normal 1.25rem/1 Georgia}
+.read-prose .loss-demo h3{margin:0 0 8px}.guess,.guess-set{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.guess output{font-weight:600;color:#204b99;min-width:3.5em}.guess input{width:100%;min-width:110px;accent-color:#224c9c;flex:1}.guess-set{margin-block:12px}
+.loss-curves{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(236px,100%),1fr));gap:12px;margin:16px 0}.loss-curves>div{min-width:0;background:white;border-radius:5px;padding:12px}.loss-curves span,.loss-curves b{display:block;font-size:1rem;line-height:1.6}.loss-curves span{font-variant-numeric:tabular-nums}.loss-curves svg{width:100%;display:block}
+@media print{.open-page,.slide-pane,.l1-input,.guess,.guess-set{display:none!important}.reading-page .book-grid.paired{display:block}}
+

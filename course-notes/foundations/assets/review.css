@@ -1,0 +1,16 @@
+.study-index{margin:48px auto 80px}.study-index h1{margin:14px 0 20px}.study-index .room-lead{max-width:680px;font-size:1.12rem;line-height:1.75;text-wrap:pretty}
+.room-start,.room-go,.room-short{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:baseline}.room-start{margin:18px 0 34px}.room-start :is(button,.restore-log),.room-start a:first-child,.room-go a:first-child,.room-short a:first-child{font-weight:640;color:var(--blue)}
+.room-short{border-block:1px solid var(--line);padding:17px 0;margin:0 0 28px}.room-short a,.room-go a,.room-start a{text-decoration:none}.room-short a:hover,.room-go a:hover,.room-start a:hover,.book-row h2 a:hover{text-decoration:underline}
+.notes-short{margin:0;border-bottom:0}.notes-short a:last-child{margin-left:auto}
+.room-search{display:flex;align-items:center;gap:16px;background:#eef3fc;padding:20px 25px;color:var(--ink);margin:28px 0 10px}.room-search label{font-weight:600}.room-search output{min-width:3ch;color:var(--blue);font-variant-numeric:tabular-nums}.room-search input{flex:1;min-width:0;padding:9px 12px;border:1px solid #adbedb;border-radius:4px;font:inherit;color:inherit;background:var(--paper)}
+.book-row{display:grid;grid-template-columns:18% minmax(0,1fr);gap:2%;padding:36px 0;border-bottom:1px solid var(--line)}
+.volume{font:normal clamp(2rem,4vw,3.25rem)/1 var(--serif);color:var(--blue);font-variant-numeric:lining-nums}.volume span{font-size:1.05rem;color:var(--muted)}
+.book-row h2 a{color:var(--ink);text-decoration:none}.book-row h2{font-size:clamp(1.85rem,3.3vw,2.8rem);line-height:1.25}
+.book-row p{margin:10px 0 12px}.room-go{margin-bottom:14px}.book-row summary{cursor:pointer;color:var(--muted);width:fit-content}.book-row ol{margin:12px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+.book-row li a{border-top:1px solid var(--line);display:block;padding:9px 0;text-decoration:none}.book-row li a:hover{background:#eef3fc}
+.room-privacy{margin-top:24px;font-size:.96rem}
+.study-index .book-row summary{display:flex;gap:12px;justify-content:flex-start;align-items:center}
+.book-row summary:after{flex:none;font-size:1.42rem}
+.book-row details{border:0}
+@media(max-width:850px){.book-row ol{grid-template-columns:1fr}}
+@media(max-width:630px){.study-index{margin-top:24px}.book-row{grid-template-columns:1fr;gap:10px;padding:25px 0}.room-search{padding:14px;flex-wrap:wrap;gap:8px}.room-search label{width:100%}.room-short,.room-start{gap:12px 20px}.volume{font-size:1.6rem}}

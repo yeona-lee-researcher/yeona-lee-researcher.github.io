@@ -1,0 +1,357 @@
+#!/usr/bin/env python3
+"""FAI HW2 (Fall 2025): 실제 파일로 재현하는 JAX 풀이.
+설치: python -m pip install numpy pandas scipy scikit-learn matplotlib pyarrow jax jaxlib
+예: python hw2_worked.py --task all --data-dir ./data --out-dir ./results --epochs 60
+주의: train/val/test는 P3에서 이미 분할되어 있다. test의 행 순서를 절대 정렬하지 않는다.
+"""
+from __future__ import annotations
+import os
+os.environ.setdefault('OMP_NUM_THREADS', '2')
+os.environ.setdefault('OPENBLAS_NUM_THREADS', '2')
+os.environ.setdefault('XLA_FLAGS', '--xla_cpu_multi_thread_eigen=false intra_op_parallelism_threads=2')
+import argparse, copy, hashlib, json, math, sys, time
+from pathlib import Path
+# 이 배포 환경의 별도 설치 위치. 일반 PC에서는 위 pip 명령만으로 충분하다.
+local_deps = Path(__file__).resolve().parent.parent / 'deps_hw2'
+if local_deps.is_dir():
+    sys.path.insert(0, str(local_deps))
+import numpy as np
+import pandas as pd
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from scipy.special import ndtr
+from sklearn.model_selection import train_test_split, KFold
+from sklearn.linear_model import Ridge
+from sklearn.preprocessing import StandardScaler
+import jax
+import jax.numpy as jnp
+
+
+def save_json(path, obj):
+    Path(path).write_text(json.dumps(obj, ensure_ascii=False, indent=2,
+                                   default=lambda x: x.item() if hasattr(x, 'item') else str(x)), encoding='utf-8')
+
+
+def file_info(path):
+    return {'path': str(path), 'bytes': Path(path).stat().st_size,
+            'sha256': hashlib.sha256(Path(path).read_bytes()).hexdigest()}
+
+
+def split_indices(n, seed):
+    # 같은 seed/split을 모든 비교 모델에 사용한다. 70%/15%/15%.
+    train, hold = train_test_split(np.arange(n), test_size=.3, random_state=seed)
+    val, test = train_test_split(hold, test_size=.5, random_state=seed + 1)
+    return train, val, test
+
+
+def mse(y, pred):
+    return float(np.mean((np.asarray(y) - np.asarray(pred)) ** 2))
+
+
+def init_net(d, widths, out, seed, cards=(), emb_dim=16):
+    rng = np.random.default_rng(seed)
+    embeddings = []
+    for card in cards:
+        # 0은 학습에서 못 본 범주의 예약값: 0벡터. 알려진 범주는 1부터.
+        e = rng.normal(0, .05, (card, emb_dim)).astype(np.float32)
+        e[0] = 0
+        embeddings.append(jnp.asarray(e))
+    d_in = d - len(cards) + len(cards) * emb_dim
+    layers = []
+    for width in list(widths) + [out]:
+        layers.append({'W': jnp.asarray(rng.normal(0, np.sqrt(2 / d_in), (d_in, width)).astype(np.float32)),
+                       'b': jnp.zeros(width)})
+        d_in = width
+    # 출력층의 초기 크기를 줄여 초기 Gaussian σ 붕괴를 줄인다.
+    layers[-1]['W'] = layers[-1]['W'] * .1
+    return {'embeddings': embeddings, 'layers': layers}
+
+
+def forward(params, x):
+    if params['embeddings']:
+        parts = [e[x[:, k].astype(jnp.int32)] for k, e in enumerate(params['embeddings'])]
+        if x.shape[1] > len(parts):
+            parts.append(x[:, len(parts):])
+        x = jnp.concatenate(parts, axis=1)
+    for k, layer in enumerate(params['layers']):
+        x = x @ layer['W'] + layer['b']
+        if k != len(params['layers']) - 1:
+            x = jax.nn.relu(x)
+    return x
+
+
+def fit_net(x, y, xv, yv, widths=(64, 32), output='mean', cards=(), emb_dim=16,
+            seed=2025, epochs=60, batch_size=1024, lr=.002, patience=12):
+    """훈련 gradient만 업데이트; validation은 epoch 선택에만 사용; test는 받지 않는다."""
+    x, y, xv, yv = [np.asarray(a, dtype=np.float32) for a in (x, y, xv, yv)]
+    params = init_net(x.shape[1], widths, 2 if output == 'normal' else 1, seed, cards, emb_dim)
+    def loss_fn(p, xb, yb):
+        z = forward(p, xb)
+        if output == 'normal':
+            mu = z[:, 0]
+            sigma = jax.nn.softplus(z[:, 1]) + .001
+            return jnp.mean(jnp.log(sigma) + .5 * ((yb - mu) / sigma) ** 2 + .5 * jnp.log(2 * jnp.pi))
+        return jnp.mean((yb - z[:, 0]) ** 2)
+    value_grad = jax.jit(jax.value_and_grad(loss_fn))
+    @jax.jit
+    def step(p, m, v, t, xb, yb):
+        value, g = value_grad(p, xb, yb)
+        # 전역 norm clipping: 모든 gradient의 제곱합으로 한 비율만 적용한다.
+        norm = jnp.sqrt(sum(jnp.sum(a*a) for a in jax.tree_util.tree_leaves(g)))
+        g = jax.tree_util.tree_map(lambda a: a * jnp.minimum(1., 10. / (norm + 1e-8)), g)
+        m = jax.tree_util.tree_map(lambda a, b: .9*a + .1*b, m, g)
+        v = jax.tree_util.tree_map(lambda a, b: .999*a + .001*b*b, v, g)
+        p = jax.tree_util.tree_map(lambda a, b, c: a - lr * (b/(1-.9**t))/(jnp.sqrt(c/(1-.999**t))+1e-8), p, m, v)
+        return p, m, v, value
+    predict_jit = jax.jit(forward)
+    def predict(p, a):
+        return np.concatenate([np.asarray(predict_jit(p, jnp.asarray(a[s:s+8192])))
+                               for s in range(0, len(a), 8192)])
+    def evaluation_loss(z, target):
+        if output == 'normal':
+            sigma = np.logaddexp(0, z[:,1]) + .001
+            return float(np.mean(np.log(sigma)+.5*((target-z[:,0])/sigma)**2+.5*np.log(2*np.pi)))
+        return mse(target, z[:,0])
+    m = jax.tree_util.tree_map(jnp.zeros_like, params)
+    v = jax.tree_util.tree_map(jnp.zeros_like, params)
+    rng = np.random.default_rng(seed)
+    best = np.inf; best_epoch = 0; best_params = None; history = []; t = 0
+    for epoch in range(1, epochs + 1):
+        order = rng.permutation(len(x))
+        for start in range(0, len(x), batch_size):
+            ix = order[start:start+batch_size]; t += 1
+            params, m, v, value = step(params, m, v, jnp.asarray(t), x[ix], y[ix])
+        tr_loss = evaluation_loss(predict(params, x), y)
+        va_loss = evaluation_loss(predict(params, xv), yv)
+        if not np.isfinite(tr_loss + va_loss):
+            raise FloatingPointError('학습 손실이 유한하지 않습니다. 데이터/학습률을 확인하세요.')
+        history.append({'epoch': epoch, 'train': tr_loss, 'validation': va_loss})
+        if va_loss < best - 1e-7:
+            best, best_epoch = va_loss, epoch
+            best_params = jax.tree_util.tree_map(lambda a: np.asarray(a).copy(), params)
+        if epoch - best_epoch >= patience:
+            break
+    assert best_params is not None
+    return {'params': best_params, 'history': history, 'best_epoch': best_epoch,
+            'predict': lambda a: predict(best_params, np.asarray(a, dtype=np.float32))}
+
+
+def history_plot(models, path):
+    fig, ax = plt.subplots(figsize=(7, 4))
+    for label, model in models.items():
+        h = model['history']
+        ax.plot([r['epoch'] for r in h], [r['validation'] for r in h], label=label)
+    ax.set(xlabel='epoch', ylabel='validation objective'); ax.legend(); fig.tight_layout(); fig.savefig(path, dpi=150); plt.close(fig)
+
+
+def taxi(args, out):
+    path = args.data_dir / 'taxi_trips.parquet'; d = pd.read_parquet(path)
+    target = args.taxi_target
+    if target not in d:
+        raise ValueError(f'표적 열 {target!r} 없음. 실제 열: {list(d.columns)}; --taxi-target 지정 필요')
+    features = [c for c in d if c != target]
+    if len(features) != 7:
+        raise ValueError('과제 원자료는 입력 7열이어야 합니다. 식별자/파생열을 점검하세요.')
+    if d.isna().any().any() or not np.isfinite(d.to_numpy()).all():
+        raise ValueError('택시 자료의 결측/무한값 처리 방식을 먼저 정해야 합니다.')
+    x = d[features].to_numpy(np.float32); y = d[target].to_numpy(float)
+    tr, va, te = split_indices(len(d), args.seed)
+    # 제공 자료 입력은 이미 표준화되어 있지만, 추가 조정은 train에서만 fit한다.
+    sx = StandardScaler().fit(x[tr]); x = sx.transform(x).astype(np.float32)
+    ym, ys = y[tr].mean(), y[tr].std(); ys = max(ys, 1e-6)
+    yn = (y - ym) / ys
+    net = fit_net(x[tr], yn[tr], x[va], yn[va], output='normal', seed=args.seed,
+                  epochs=args.epochs, batch_size=args.batch_size)
+    z = net['predict'](x[te]); mu = z[:,0]*ys+ym; sigma = (np.logaddexp(0,z[:,1])+.001)*ys
+    constant_mu = np.full(len(te), ym); constant_sigma = np.full(len(te), ys)
+    linear = Ridge(alpha=1).fit(x[tr], y[tr]); lin_mu = linear.predict(x[te])
+    lin_sd = max(np.sqrt(mse(y[tr], linear.predict(x[tr]))), 1e-6)
+    def scores(mu, sd):
+        prob = ndtr((45-mu)/sd); event = (y[te] < 45).astype(float)
+        clipped = np.clip(prob,1e-12,1-1e-12)
+        return {'duration_RMSE': np.sqrt(mse(y[te], mu)),
+                'Gaussian_NLL': float(np.mean(np.log(sd)+.5*((y[te]-mu)/sd)**2+.5*np.log(2*np.pi))),
+                'Brier_below45': mse(event, prob),
+                'logloss_below45': float(-np.mean(event*np.log(clipped)+(1-event)*np.log1p(-clipped))),
+                'accuracy_below45': float(np.mean((prob>=.5)==event)),
+                'interval95_coverage': float(np.mean(np.abs(y[te]-mu)<=1.95996398454*sd)),
+                'mean_interval95_width': float(np.mean(2*1.95996398454*sd))}
+    results = {'source': file_info(path), 'n':len(d), 'columns':features, 'target':target,
+               'split':{'train':len(tr),'validation':len(va),'test':len(te)}, 'seed':args.seed,
+               'architecture':[7,64,32,2], 'best_epoch':net['best_epoch'], 'history':net['history'],
+               'normalization':{'y_train_mean':ym,'y_train_sd':ys},
+               'test_event_rate':float(np.mean(y[te]<45)),
+               'test_metrics':{'constant_normal':scores(constant_mu,constant_sigma),
+                               'linear_homoskedastic':scores(lin_mu,np.full(len(te),lin_sd)),
+                               'MLP_heteroskedastic':scores(mu,sigma)},
+               'limitation':'무작위 행 분할의 동일분포 평가; 시간 이동/새 지역 성능을 보장하지 않음. 제공 입력의 선행 표준화 이력은 제공자 단계.'}
+    save_json(out/'taxi_results.json', results)
+    pd.DataFrame({'source_row':te,'y':y[te],'mu':mu,'sigma':sigma,'p_below_45':ndtr((45-mu)/sigma)}).to_csv(out/'taxi_test_predictions.csv',index=False)
+    history_plot({'heteroskedastic MLP':net},out/'taxi_learning.png')
+    # 확률 보정도: 정렬 후 같은 수의 행을 묶으며 정답은 test에서만 확인한다.
+    pred = ndtr((45-mu)/sigma); event=(y[te]<45)
+    bins = np.array_split(np.argsort(pred), 10)
+    fig,ax=plt.subplots(figsize=(5,5));ax.plot([0,1],[0,1],'--',color='gray')
+    ax.plot([pred[b].mean() for b in bins],[event[b].mean() for b in bins],'o-')
+    ax.set(xlabel='mean predicted P(duration <45)',ylabel='observed fraction',xlim=(0,1),ylim=(0,1))
+    fig.tight_layout();fig.savefig(out/'taxi_calibration.png',dpi=150);plt.close(fig)
+    return results
+
+
+def te_fit(x, y, smoothing=20.):
+    prior=float(np.mean(y)); maps=[]
+    for c in x.columns:
+        tmp=pd.DataFrame({'c':x[c].to_numpy(),'y':y}).groupby('c')['y'].agg(['sum','count'])
+        maps.append(((tmp['sum']+smoothing*prior)/(tmp['count']+smoothing)).to_dict())
+    return maps,prior
+
+
+def te_transform(x, fitted):
+    maps,prior=fitted
+    return np.column_stack([x[c].map(m).fillna(prior).to_numpy(float) for c,m in zip(x.columns,maps)])
+
+
+def retail(args,out):
+    path=args.data_dir/'retail.csv';d=pd.read_csv(path,dtype={'StockCode':str,'CustomerID':str})
+    if d[['StockCode','CustomerID','Quantity']].isna().any().any() or (d.Quantity<=0).any():
+        raise ValueError('과제의 양수/완전 관측 가정과 다른 행이 있습니다. 먼저 처리 정책을 정하세요.')
+    cats=d[['StockCode','CustomerID']];rawy=d.Quantity.to_numpy(float);logy=np.log1p(rawy)
+    tr,va,te=split_indices(len(d),args.seed)
+    # target encoding은 과제 그대로 raw Quantity 평균. 모델 손실은 log1p Quantity의 MSE.
+    # 훈련 행에는 자신/자기 fold의 y를 보지 않은 교차적합 인코딩만 넣는다.
+    oof=np.empty((len(tr),2));kf=KFold(n_splits=5,shuffle=True,random_state=args.seed)
+    for fit,hold in kf.split(tr):
+        enc=te_fit(cats.iloc[tr[fit]],rawy[tr[fit]],args.smoothing)
+        oof[hold]=te_transform(cats.iloc[tr[hold]],enc)
+    fitted=te_fit(cats.iloc[tr],rawy[tr],args.smoothing)
+    # heavy tail 입력 크기를 줄이지만 인코딩 통계는 여전히 raw mean이다.
+    ss=StandardScaler().fit(np.log1p(oof))
+    enc_tr=ss.transform(np.log1p(oof)).astype(np.float32)
+    enc_va=ss.transform(np.log1p(te_transform(cats.iloc[va],fitted))).astype(np.float32)
+    enc_te=ss.transform(np.log1p(te_transform(cats.iloc[te],fitted))).astype(np.float32)
+    ids=np.zeros((len(d),2),dtype=np.float32);cards=[];unknown={}
+    for k,c in enumerate(cats):
+        vocab={v:i+1 for i,v in enumerate(sorted(cats.iloc[tr][c].unique()))}
+        ids[:,k]=cats[c].map(vocab).fillna(0).to_numpy()
+        cards.append(len(vocab)+1)
+        unknown[c]={'validation':int((ids[va,k]==0).sum()),'test':int((ids[te,k]==0).sum())}
+    models={}
+    inputs={
+        'target_encoding':(enc_tr,enc_va,enc_te,()),
+        'embeddings':(ids[tr],ids[va],ids[te],tuple(cards)),
+        'combined':(np.column_stack([ids[tr],enc_tr]),np.column_stack([ids[va],enc_va]),np.column_stack([ids[te],enc_te]),tuple(cards))}
+    ym,ys=logy[tr].mean(),max(logy[tr].std(),1e-6);yn=(logy-ym)/ys
+    metrics={};predictions={'source_row':te,'Quantity':rawy[te]}
+    def score(p):
+        # 출력은 log1p 단위. log mean을 되돌린 값은 raw conditional mean과 다르다.
+        qty=np.maximum(np.expm1(np.clip(p,-20,20)),0)
+        return {'log1p_MSE':mse(logy[te],p),'raw_MAE':float(np.mean(abs(rawy[te]-qty))),
+                'raw_RMSE':np.sqrt(mse(rawy[te],qty))}
+    metrics['constant_log_mean']=score(np.full(len(te),ym))
+    for label,(a,b,c,card) in inputs.items():
+        model=fit_net(a,yn[tr],b,yn[va],cards=card,emb_dim=16,seed=args.seed,
+                      epochs=args.epochs,batch_size=args.batch_size)
+        models[label]=model;p=model['predict'](c)[:,0]*ys+ym
+        metrics[label]=score(p);metrics[label]['best_epoch']=model['best_epoch']
+        metrics[label]['validation_log1p_MSE']=min(h['validation'] for h in model['history'])*ys**2
+        predictions[label+'_log1p_pred']=p
+    result={'source':file_info(path),'n':len(d),'seed':args.seed,
+            'cardinality_all':{c:int(cats[c].nunique()) for c in cats},
+            'cardinality_train':{c:int(cats.iloc[tr][c].nunique()) for c in cats},
+            'quantity_quantiles':{str(q):float(np.quantile(rawy,q)) for q in [0,.5,.9,.99,1]},
+            'dense_onehot_float32_MiB':len(d)*sum(cats[c].nunique() for c in cats)*4/2**20,
+            'split':{'train':len(tr),'validation':len(va),'test':len(te)},'unknown_categories':unknown,
+            'target_encoding':{'folds':5,'smoothing':args.smoothing,'statistic':'training raw Quantity mean','transform':'log1p then train-only StandardScaler'},
+            'embedding_dim_each':16,'hidden_widths':[64,32],'test_metrics':metrics,
+            'histories':{k:v['history'] for k,v in models.items()},
+            'limitation':'행 분할은 기존 고객/상품 거래 예측이며 새 고객 전체 또는 미래 거래 검증과 다름. raw RMSE는 log-target 최적화 목표와 다름.'}
+    save_json(out/'retail_results.json',result);pd.DataFrame(predictions).to_csv(out/'retail_test_predictions.csv',index=False)
+    history_plot(models,out/'retail_learning.png');return result
+
+
+def random_features(x, base_w, b, sigma):
+    phase=np.asarray(x)@(base_w/sigma)+b
+    # h쌍을 원문 순서 sin1,cos1,sin2,cos2,...로 배치. 총 차원 D=2h.
+    return np.stack([np.sin(phase),np.cos(phase)],axis=-1).reshape(len(x),-1)
+
+
+def rks(args,out):
+    paths=[args.data_dir/f for f in ['train.csv','val.csv','test.csv']]
+    train,val,test=[pd.read_csv(p) for p in paths]
+    for d in [train,val]:
+        if not {'x1','x2','y'}.issubset(d):raise ValueError('train/val에 x1,x2,y 필요')
+    if list(test.columns)!=['x1','x2']:raise ValueError('test는 x1,x2만 있어야 하며 열/행 순서를 확인하세요.')
+    x=train[['x1','x2']].to_numpy();y=train.y.to_numpy();xv=val[['x1','x2']].to_numpy();yv=val.y.to_numpy();xt=test.to_numpy()
+    for a in [x,y,xv,yv,xt]:
+        if not np.isfinite(a).all():raise ValueError('RKS 자료에 결측/무한값')
+    rng=np.random.default_rng(args.seed);w=rng.normal(size=(2,args.rks_h));b=rng.uniform(0,2*np.pi,size=args.rks_h)
+    rows=[];rks_models={}
+    for sigma in [.25,.5,.75,1.,1.5,2.,3.]:
+        z=random_features(x,w,b,sigma);zv=random_features(xv,w,b,sigma)
+        model=Ridge(alpha=len(y)*args.rks_lambda).fit(z,y)
+        rows.append({'sigma':sigma,'train_MSE':mse(y,model.predict(z)),'validation_MSE':mse(yv,model.predict(zv))})
+        rks_models[sigma]=model
+    best=min(rows,key=lambda r:r['validation_MSE']);sigma=best['sigma']
+    # 선택한 설정에서 train으로 다시 fit; val은 계속 미사용 평가/선택 자료다.
+    rks_best=Ridge(alpha=len(y)*args.rks_lambda).fit(random_features(x,w,b,sigma),y)
+    mlp_rows=[];mlp_models={};ym,ys=y.mean(),max(y.std(),1e-6)
+    for width in [16,32,64,128]:
+        net=fit_net(x,(y-ym)/ys,xv,(yv-ym)/ys,widths=(width,),seed=args.seed,
+                    epochs=args.rks_epochs,batch_size=128,lr=.003,patience=100)
+        pred=lambda a:net['predict'](a)[:,0]*ys+ym
+        mlp_rows.append({'width':width,'train_MSE':mse(y,pred(x)),'validation_MSE':mse(yv,pred(xv)),'best_epoch':net['best_epoch']})
+        mlp_models[width]=net
+    width=min(mlp_rows,key=lambda r:r['validation_MSE'])['width']
+    final=fit_net(x,(y-ym)/ys,xv,(yv-ym)/ys,widths=(width,),seed=args.seed,
+                  epochs=args.rks_epochs,batch_size=128,lr=.003,patience=100)
+    predict_mlp=lambda a:final['predict'](a)[:,0]*ys+ym
+    predict_rks=lambda a:rks_best.predict(random_features(a,w,b,sigma))
+    # pandas의 index를 쓰지 않고 입력 행 순서 그대로 한 행당 예측 하나를 기록한다.
+    for label,fun in [('rks',predict_rks),('mlp',predict_mlp)]:
+        pd.DataFrame({'prediction':fun(xt)}).to_csv(out/f'{label}_test_predictions.csv',index=False)
+    for label,table,param in [('rks',rows,'sigma'),('mlp',mlp_rows,'width')]:
+        pd.DataFrame(table).to_csv(out/f'{label}_sweep.csv',index=False)
+        for metric in ['train_MSE','validation_MSE']:
+            fig,ax=plt.subplots(figsize=(6,4));ax.plot([r[param] for r in table],[r[metric] for r in table],'o-')
+            ax.set(xlabel=param,ylabel=metric,title=label.upper());fig.tight_layout();fig.savefig(out/f'{label}_{metric}.png',dpi=150);plt.close(fig)
+    grid=np.linspace(-3,3,100);gx,gy=np.meshgrid(grid,grid);gridx=np.column_stack([gx.ravel(),gy.ravel()])
+    all_values=[y,predict_rks(gridx),predict_mlp(gridx)];vmin=min(a.min() for a in all_values);vmax=max(a.max() for a in all_values)
+    fig,axes=plt.subplots(1,3,figsize=(15,4),constrained_layout=True)
+    axes[0].scatter(x[:,0],x[:,1],c=y,s=9,cmap='viridis',vmin=vmin,vmax=vmax);axes[0].set_title('Training observations')
+    for ax,label,pred in zip(axes[1:],['RKS fit','MLP fit'],all_values[1:]):
+        im=ax.pcolormesh(gx,gy,pred.reshape(gx.shape),cmap='viridis',vmin=vmin,vmax=vmax,shading='auto');ax.set_title(label)
+    for ax in axes:ax.set(xlabel='x1',ylabel='x2',xlim=(-3,3),ylim=(-3,3))
+    fig.colorbar(im,ax=axes,label='predicted y / observed y');fig.savefig(out/'rks_mlp_surfaces.png',dpi=170);plt.close(fig)
+    history_plot({f'width={w}':m for w,m in mlp_models.items()},out/'mlp_learning.png')
+    result={'sources':[file_info(p) for p in paths],'n':{'train':len(x),'validation':len(xv),'test_unlabeled':len(xt)},
+            'seed':args.seed,'rks':{'h_pairs':args.rks_h,'D_total':2*args.rks_h,'lambda':args.rks_lambda,
+            'ridge_objective':'mean squared error + lambda * sum(beta^2); unpenalized intercept; raw sin/cos features',
+            'sweep':rows,'best_sigma':sigma,'refit_validation_MSE':mse(yv,predict_rks(xv))},
+            'mlp':{'hidden_layers':1,'width_sweep':mlp_rows,'best_width':width,'refit_validation_MSE':mse(yv,predict_mlp(xv)),
+                   'refit_best_epoch':final['best_epoch']},
+            'selection_note':'validation로 선택한 validation 점수이므로 선택 편향이 있다. test는 정답이 없어 MSE 계산 불가.',
+            'prediction_order':'원본 test.csv 행 순서 그대로; index 없음; prediction 헤더 1개와 200행(실제 길이 확인)'}
+    save_json(out/'rks_results.json',result);return result
+
+
+def main():
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--task',choices=['taxi','retail','rks','all'],default='all')
+    ap.add_argument('--data-dir',type=Path,required=True);ap.add_argument('--out-dir',type=Path,required=True)
+    ap.add_argument('--seed',type=int,default=2025);ap.add_argument('--epochs',type=int,default=60)
+    ap.add_argument('--batch-size',type=int,default=2048);ap.add_argument('--taxi-target',default='trip_duration')
+    ap.add_argument('--smoothing',type=float,default=20.);ap.add_argument('--rks-h',type=int,default=128)
+    ap.add_argument('--rks-epochs',type=int,default=800)
+    ap.add_argument('--rks-lambda',type=float,default=1e-4);args=ap.parse_args()
+    args.out_dir.mkdir(parents=True,exist_ok=True)
+    metadata={'python':sys.version,'numpy':np.__version__,'pandas':pd.__version__,'jax':jax.__version__,
+              'args':vars(args),'started_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}
+    save_json(args.out_dir/f'run_metadata_{args.task}.json',metadata)
+    for task,fun in [('taxi',taxi),('retail',retail),('rks',rks)]:
+        if args.task in ['all',task]:
+            start=time.time();print('START',task,flush=True);result=fun(args,args.out_dir)
+            print('DONE',task,round(time.time()-start,1),'seconds',flush=True)
+            print(json.dumps(result.get('test_metrics',result.get('rks',{})),ensure_ascii=False,default=str),flush=True)
+
+if __name__=='__main__':main()
