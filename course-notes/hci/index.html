@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-ko="인간과 컴퓨터의 상호작용 · Elina Lee">Human–Computer Interaction · Elina Lee</title>
+  <meta name="description" content="Elina Lee, University of Chicago. Machine learning for semiconductor manufacturing, clinical prediction and collective reasoning.">
+  <link rel="icon" href="/assets/img/eden-icon-32.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/eden-icon-180.png">
+  <script>
+    // Reserve the first drawing for the first visit in this tab. Default to visible ink.
+    try {
+      if (!sessionStorage.getItem('elina-ink-seen') && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        document.documentElement.classList.add('ink-pending');
+      }
+    } catch { /* Storage unavailable. Hover remains available. */ }
+  </script>
+  <link rel="preload" as="image" href="/assets/img/elina-yeon-lee.png">
+  <link rel="stylesheet" href="/assets/archive.css?v=20261223-library">
+  <script src="/assets/archive.js?v=20261223-library" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main" data-ko="본문으로 이동">Skip to content</a>
+  <header class="mast shell">
+    <a class="signature" href="/" aria-label="Elina Yeon Lee home" data-ko-label="Elina Yeon Lee 홈">
+      <svg viewBox="0 145 2172 468" width="2172" height="468" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="ink-density" color-interpolation-filters="sRGB">
+            <feBlend in="SourceGraphic" in2="SourceGraphic" mode="multiply"/>
+          </filter>
+          <mask id="ink-trail" maskUnits="userSpaceOnUse" x="0" y="145" width="2172" height="468">
+            <g stroke="white" fill="none" stroke-width="36" stroke-linejoin="round" stroke-linecap="round">
+          <path class="pen-path" pathLength="1" style="--start:0ms;--time:619ms" d="M31 427 C35 385 117 330 236 306 C300 294 368 281 413 242 C450 211 440 189 402 206 C349 230 287 318 350 329 C303 327 188 396 194 459 C199 521 295 497 421 376 C474 327 574 224 555 210 C535 190 435 324 416 393 C397 465 478 430 544 354 C508 393 501 451 575 390 C598 371 636 327 622 366 L596 416 C617 387 684 326 674 368 C665 405 665 433 747 370 C769 344 793 334 798 350 C796 334 769 345 749 370 C702 432 785 400 809 344 C773 397 794 458 892 363"/>
+          <path class="pen-path" pathLength="1" style="--start:655ms;--time:38ms" d="M572 306 L578 301"/>
+          <path class="pen-path" pathLength="1" style="--start:729ms;--time:549ms" d="M933 313 C891 309 910 243 996 207 C1075 174 1081 191 1047 241 C928 418 988 429 1166 249 C1226 188 1184 194 1139 277 C1108 327 1085 386 1065 425 C1022 528 955 588 929 568 C899 538 970 452 1065 425 C1139 404 1207 377 1205 351 C1202 323 1131 387 1163 413 C1190 434 1258 373 1274 357 Q1286 350 1297 348 C1266 354 1236 414 1267 411 C1287 408 1315 377 1312 357 C1309 333 1278 365 1314 372 C1334 377 1370 359 1390 346 C1404 340 1365 398 1360 414 C1379 385 1442 330 1436 363 C1412 450 1483 412 1534 363"/>
+          <path class="pen-path" pathLength="1" style="--start:1314ms;--time:386ms" d="M1621 324 C1652 311 1734 321 1814 243 C1856 201 1842 171 1809 206 C1746 269 1683 419 1594 478 C1533 521 1513 461 1565 429 C1643 380 1703 501 1824 390 C1898 362 1883 321 1847 359 C1783 427 1859 449 1929 389 C2005 365 1983 318 1947 362 C1856 463 2071 427 2141 358"/>
+            </g>
+          </mask>
+        </defs>
+        <image href="/assets/img/elina-yeon-lee.png" width="2172" height="724" filter="url(#ink-density)"/>
+      </svg>
+    </a>
+    <nav class="nav" aria-label="Main navigation" data-ko-label="주요 메뉴"><a href="/work/" data-ko="경력">Work</a>
+<a href="/projects/" data-ko="프로젝트">Projects</a>
+<a href="/research/" data-ko="연구">Research</a>
+<a href="/course-notes/" aria-current="page" data-ko="수업 노트">Course Notes</a>
+<a href="/about/" data-ko="소개">About</a>
+</nav>
+    <button type="button" class="lang" id="lang" lang="ko" hidden>한국어</button>
+  </header>
+  <main class="shell" id="main">
+<div class="notebook" data-book="hci">
+  <div class="book-title">
+    <div class="book-mast"><a href="/course-notes/#hci" data-ko="← 수업 노트">← Course Notes</a> <span>·</span> 30300 <span>·</span> <span data-ko="2026년 가을">Autumn 2026</span></div>
+    <div class="book-name"><h1><span data-ko="인간과 컴퓨터의 상호작용">Human–Computer Interaction</span></h1><span class="resources"><a class="resource-github" href="https://github.com/yeona-lee-researcher/AugmentedScubaDiving" aria-label="Human–Computer Interaction · Diving project on GitHub" data-ko-label="인간과 컴퓨터의 상호작용 · 다이빙 GitHub 저장소" title="Human–Computer Interaction · Diving project on GitHub" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span aria-hidden="true" data-ko="다이빙 GitHub 저장소">Diving project on GitHub</span></a><a class="resource-pdf" href="/course-notes/hci/guide.pdf" aria-label="Human–Computer Interaction · Downloadable PDF" data-ko-label="인간과 컴퓨터의 상호작용 · 한영 PDF" title="Human–Computer Interaction · Downloadable PDF" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10V2h9l5 5v3M14 2v5h5M5 20v2h14v-2"/><path d="M3 18v-6h2a1.8 1.8 0 0 1 0 3.6H3M10 12v6h1a3 3 0 0 0 0-6h-1M18 18v-6h4M18 15h3"/></svg><span aria-hidden="true" data-ko="한영 PDF">Downloadable PDF</span></a><a class="resource-app" href="/projects/#hci" aria-label="Human–Computer Interaction · Interactive programs" data-ko-label="인간과 컴퓨터의 상호작용 · 프로그램 실습" title="Human–Computer Interaction · Interactive programs"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.8" y="3" width="20.4" height="16.5" rx="2"/><path d="M2 7h20M5 5.1h.1M8 5.1h.1"/><path d="M10 10.3l5 3-5 3z" fill="currentColor" stroke-width="1.25"/></svg><span aria-hidden="true" data-ko="프로그램 실습">Interactive programs</span></a></span></div>
+    <p><span data-ko="수업에서 배운 개념을 새로운 연습 문제와 풀이로 정리했습니다.">Concepts and worked examples from my course review.</span></p>
+  </div>
+  <div class="book-grid">
+   <aside class="chapters">
+    <label class="find-topic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6.6"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="Search notes" aria-label="Search notes" data-ko-label="노트 검색" autocomplete="off"></label>
+    <div class="book-count" role="status"></div>
+    <nav aria-label="Chapters" data-ko-label="목차"><a href="#theory" data-jump="theory"><span data-ko="이론">Theory</span></a><a href="#projects" data-jump="projects"><span data-ko="프로젝트">Projects</span></a><a href="#review" data-jump="review"><span data-ko="복습">Review</span></a><a href="#lab"><span data-ko="실습">Interactive examples</span></a></nav>
+    <div class="book-tools">
+     <button class="toggle-all" type="button" aria-pressed="false"><span data-ko="풀이 모두 열기">Show all solutions</span></button>
+     <button class="export" type="button" hidden><span data-ko="내 메모 내려받기">Save my notes as text</span></button>
+    </div>
+   </aside>
+   <div class="lessons">
+    <div class="no-results" hidden><span data-ko="검색 결과가 없습니다. 다른 단어를 입력해 보세요.">No matching topics. Try a different word.</span></div>
+    <section class="unit" id="theory"><h2><span data-ko="이론">Theory</span></h2><article class="topic" id="target-width">
+    <h3><a href="#target-width"><span data-ko="버튼 크기와 포인팅 난이도">Target width and pointing difficulty</span></a></h3>
+    <p><span data-ko="피츠의 법칙은 목표를 가리키는 데 걸리는 시간을 목표까지의 거리 D와 이동 방향으로 잰 목표 너비 W로 설명합니다. 목표가 멀거나 좁을수록 난이도 지수가 커집니다.">Fitts’s law relates pointing time to the distance D to a target and its width W along the direction of movement. The index of difficulty grows when a target is farther away or narrower.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="포인터에서 버튼 중심까지 거리는 120픽셀입니다. 버튼 너비를 8픽셀에서 40픽셀로 넓히면 난이도 지수가 얼마나 달라질까요?">A pointer starts 120 pixels from a button’s center. Compare widths of 8 and 40 pixels. How much does the index of difficulty change?</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">ID = log₂(1 + D / W)</div><p><span data-ko="작은 버튼은 1 + 120 / 8 = 16이므로 4비트입니다. 큰 버튼은 1 + 120 / 40 = 4이므로 2비트입니다. 난이도 지수는 2비트 줄었습니다. 실제로 몇 초가 줄어드는지는 이 기기와 과제에서 시간을 측정해야 알 수 있습니다.">For the small button, 1 + 120 / 8 = 16, giving 4 bits. For the wider button, 1 + 120 / 40 = 4, giving 2 bits. The index falls by 2 bits. Predicting a time in seconds requires measurements for this device and task.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-target-width"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-target-width" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article><article class="topic" id="hysteresis">
+    <h3><a href="#hysteresis"><span data-ko="두 임곗값으로 조작 안정시키기">Steady controls with two thresholds</span></a></h3>
+    <p><span data-ko="센서에 잡음이 섞이면 동작 한 번에도 측정값이 기준선을 여러 번 넘나들 수 있습니다. 히스테리시스는 켜지는 기준과 꺼지는 기준을 다르게 둡니다. 두 기준 사이에서는 이전 상태를 유지합니다.">A noisy sensor can cross one threshold several times during a single movement. Hysteresis gives activation and release different thresholds. Between them, the control keeps its previous state.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="처음에는 꺼진 손동작 버튼이 측정값 0.80 이상에서 켜지고 0.60 이하에서 꺼집니다. 값이 0.82, 0.77, 0.81, 0.58, 0.84 순서로 들어오면 몇 번 켜질까요?">A hand control starts off. It turns on at 0.80 or above and off at 0.60 or below. How many times does it turn on for readings of 0.82, 0.77, 0.81, 0.58 and 0.84?</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">0 → 1 → 1 → 1 → 0 → 1</div><p><span data-ko="첫 값에서 켜집니다. 0.77에서도 켜진 상태가 유지되므로 0.81에서는 새로 켜지지 않습니다. 0.58에서 꺼지고 0.84에서 다시 켜집니다. 총 두 번입니다.">The first reading turns it on. At 0.77 it stays on, so 0.81 cannot trigger another activation. The value 0.58 releases the control and 0.84 activates it again. There are two activations.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-hysteresis"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-hysteresis" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article></section><section class="unit" id="projects"><h2><span data-ko="프로젝트">Projects</span></h2><article class="topic" id="shake-peaks">
+    <h3><a href="#shake-peaks"><span data-ko="세 번 흔들기에서 봉우리 세기">Counting three shakes</span></a></h3>
+    <p><span data-ko="휴대폰을 한 번 흔들어도 가속도 그래프에는 봉우리가 여러 개 생길 수 있습니다. 마지막으로 인정한 봉우리 직후의 신호는 무시하고 인정한 봉우리들이 정해진 시간 안에 들어오는지 확인할 수 있습니다.">A single shake can produce several acceleration peaks. A detector can ignore peaks arriving too soon after the last accepted peak, then check that the accepted peaks fit inside a time window.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="예시 감지기는 600 ms 안에 봉우리 세 개가 들어오면 작동합니다. 인정하는 봉우리끼리는 150 ms 이상 떨어져 있어야 합니다. 0, 40, 210, 250, 430 ms에 봉우리가 생기면 작동할까요?">A sample detector requires three peaks within 600 ms, with at least 150 ms between accepted peaks. It sees peaks at 0, 40, 210, 250 and 430 ms. Does it trigger?</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">0 ms → 210 ms → 430 ms</div><p><span data-ko="0은 인정하고 40은 건너뜁니다. 210은 인정하고 그로부터 40 ms 뒤인 250은 건너뜁니다. 마지막 간격은 220 ms이므로 430도 인정합니다. 세 봉우리가 600 ms 안에 있어 작동합니다. 일부러 빠르게 흔들면 놓칠 수 있어 여러 속도로 시험해야 합니다.">Accept 0 and ignore 40. Accept 210 and ignore 250, which is only 40 ms later. The last gap is 220 ms, so 430 counts. All three fit within 600 ms. A faster intentional shake could be missed, so test several speeds.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><a href="/projects/#robust-gestures" data-ko="프로그램 살펴보기 →">Explore the project →</a><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-shake-peaks"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-shake-peaks" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article><article class="topic" id="wrist-map">
+    <h3><a href="#wrist-map"><span data-ko="다이버 손목 지도의 방향 표시">A diver’s wrist map</span></a></h3>
+    <p><span data-ko="진행 방향을 위로 표시하는 지도에서는 다이버가 바라보는 방향이 항상 위쪽입니다. 동료의 위치를 표시하려면 동료가 있는 방위를 다이버 기준으로 바꾸고 북쪽에서 각도가 0도로 돌아가는 점을 고려합니다.">A heading-up map keeps the direction the diver faces at the top. To draw a teammate’s marker, express the teammate’s bearing relative to the diver and account for the wraparound at north.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="북쪽을 0도로 두고 시계 방향으로 각도가 커집니다. 다이빙 시뮬레이션에서 나는 350도를 바라보고 동료는 20도 방향에 있습니다. 지도에는 어느 쪽으로 몇 도를 표시해야 할까요?">Bearings increase clockwise from north. In a diving simulation, you face 350° and a teammate is at 20°. Which way should the map point, and by how many degrees?</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">20° − 350° + 360° = 30°</div><p><span data-ko="동료의 방위에서 내가 보는 방향을 빼면 −330도입니다. 한 바퀴인 360도를 더해 더 짧은 회전으로 나타내면 +30도입니다. 지도 위쪽에서 오른쪽으로 30도 기울어진 곳에 표시합니다. 내가 20도 방향을 바라보면 동료가 바로 위에 보여야 합니다.">Subtract your heading to get −330°. Add one full turn to express the shorter rotation. The result is +30°, so put the marker 30° to the right of the top of the map. When you face 20°, the marker should move straight up.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><a href="/projects/#scuba-diving" data-ko="프로그램 살펴보기 →">Explore the project →</a><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-wrist-map"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-wrist-map" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article><article class="topic" id="voice-latency">
+    <h3><a href="#voice-latency"><span data-ko="Audio Pong에서 반응할 수 있는 시간">Time to react in Audio Pong</span></a></h3>
+    <p><span data-ko="음성 명령은 말을 시작하고, 인식하고, 동작에 반영하는 데 시간이 걸립니다. 공이 움직이는 동안에는 이 전체 시간과 공이 패들에 도달하기까지 남은 시간을 비교해야 합니다.">A voice command takes time to form, recognize and apply. For a moving ball, compare the entire sequence with the time until the ball reaches the paddle.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="공은 180픽셀 떨어져 있고 초당 300픽셀로 패들을 향해 다가옵니다. 사용자가 반응하는 데 240 ms, 음성 인식에 180 ms, 패들 이동에 120 ms가 걸립니다. 시간이 충분할까요?">A ball is 180 pixels away and moves toward the paddle at 300 pixels per second. A player takes 240 ms to respond, recognition takes 180 ms and the paddle needs 120 ms to move. Is there time?</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">600 − (240 + 180 + 120) = 60 ms</div><p><span data-ko="공이 도착하기까지 180 / 300 = 0.6초가 남았습니다. 세 과정이 순서대로 진행되면 540 ms가 걸려 60 ms가 남습니다. 인식이 80 ms 더 걸리면 패들은 20 ms 늦게 도착합니다. 신호를 조금 더 일찍 주는 방법을 시험해 볼 수 있습니다.">The ball arrives in 180 / 300 = 0.6 seconds. The three stages take 540 ms in sequence, leaving 60 ms. If recognition takes another 80 ms, the paddle arrives 20 ms late. An earlier cue could help.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><a href="/projects/#audio-pong" data-ko="프로그램 살펴보기 →">Explore the project →</a><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-voice-latency"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-voice-latency" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article><article class="topic" id="haptic-patterns">
+    <h3><a href="#haptic-patterns"><span data-ko="진동으로 정보를 전달하는 시간">How long a vibration pattern takes</span></a></h3>
+    <p><span data-ko="VibroSort 같은 분류 인터페이스에서는 진동 횟수로 통을 구분할 수 있습니다. 긴 패턴은 끝까지 느끼는 데 시간이 더 걸립니다. 진동 횟수와 진동 사이에 쉬는 횟수를 나누어 세어 보세요.">In a sorting interface such as VibroSort, a pulse count can identify a bin. Longer patterns take more time to feel. Count the gaps between pulses separately from the pulses themselves.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="진동 한 번은 80 ms이고 진동 사이에는 60 ms씩 쉽니다. 처음 진동이 시작된 순간부터 마지막 진동이 끝날 때까지 재면 다섯 번 울리는 패턴은 두 번 울리는 패턴보다 얼마나 길까요?">A pulse lasts 80 ms. There is a 60 ms gap between pulses. How much longer is a five-pulse pattern than a two-pulse pattern, measured from the first onset to the last offset?</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">T(n) = 80n + 60(n − 1) ms</div><p><span data-ko="다섯 번 울리면 네 번 쉬므로 400 + 240 = 640 ms가 걸립니다. 두 번 울리면 한 번 쉬므로 160 + 60 = 220 ms입니다. 차이는 420 ms입니다. 간격을 줄일 때는 속도와 함께 분류 오류도 살펴보세요.">Five pulses have four gaps, so the pattern lasts 400 + 240 = 640 ms. Two pulses have one gap and last 160 + 60 = 220 ms. The difference is 420 ms. Check sorting errors alongside speed before shortening the gaps.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><a href="/projects/#vibrosort" data-ko="프로그램 살펴보기 →">Explore the project →</a><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-haptic-patterns"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-haptic-patterns" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article></section><section class="unit" id="review"><h2><span data-ko="복습">Review</span></h2><article class="topic" id="false-activation-exposure">
+    <h3><a href="#false-activation-exposure"><span data-ko="관찰 시간에 따른 오작동 비교">Accidental triggers over time</span></a></h3>
+    <p><span data-ko="휴대폰이 가방보다 주머니에 훨씬 오래 있을 수 있습니다. 오작동 빈도를 비교하려면 일부러 동작하지 않은 시간을 기준으로 단위 시간당 발생 횟수를 구합니다.">A phone can spend much longer in a pocket than in a bag. To compare accidental triggers fairly, count them per unit of time when no intentional gesture occurs.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="감지기가 주머니에서는 90분 동안 세 번, 가방에서는 20분 동안 두 번 잘못 작동했습니다. 관찰된 시간당 오작동 빈도는 어느 쪽이 높을까요?">A detector fires accidentally three times in 90 minutes in a pocket and twice in 20 minutes in a bag. Which setting has the higher observed hourly rate?</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">3 × 60 / 90 = 2,  2 × 60 / 20 = 6</div><p><span data-ko="주머니에서는 시간당 2회, 가방에서는 시간당 6회로 가방에서 관찰된 빈도가 세 배입니다. 관찰한 사건은 모두 다섯 건뿐이므로 어느 환경에서 더 안정적인지 판단하기 전에 더 오래 반복해서 측정합니다.">The pocket setting gives two triggers per hour. The bag setting gives six per hour, three times the pocket rate. Only five events were observed, so repeat the comparison over longer periods before deciding which setting is more reliable.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-false-activation-exposure"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-false-activation-exposure" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article><article class="topic" id="participant-averages">
+    <h3><a href="#participant-averages"><span data-ko="시도별 성공률과 참가자별 성공률">Whose success rate is it?</span></a></h3>
+    <p><span data-ko="모든 시도를 한데 모으면 많이 시도한 사람의 영향이 커집니다. 각자의 성공률을 구한 뒤 평균을 내면 참가자마다 같은 비중을 갖습니다. 무엇을 알고 싶은지에 맞춰 계산 방식을 정합니다.">Pooling every attempt gives frequent users more weight. Averaging each person’s success rate gives every participant equal weight. Choose the calculation that matches the question.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="첫 번째 참가자는 10번 중 9번, 두 번째 참가자는 2번 중 1번 성공했습니다. 전체 시도 중 하나를 무작위로 고를 때의 성공률과 참가자별 성공률의 평균을 비교해 보세요.">One participant succeeds on 9 of 10 attempts. Another succeeds on 1 of 2. Compare the success rate of a randomly selected attempt with the mean success rate of a randomly selected participant.</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">10 / 12 ≈ 83.3%   ·   (90% + 50%) / 2 = 70%</div><p><span data-ko="시도 기준으로는 총 12번 중 10번 성공했으므로 약 83.3%입니다. 참가자 기준으로는 90%와 50%의 평균인 70%입니다. 첫 참가자가 차지하는 비중이 첫 계산에서는 12분의 10이고 둘째 계산에서는 2분의 1입니다.">Across attempts there are ten successes in twelve tries, about 83.3%. Across people the two rates are 90% and 50%, averaging 70%. The first participant has ten of twelve votes in the first calculation and one of two in the second.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-participant-averages"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-participant-averages" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article></section>
+   </div>
+  </div>
+  <section class="sheet course-row book-lab" id="lab">
+    <p class="kicker"><span data-ko="실습">Interactive examples</span></p>
+    <div class="course-example lesson" id="main-hci-example" data-topic="hci" aria-label="Gesture detection" data-ko-label="제스처 인식">
+     <div class="example-copy"><h2><span data-ko="걸으면서도 잘 인식할까요?">Does a gesture still work while walking?</span></h2>
+    <p><span data-ko="두 상황에서 각각 손동작을 20번 시도한 뒤, 손동작을 하지 않고 10분을 보냈다고 가정해요. 앉아 있을 때와 걸을 때 인식률과 오작동 빈도를 비교해 보세요.">Imagine trying a gesture 20 times, then spending 10 minutes without making it. Compare how often the detector recognizes a gesture and how often it interrupts you while seated or walking.</span></p>
+    <p class="lesson-key"><span data-ko="인식률은 시도 횟수로, 오작동 빈도는 동작을 하지 않은 시간으로 나눠요. 이 예시에서 인식률은 5%p 떨어지고 분당 오작동은 5배가 됩니다.">Divide successful detections by attempts and false activations by idle minutes. In this example, detection falls by five percentage points while interruptions become five times as frequent.</span></p>
+<div class="links"><a href="/projects/#hci" data-ko="HCI 프로젝트 보기 →">Explore HCI projects →</a></div></div>
+     <div class="lesson-demo">
+    <div class="lesson-choices" id="gesture-choices">
+      <button type="button" data-case="seated" aria-pressed="true"><span data-ko="앉아 있을 때">Seated</span></button>
+      <button type="button" data-case="walking" aria-pressed="false"><span data-ko="걸을 때">Walking</span></button>
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+      <div class="lesson-stat"><span data-ko="시도한 동작 인식률">Gestures detected</span><span id="gesture-count">19 / 20</span></div>
+      <div class="lesson-reading"><span class="lesson-value" id="gesture-rate">95%</span></div>
+      <div class="lesson-stat"><span data-ko="동작이 없을 때 오작동">False activations</span><span id="gesture-errors">1 / 10 min</span></div>
+      <div class="lesson-reading"><span class="lesson-value" id="gesture-frequency">0.1</span><span data-ko="회 / 분">per minute</span></div>
+    </div>
+  </div>
+    </div><div class="course-example lesson" id="counterbalancing" data-topic="counterbalancing" aria-label="Order effects" data-ko-label="순서 효과">
+     <div class="example-copy"><h2 data-ko="동작이 쉬웠을까, 연습 효과였을까?">Did the gesture get easier, or did people get better?</h2><p data-ko="모든 참가자가 휴대폰을 먼저 흔들고 나중에 비튼다면 두 번째 동작에는 연습 효과가 섞입니다. 반대로 피로가 쌓여 더 어려워질 수도 있습니다.">If every participant shakes the phone first and twists it second, the second gesture benefits from practice. It might also suffer from fatigue.</p><p class="lesson-key" data-ko="참가자를 반으로 나눠 두 그룹의 순서를 바꾸고 각 참가자 안에서 두 동작의 결과를 비교합니다. 같은 사람이 여러 번 시도한 기록은 묶어서 분석합니다.">Give half the participants each order and compare the two gestures within each person. Keeping individual trials grouped by participant avoids counting repeated attempts as independent people.</p><div class="links"><a href="/projects/#robust-gestures" data-ko="휴대폰 제스처 프로젝트 보기 →">Robust Phone Gestures →</a></div></div>
+     <div class="lesson-demo math-example">
+    <p class="sample-label" data-ko="두 그룹의 동작 순서">Two balanced orders</p>
+    <table><thead><tr><th><span data-ko="그룹">Group</span></th><th><span data-ko="처음">First</span></th><th><span data-ko="다음">Second</span></th></tr></thead>
+         <tbody><tr><th>1</th><td class="lesson-pick"><span data-ko="흔들기">Shake</span></td><td><span data-ko="비틀기">Twist</span></td></tr>
+         <tr><th>2</th><td><span data-ko="비틀기">Twist</span></td><td class="lesson-pick"><span data-ko="흔들기">Shake</span></td></tr></tbody></table><div class="formula">A → B  /  B → A</div>
+    <p data-ko="동작 순서를 뒤집었을 때 어느 쪽이 유리한지도 바뀌는지 확인합니다. 결과가 뒤집히면 연습이나 피로의 영향을 살펴봅니다.">Check whether the apparent advantage switches with the order. A reversal is a reason to investigate practice or fatigue.</p>
+  </div>
+    </div><div class="course-example lesson" id="audio-feedback" data-topic="audio-feedback" aria-label="Auditory feedback" data-ko-label="청각 피드백">
+     <div class="example-copy"><h2 data-ko="공의 높이와 거리를 어떻게 소리로 전달할까?">How can a player hear both height and distance?</h2><p data-ko="Audio Pong에서는 패들을 어느 방향으로 움직일지, 공이 얼마나 빨리 도착할지 알아야 합니다. 신호 하나에 두 정보를 함께 담으면 의미가 모호해지기 쉽습니다.">In Audio Pong, a player needs to know which way to move the paddle and how soon the ball will arrive. One cue can easily become ambiguous if it carries both messages.</p><p class="lesson-key" data-ko="음높이는 패들에 대한 공의 상대적 높이를 나타냅니다. 공이 가까워질수록 신호 사이의 간격을 줄입니다. 한쪽을 고정하면 다른 단서를 제대로 알아듣는지 따로 확인할 수 있습니다.">Pitch encodes the ball’s height relative to the paddle. The interval between beeps gets shorter as the ball approaches. Holding one cue fixed makes it easier to test the other.</p><div class="links"><a href="/projects/#audio-pong" data-ko="Audio Pong 소리 듣기 →">Listen to Audio Pong →</a></div></div>
+     <div class="lesson-demo math-example">
+    <p class="sample-label" data-ko="두 가지 신호 구별하기">Try listening for two cues</p>
+    <svg viewBox="0 0 360 102" aria-hidden="true">
+          <path d="M12 79H348" stroke="#92acd8" stroke-width="1.3"/>
+          <g fill="currentColor"><rect x="25" y="65" width="5" height="13" rx="2"/><rect x="32" y="48" width="5" height="30" rx="2"/><rect x="39" y="21" width="5" height="57" rx="2"/><rect x="46" y="49" width="5" height="29" rx="2"/><rect x="53" y="62" width="5" height="16" rx="2"/><rect x="148" y="65" width="5" height="13" rx="2"/><rect x="155" y="48" width="5" height="30" rx="2"/><rect x="162" y="21" width="5" height="57" rx="2"/><rect x="169" y="49" width="5" height="29" rx="2"/><rect x="176" y="62" width="5" height="16" rx="2"/><rect x="245" y="65" width="5" height="13" rx="2"/><rect x="252" y="48" width="5" height="30" rx="2"/><rect x="259" y="21" width="5" height="57" rx="2"/><rect x="266" y="49" width="5" height="29" rx="2"/><rect x="273" y="62" width="5" height="16" rx="2"/><rect x="308" y="65" width="5" height="13" rx="2"/><rect x="315" y="48" width="5" height="30" rx="2"/><rect x="322" y="21" width="5" height="57" rx="2"/><rect x="329" y="49" width="5" height="29" rx="2"/><rect x="336" y="62" width="5" height="16" rx="2"/></g></svg><div class="formula">♪    ♪   ♪  ♪</div>
+    <p data-ko="점점 빨라지는 높은음은 공이 패들 위쪽에서 다가오고 있다는 뜻입니다. Audio Pong 예시에서 소리를 들어 보세요.">A high pitch with quickening beeps means the ball is above the paddle and getting closer. Try the sound preview in Audio Pong.</p>
+  </div>
+    </div>
+    <div class="turn-page" hidden>
+     <button type="button" data-shift="-1" aria-label="Previous example" data-ko-label="이전 예시"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+     <div class="turn-dots"><a href="#lab" aria-label="Gesture detection" data-ko-label="제스처 인식" title="Gesture detection" aria-current="true"></a><a href="#counterbalancing" aria-label="Order effects" data-ko-label="순서 효과" title="Order effects"></a><a href="#audio-feedback" aria-label="Auditory feedback" data-ko-label="청각 피드백" title="Auditory feedback"></a></div>
+     <button type="button" data-shift="1" aria-label="Next example" data-ko-label="다음 예시"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+    
+    <a href="#main" class="read-all"><span data-ko="목차로 돌아가기 ↑">Back to chapters ↑</span></a>
+  </section>
+ </div>
+  </main>
+  <footer class="shell footer"><span>© 2026 Elina Lee</span>
+  <div class="links"><a href="mailto:elianalee@uchicago.edu">elianalee@uchicago.edu</a>
+<a href="#top" data-ko="맨 위로">Back to top</a></div>
+  </footer>
+</body>
+</html>

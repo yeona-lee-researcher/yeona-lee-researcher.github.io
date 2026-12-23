@@ -55,6 +55,10 @@
   const key = 'elina-lee-language';
   const button = document.getElementById('lang');
   const labels = document.querySelectorAll('[data-ko]');
+  // Index the English source before restoring the reader's preferred language.
+  document.querySelectorAll('.topic').forEach(t=>{
+    t.dataset.english=t.closest('.unit').querySelector('h2').textContent+' '+t.textContent;
+  });
   const original = new Map([...labels].map(node => [node,node.textContent]));
   const alternatives = document.querySelectorAll('[data-ko-label]');
   const defaults = new Map([...alternatives].map(node=>[node,node.getAttribute('aria-label')]));
@@ -213,7 +217,7 @@
 ;(() => {
   const byId = id => document.getElementById(id);
   const sigma = byId('trip-sigma');
-  if (!sigma) return;
+
   const mins = n => n + (document.documentElement.lang.startsWith('ko') ? '분' : ' min');
   function drawTrip() {
     const s = Number(sigma.value);
@@ -234,6 +238,7 @@
     byId('trip-area').setAttribute('d', 'M249.33 141 L' + points.slice(350).join('L') + 'L416 141Z');
   }
   function choices(group, render) {
+    if (!byId(group)) return;
     const buttons = Array.from(byId(group).querySelectorAll('button[data-case]'));
     function refresh() {
       render(buttons.find(btn => btn.getAttribute('aria-pressed') === 'true').dataset.case);
@@ -263,54 +268,147 @@
     byId('gesture-errors').textContent = errors + ' / ' + mins(10);
     byId('gesture-frequency').textContent = (errors / 10).toFixed(1);
   });
+  if (!sigma) return;
   sigma.addEventListener('input', drawTrip);
   window.addEventListener('languagechange', drawTrip);
   drawTrip();
 })();
 
 ;(() => {
-  const toc=document.querySelector('.course-index');
-  if (!toc) return;
-  const topics=[...toc.querySelectorAll('a[href^="#"]')];
-  const pages=topics.map(a=>document.getElementById(a.hash.slice(1)));
-  const nav=document.createElement('nav');
-  nav.className='reading-nav';
-  pages.at(-1).after(nav);
-  let selected=0;
-  function updateNav(){
-    const ko=document.documentElement.lang==='ko';
-    nav.setAttribute('aria-label',ko?'노트 이동':'Note navigation');
-    nav.replaceChildren();
-    const add=(href,cls,label)=>{
-      const a=document.createElement('a');
-      a.href=href;
-      a.className=cls;
-      a.textContent=label;
-      nav.append(a);
-    };
-    const prev=topics[selected-1],next=topics[selected+1];
-    if (prev) add(prev.hash,'prev-note','← '+prev.textContent);
-    add('#contents','back-index',ko?'목차':'Index');
-    if (next) add(next.hash,'next-note',next.textContent+' →');
-  }
-  function selectNote(scroll) {
-    const index=topics.findIndex(a=>a.hash===location.hash);
-    if(index<0 && location.hash && nav.childElementCount) return;
-    selected=Math.max(index,0);
-    pages.forEach((page,i)=>{
-      page.hidden=i!==selected;
-      if(i===selected) topics[i].setAttribute('aria-current','location');
-      else topics[i].removeAttribute('aria-current');
+  const ko=()=>document.documentElement.lang==='ko';
+  for(const row of document.querySelectorAll('.course-row')) {
+    const slides=[...row.querySelectorAll('.course-example')];
+    const arrows=row.querySelector('.turn-page');
+    const dots=[...arrows.querySelectorAll('a')];
+    let index=0;
+    arrows.hidden=false;
+    function select(i,update=false) {
+      index=(i+slides.length)%slides.length;
+      slides.forEach((slide,n)=>{
+        slide.hidden=n!==index;
+        if(n===index) dots[n].setAttribute('aria-current','true');
+        else dots[n].removeAttribute('aria-current');
+      });
+      if(update) history.replaceState(null,'','#'+(row.id==='lab' && index===0?'lab':slides[index].dataset.topic));
+    }
+    function sync(){
+      const hash=location.hash.slice(1);
+      const n=slides.findIndex(el=>el.dataset.topic===hash);
+      if(n>=0 || hash===row.id) {
+        select(Math.max(n,0));
+        requestAnimationFrame(()=>row.scrollIntoView({block:'start',behavior:'instant'}));
+      }
+    }
+    arrows.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>select(index+Number(b.dataset.shift),true)));
+    dots.forEach((a,n)=>a.addEventListener('click',e=>{e.preventDefault();select(n,true)}));
+    arrows.addEventListener('keydown',e=>{
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+        e.preventDefault();select(index+(e.key==='ArrowLeft'?-1:1),true);
+        if(e.target.tagName==='A') dots[index].focus();
+      }
     });
-    updateNav();
-    if(index>=0 && scroll) {
-      const active=pages[index];
-      active.tabIndex=-1;
-      active.focus({preventScroll:true});
-      active.scrollIntoView({block:'start',behavior:'instant'});
+    let start=null;
+    row.addEventListener('touchstart',e=>{
+      start=!e.target.closest('a,button,input,textarea') && e.touches.length===1?e.touches[0]:null
+    },{passive:true});
+    row.addEventListener('touchend',e=>{
+      if(!start) return;
+      const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
+      start=null;
+      if(Math.abs(dx)>54 && Math.abs(dx)>2*Math.abs(dy))select(index+(dx<0?1:-1),true);
+    },{passive:true});
+    select(0);sync();
+    window.addEventListener('hashchange',sync);
+  }
+  const book=document.querySelector('.notebook');
+  if(!book) return;
+  const $=selector=>book.querySelector(selector);
+  const topics=[...book.querySelectorAll('.topic')];
+  const units=[...book.querySelectorAll('.unit')];
+  const boxes=[...book.querySelectorAll('details.solution')];
+  const query=$('input[type=search]'),expand=$('.toggle-all'),download=$('.export');
+  const clean=s=>s.toLowerCase().normalize('NFC').replace(/[\s·_–—-]+/g,'');
+  const key=id=>'elina-notebook-v1/'+book.dataset.book+'/'+id;
+  const index=topics.map(t=>{
+    const unit=t.closest('.unit');
+    const kr=[...t.querySelectorAll('[data-ko]')].map(el=>el.dataset.ko);
+    return clean([t.id,unit.id,unit.querySelector('h2 span').dataset.ko,t.dataset.english,...kr].join(' '));
+  });
+  const count=$('.book-count');
+  function refresh(){
+    query.placeholder=ko()?'이론·문제·메모 검색':'Search all notes';
+    const terms=query.value.trim().split(/\s+/).map(clean).filter(Boolean);
+    let matches=0;
+    topics.forEach((t,i)=>{
+      const text=index[i]+' '+clean(t.querySelector('textarea').value);
+      t.hidden=!terms.every(word=>text.includes(word));
+      if(!t.hidden)matches++;
+    });
+    units.forEach(unit=>unit.hidden=!unit.querySelector('.topic:not([hidden])'));
+    count.textContent=ko()?matches+' / '+topics.length+'개 주제':matches+' of '+topics.length+' topics';
+    $('.no-results').hidden=matches!==0;
+    expand.textContent=expand.getAttribute('aria-pressed')==='true'?(ko()?'풀이 모두 닫기':'Hide all solutions'):(ko()?'풀이 모두 열기':'Show all solutions');
+    download.hidden=!topics.some(t=>t.querySelector('textarea').value.trim());
+  }
+  query.addEventListener('input',()=>{
+    refresh();
+    if(location.hash)history.replaceState(null,'',location.href.split('#')[0]);
+    if(window.scrollY>book.querySelector('.book-grid').offsetTop)book.querySelector('.book-grid').scrollIntoView({behavior:'instant'});
+  });
+  expand.addEventListener('click',()=>{
+    const open=expand.getAttribute('aria-pressed')!=='true';
+    boxes.forEach(el=>el.open=open);
+    expand.setAttribute('aria-pressed',String(open));
+    refresh();
+  });
+  for(const topic of topics) {
+    const box=topic.querySelector('.memo-box'),toggle=topic.querySelector('.memo-toggle'),field=box.querySelector('textarea'),status=box.querySelector('small');
+    try{field.value=localStorage.getItem(key(topic.id))||''}catch{}
+    const tag=()=>toggle.classList.toggle('has-note',!!field.value.trim());
+    tag();
+    toggle.addEventListener('click',()=>{
+      box.hidden=!box.hidden;
+      toggle.setAttribute('aria-expanded',String(!box.hidden));
+      if(!box.hidden)field.focus();
+    });
+    field.addEventListener('input',()=>{
+      try{
+        if(field.value.trim())localStorage.setItem(key(topic.id),field.value);
+        else localStorage.removeItem(key(topic.id));
+        status.textContent=ko()?'이 브라우저에 저장됨':'Saved in this browser';
+      }catch{status.textContent=ko()?'저장할 수 없습니다. 메모를 내려받으세요.':'Storage unavailable. Download notes to keep them.'}
+      tag();
+      download.hidden=!topics.some(t=>t.querySelector('textarea').value.trim());
+    });
+  }
+  download.addEventListener('click',()=>{
+    const text=topics.filter(t=>t.querySelector('textarea').value.trim()).map(t=>
+      t.querySelector('h3').textContent+'\n'+t.querySelector('textarea').value+'\n').join('\n');
+    const url=URL.createObjectURL(new Blob(['\uFEFF',text],{type:'text/plain;charset=utf-8'}));
+    const a=document.createElement('a');a.href=url;a.download=book.dataset.book+'-my-notes.txt';
+    a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  });
+  window.addEventListener('languagechange',()=>{refresh();book.querySelectorAll('.memo-box small').forEach(t=>t.textContent='')});
+  function jump(){
+    const current=document.getElementById(location.hash.slice(1));
+    if(!current) return;
+    if(current.matches('.unit, .topic')){
+      query.value='';refresh();
+      requestAnimationFrame(()=>current.scrollIntoView({behavior:'instant',block:'start'}));
     }
   }
-  selectNote(true);
-  window.addEventListener('hashchange',()=>selectNote(true));
-  window.addEventListener('languagechange',updateNav);
+  book.querySelectorAll('.chapters nav a').forEach(a=>a.addEventListener('click',()=>{query.value='';refresh()}));
+  refresh();jump();
+  window.addEventListener('hashchange',jump);
+})();
+;(() => {
+  const sigma=document.getElementById('loss-sigma');
+  if (!sigma) return;
+  const render=()=>{
+    const s=Number(sigma.value);
+    document.getElementById('loss-read').textContent=s.toFixed(1);
+    document.getElementById('loss-value').textContent=(Math.log(s)+8/(s*s)).toFixed(2);
+  };
+  sigma.addEventListener('input',render);
+  render();
 })();

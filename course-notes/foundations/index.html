@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-ko="인공지능의 기초 · Elina Lee">Foundations of AI · Elina Lee</title>
+  <meta name="description" content="Elina Lee, University of Chicago. Machine learning for semiconductor manufacturing, clinical prediction and collective reasoning.">
+  <link rel="icon" href="/assets/img/eden-icon-32.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/eden-icon-180.png">
+  <script>
+    // Reserve the first drawing for the first visit in this tab. Default to visible ink.
+    try {
+      if (!sessionStorage.getItem('elina-ink-seen') && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        document.documentElement.classList.add('ink-pending');
+      }
+    } catch { /* Storage unavailable. Hover remains available. */ }
+  </script>
+  <link rel="preload" as="image" href="/assets/img/elina-yeon-lee.png">
+  <link rel="stylesheet" href="/assets/archive.css?v=20261223-library">
+  <script src="/assets/archive.js?v=20261223-library" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main" data-ko="본문으로 이동">Skip to content</a>
+  <header class="mast shell">
+    <a class="signature" href="/" aria-label="Elina Yeon Lee home" data-ko-label="Elina Yeon Lee 홈">
+      <svg viewBox="0 145 2172 468" width="2172" height="468" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="ink-density" color-interpolation-filters="sRGB">
+            <feBlend in="SourceGraphic" in2="SourceGraphic" mode="multiply"/>
+          </filter>
+          <mask id="ink-trail" maskUnits="userSpaceOnUse" x="0" y="145" width="2172" height="468">
+            <g stroke="white" fill="none" stroke-width="36" stroke-linejoin="round" stroke-linecap="round">
+          <path class="pen-path" pathLength="1" style="--start:0ms;--time:619ms" d="M31 427 C35 385 117 330 236 306 C300 294 368 281 413 242 C450 211 440 189 402 206 C349 230 287 318 350 329 C303 327 188 396 194 459 C199 521 295 497 421 376 C474 327 574 224 555 210 C535 190 435 324 416 393 C397 465 478 430 544 354 C508 393 501 451 575 390 C598 371 636 327 622 366 L596 416 C617 387 684 326 674 368 C665 405 665 433 747 370 C769 344 793 334 798 350 C796 334 769 345 749 370 C702 432 785 400 809 344 C773 397 794 458 892 363"/>
+          <path class="pen-path" pathLength="1" style="--start:655ms;--time:38ms" d="M572 306 L578 301"/>
+          <path class="pen-path" pathLength="1" style="--start:729ms;--time:549ms" d="M933 313 C891 309 910 243 996 207 C1075 174 1081 191 1047 241 C928 418 988 429 1166 249 C1226 188 1184 194 1139 277 C1108 327 1085 386 1065 425 C1022 528 955 588 929 568 C899 538 970 452 1065 425 C1139 404 1207 377 1205 351 C1202 323 1131 387 1163 413 C1190 434 1258 373 1274 357 Q1286 350 1297 348 C1266 354 1236 414 1267 411 C1287 408 1315 377 1312 357 C1309 333 1278 365 1314 372 C1334 377 1370 359 1390 346 C1404 340 1365 398 1360 414 C1379 385 1442 330 1436 363 C1412 450 1483 412 1534 363"/>
+          <path class="pen-path" pathLength="1" style="--start:1314ms;--time:386ms" d="M1621 324 C1652 311 1734 321 1814 243 C1856 201 1842 171 1809 206 C1746 269 1683 419 1594 478 C1533 521 1513 461 1565 429 C1643 380 1703 501 1824 390 C1898 362 1883 321 1847 359 C1783 427 1859 449 1929 389 C2005 365 1983 318 1947 362 C1856 463 2071 427 2141 358"/>
+            </g>
+          </mask>
+        </defs>
+        <image href="/assets/img/elina-yeon-lee.png" width="2172" height="724" filter="url(#ink-density)"/>
+      </svg>
+    </a>
+    <nav class="nav" aria-label="Main navigation" data-ko-label="주요 메뉴"><a href="/work/" data-ko="경력">Work</a>
+<a href="/projects/" data-ko="프로젝트">Projects</a>
+<a href="/research/" data-ko="연구">Research</a>
+<a href="/course-notes/" aria-current="page" data-ko="수업 노트">Course Notes</a>
+<a href="/about/" data-ko="소개">About</a>
+</nav>
+    <button type="button" class="lang" id="lang" lang="ko" hidden>한국어</button>
+  </header>
+  <main class="shell" id="main">
+<div class="notebook" data-book="foundations">
+  <div class="book-title">
+    <div class="book-mast"><a href="/course-notes/#foundations" data-ko="← 수업 노트">← Course Notes</a> <span>·</span> 37711 <span>·</span> <span data-ko="2026년 가을">Autumn 2026</span></div>
+    <div class="book-name"><h1><span data-ko="인공지능의 기초">Foundations of AI</span></h1><span class="resources"><a class="resource-github" href="https://github.com/yeona-lee-researcher/Foundation-of-AI-2026-Fall" aria-label="Foundations of AI · GitHub repository" data-ko-label="인공지능의 기초 · GitHub 저장소" title="Foundations of AI · GitHub repository" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span aria-hidden="true" data-ko="GitHub 저장소">GitHub repository</span></a><a class="resource-pdf" href="/course-notes/foundations/guide.pdf" aria-label="Foundations of AI · Downloadable PDF" data-ko-label="인공지능의 기초 · 한영 PDF" title="Foundations of AI · Downloadable PDF" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10V2h9l5 5v3M14 2v5h5M5 20v2h14v-2"/><path d="M3 18v-6h2a1.8 1.8 0 0 1 0 3.6H3M10 12v6h1a3 3 0 0 0 0-6h-1M18 18v-6h4M18 15h3"/></svg><span aria-hidden="true" data-ko="한영 PDF">Downloadable PDF</span></a><a class="resource-app" href="/course-notes/foundations/#lab" aria-label="Foundations of AI · Interactive programs" data-ko-label="인공지능의 기초 · 프로그램 실습" title="Foundations of AI · Interactive programs"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.8" y="3" width="20.4" height="16.5" rx="2"/><path d="M2 7h20M5 5.1h.1M8 5.1h.1"/><path d="M10 10.3l5 3-5 3z" fill="currentColor" stroke-width="1.25"/></svg><span aria-hidden="true" data-ko="프로그램 실습">Interactive programs</span></a></span></div>
+    <p><span data-ko="강의 주제와 과제, 중간·기말 범위에 맞춰 새로 만든 연습 문제와 풀이입니다.">Original exercises organized by lecture topic, homework and exam.</span></p>
+  </div>
+  <div class="book-grid">
+   <aside class="chapters">
+    <label class="find-topic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6.6"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="Search notes" aria-label="Search notes" data-ko-label="노트 검색" autocomplete="off"></label>
+    <div class="book-count" role="status"></div>
+    <nav aria-label="Chapters" data-ko-label="목차"><a href="#theory" data-jump="theory"><span data-ko="이론">Theory</span></a><a href="#causality" data-jump="causality"><span data-ko="인과추론">Causality</span></a><a href="#fairness" data-jump="fairness"><span data-ko="공정성">Fairness</span></a><a href="#hw1" data-jump="hw1"><span data-ko="HW1">HW1</span></a><a href="#hw2" data-jump="hw2"><span data-ko="HW2">HW2</span></a><a href="#hw3" data-jump="hw3"><span data-ko="HW3">HW3</span></a><a href="#hw4" data-jump="hw4"><span data-ko="HW4">HW4</span></a><a href="#midterm" data-jump="midterm"><span data-ko="중간고사">Midterm</span></a><a href="#final" data-jump="final"><span data-ko="기말고사">Final</span></a><a href="#lab"><span data-ko="실습">Interactive examples</span></a></nav>
+    <div class="book-tools">
+     <button class="toggle-all" type="button" aria-pressed="false"><span data-ko="풀이 모두 열기">Show all solutions</span></button>
+     <button class="export" type="button" hidden><span data-ko="내 메모 내려받기">Save my notes as text</span></button>
+    </div>
+   </aside>
+   <div class="lessons">
+    <div class="no-results" hidden><span data-ko="검색 결과가 없습니다. 다른 단어를 입력해 보세요.">No matching topics. Try a different word.</span></div>
+    <section class="unit" id="theory"><h2><span data-ko="이론">Theory</span></h2><article class="topic" id="empirical-risk">
+    <h3><a href="#empirical-risk"><span data-ko="위험과 경험위험">Risk and empirical risk</span></a></h3>
+    <p><span data-ko="손실은 예측 한 건에서 생기는 오차를 측정합니다. 위험은 미래 관측치에 대한 평균 손실입니다. 경험위험 최소화(ERM)는 알 수 없는 평균을 훈련 자료의 평균으로 대신합니다.">A loss measures a single mistake. Risk averages that loss over future observations. Empirical risk minimization (ERM) replaces the unknown average with the average over training data.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="정답이 1, 2, 6일 때 2와 3을 각각 상수로 예측하면 어느 쪽의 평균제곱오차가 작을까요?">For targets 1, 2 and 6, compare constant predictions of 2 and 3 under squared loss.</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">R = Σ (yᵢ − c)² / n</div><p><span data-ko="2로 예측하면 제곱 오차 합이 1 + 0 + 16 = 17입니다. 3으로 예측하면 4 + 1 + 9 = 14입니다. 각각 3으로 나누면 3을 예측한 경우가 더 작습니다. 새 자료에서도 유리한지는 별도 시험 자료로 확인합니다.">At 2 the squared errors sum to 1 + 0 + 16 = 17. At 3 the sum is 4 + 1 + 9 = 14. Divide both by 3. Prediction 3 wins on this sample. A separate test set checks whether that advantage lasts.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-empirical-risk"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-empirical-risk" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article><article class="topic" id="least-squares">
+    <h3><a href="#least-squares"><span data-ko="최소제곱법과 정규방정식">Least squares and normal equations</span></a></h3>
+    <p><span data-ko="선형회귀의 최소제곱법(OLS)은 잔차 제곱합을 최소화합니다. 기울기는 −2Xᵀ(y − Xβ)입니다. 최솟값에서 잔차 벡터와 설계행렬의 각 열은 직교합니다.">Ordinary least squares (OLS) fits a linear prediction by minimizing squared residuals. Its gradient is −2Xᵀ(y − Xβ). At a minimum each design column is orthogonal to the residual vector.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="세 점 (0, 1), (1, 2), (2, 6)에 절편을 포함한 직선을 적합해 보세요.">Fit a line with intercept to (0, 1), (1, 2) and (2, 6).</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">XᵀXβ = Xᵀy</div><p><span data-ko="평균은 각각 1과 3입니다. 중심화한 값의 곱을 더하면 2 + 0 + 3 = 5이고 x의 편차 제곱합은 2입니다. 기울기는 2.5이고 절편은 3 − 2.5 = 0.5입니다. 잔차 0.5, −1, 0.5의 합은 0입니다.">The means are 1 and 3. The centered cross-product is 2 + 0 + 3 = 5 and the x sum of squares is 2. The slope is 2.5. The intercept is 3 − 2.5 = 0.5. The residuals 0.5, −1, 0.5 sum to zero.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-least-squares"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-least-squares" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article><article class="topic" id="gradient-descent">
+    <h3><a href="#gradient-descent"><span data-ko="경사하강법과 확률적 경사하강법">Gradient descent and SGD</span></a></h3>
+    <p><span data-ko="경사하강법은 미분값의 반대 방향으로 이동합니다. 확률적 경사하강법(SGD)은 무작위 표본 한 개나 미니배치로 기울기를 추정합니다. 보폭이 지나치게 크면 최솟점을 넘어 손실이 커질 수 있습니다.">Gradient descent moves opposite the derivative. Stochastic gradient descent uses a random example or minibatch to estimate the gradient. A large step can cross the minimum and increase the loss.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="손실이 (w − 3)²일 때 w = 0에서 시작합니다. 학습률 0.25와 1.2를 비교하세요.">Start at w = 0 with loss (w − 3)². Try step sizes 0.25 and 1.2.</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">w′ = w − η · 2(w − 3)</div><p><span data-ko="처음 기울기는 −6입니다. 작은 보폭에서는 1.5로 이동해 손실이 9에서 2.25로 줄어듭니다. 큰 보폭에서는 7.2까지 이동해 손실이 17.64로 늘어납니다. 수렴하려면 |1 − 2η| &lt; 1이어야 합니다.">The initial gradient is −6. The small step reaches 1.5 and the loss falls from 9 to 2.25. The large step reaches 7.2 and raises the loss to 17.64. Convergence here requires |1 − 2η| &lt; 1.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-gradient-descent"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-gradient-descent" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article><article class="topic" id="mle">
+    <h3><a href="#mle"><span data-ko="가능도와 정규 오차, 평균제곱오차">Likelihood, Gaussian errors and MSE</span></a></h3>
+    <p><span data-ko="최대가능도추정(MLE)은 모형을 정한 뒤 관측한 자료의 가능도를 가장 크게 하는 모수를 찾습니다. 독립인 정규 오차가 같은 고정 분산을 가지면 음의 로그가능도는 제곱 오차 합에 상수를 곱하고 더한 꼴입니다.">Maximum likelihood estimation (MLE) picks parameters that make the data most likely under a specified model. Independent Gaussian errors with a common fixed variance turn negative log likelihood into a scaled sum of squares plus a constant.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="표준편차가 모두 2일 때 잔차가 (1, 3)인 모형과 (2, 2)인 모형을 비교하세요.">Compare residuals (1, 3) and (2, 2) with a common standard deviation of 2.</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">−log L = C + Σ rᵢ² / (2σ²)</div><p><span data-ko="제곱 오차 합은 10과 8입니다. 8로 나누면 각각 1.25와 1입니다. 두 번째 모형의 음의 로그가능도가 더 작습니다. 관측치마다 σ가 다르면 log σ 항도 포함해야 합니다.">The sums of squares are 10 and 8. Divide by 8 to get 1.25 and 1. The second model has the smaller negative log likelihood. If σ varies across examples, the log σ terms must also be included.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-mle"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-mle" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article><article class="topic" id="binary-loss">
+    <h3><a href="#binary-loss"><span data-ko="로지스틱 회귀와 교차 엔트로피">Logistic regression and cross-entropy</span></a></h3>
+    <p><span data-ko="이진 결과에서 로짓 z를 p = 1/(1 + exp(−z))로 바꾸면 확률이 됩니다. 이진 교차 엔트로피를 z로 미분하면 p − y입니다. 이 값이 역전파되는 오차 신호입니다.">For a binary outcome, a logit z becomes a probability p = 1/(1 + exp(−z)). The derivative of binary cross-entropy with respect to z is p − y. This is the error signal sent backward.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="실제 정답이 1일 때 예측 확률 0.8과 0.2를 비교하세요.">The true label is 1. Compare probabilities 0.8 and 0.2.</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">ℓ = −y log p − (1−y) log(1−p)</div><p><span data-ko="−log p만 남습니다. 손실은 약 0.223과 1.609입니다. 미분값은 −0.2와 −0.8입니다. 경사하강법은 두 로짓을 모두 키우며 실제 정답에서 먼 두 번째 예측을 더 많이 보정합니다.">Only −log p remains. The losses are about 0.223 and 1.609. Both derivatives are negative, −0.2 and −0.8. Gradient descent increases both logits, with a larger correction for the less accurate forecast.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-binary-loss"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-binary-loss" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article><article class="topic" id="decision-rule">
+    <h3><a href="#decision-rule"><span data-ko="예측과 의사결정 임계값">Prediction and decision thresholds</span></a></h3>
+    <p><span data-ko="확률을 추정하는 일과 행동을 선택하는 일에는 다른 기준이 필요합니다. 의사결정 규칙은 같은 예측 확률을 사용해 각 행동의 기대 손실을 비교합니다.">Probability estimation and action selection solve different problems. A decision rule compares the expected losses of available actions using the same probability estimate.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="결함을 놓치면 비용이 9, 오경보는 1, 정답은 0입니다. 결함 확률이 0.15라면 경보를 울릴까요?">A missed fault costs 9 units. A false alarm costs 1. Correct actions cost zero. At a predicted fault probability of 0.15, should the system warn?</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">Warn if 1 − p &lt; 9p</div><p><span data-ko="경보를 울리면 기대 비용은 0.85이고, 울리지 않으면 1.35입니다. 경보를 울리는 편이 낫습니다. 두 비용이 같은 지점은 1 − p = 9p, 즉 0.10입니다. 기준을 0.50으로 두면 이 비용 차이를 놓칩니다.">Warning costs 0.85 in expectation. Silence costs 1.35. Warn. The break-even point solves 1 − p = 9p, so the threshold is 0.10. A default threshold of 0.50 would miss this trade-off.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-decision-rule"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-decision-rule" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article><article class="topic" id="bias-variance">
+    <h3><a href="#bias-variance"><span data-ko="편향, 분산과 시험 오차">Bias, variance and test error</span></a></h3>
+    <p><span data-ko="입력을 고정한 뒤 서로 다른 훈련 표본에서 얻은 제곱 시험 오차를 평균하면 불가피한 잡음, 편향의 제곱, 분산으로 나뉩니다. 모형이 유연해지면 편향은 줄고 분산은 커질 수 있습니다.">For squared loss at a fixed input, average test error across independent training samples splits into irreducible noise, squared bias and variance. A more flexible estimator may trade lower bias for higher variance.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="참평균은 4입니다. 모형은 같은 확률로 2 또는 4를 예측합니다. 잡음 분산이 3이면 기대 시험 오차는 얼마일까요?">The true mean is 4. A model predicts 2 or 4 with equal probability. The noise variance is 3. What is the expected test error?</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">MSE = noise + bias² + variance</div><p><span data-ko="예측 평균은 3입니다. 편향의 제곱은 (3 − 4)² = 1입니다. 각각의 예측은 3에서 1만큼 떨어져 있어 분산도 1입니다. 세 항을 더하면 3 + 1 + 1 = 5입니다.">The mean prediction is 3. Squared bias is (3 − 4)² = 1. Each prediction lies one unit from 3, giving variance 1. Add 3 + 1 + 1 to get 5.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-bias-variance"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-bias-variance" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article><article class="topic" id="validation-bounds">
+    <h3><a href="#validation-bounds"><span data-ko="모형 선택과 일반화 경계">Model selection and generalization</span></a></h3>
+    <p><span data-ko="독립 검증 자료를 보기 전에 예측기 M개를 정합니다. 각 예측기의 손실이 서로 독립인 관측치에서 0과 1 사이에 있으면 Hoeffding 부등식과 합집합 상계로 모든 후보의 오차 차이를 동시에 제한합니다.">For M predictors fixed before examining an independent validation sample, Hoeffding’s inequality and a union bound control all M gaps at once. Assume independent losses between zero and one for each predictor.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="고정된 모형 10개를 표본 1,000개로 평가합니다. 실패 확률 0.05에서 양측 균일 오차의 상계는 얼마일까요?">How large is the two-sided uniform error bound for 10 fixed models evaluated on 1,000 examples with failure probability 0.05?</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">ε = √[log(2M/δ) / (2n)]</div><p><span data-ko="2M exp(−2nε²)을 0.05와 같게 두면 √(log 400 / 2000) ≈ 0.0547입니다. 선택된 모형을 포함해 모든 후보에서 위험과 검증 오차의 차이가 5.47%p 이내일 확률이 적어도 95%입니다.">Set 2M exp(−2nε²) equal to 0.05. Solving gives √(log 400 / 2000) ≈ 0.0547. The bound allows a 5.47 percentage point gap for every candidate, including the one selected.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-validation-bounds"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-validation-bounds" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article><article class="topic" id="regularization">
+    <h3><a href="#regularization"><span data-ko="L1 규제와 L2 규제">L1 and L2 regularization</span></a></h3>
+    <p><span data-ko="L1 규제는 0에 뾰족한 모서리가 있어 계수를 정확히 0으로 만들 수 있습니다. L2 규제는 부드럽게 계수를 줄입니다. 손실의 크기에 따라 같은 규제 계수의 의미도 달라집니다.">An L1 penalty creates a corner at zero and can set coefficients exactly to zero. An L2 penalty shrinks smoothly. The scale of the loss determines how to interpret the penalty weight.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="기본 손실 (w − 2)²/2에 3|w| 또는 3w²/2를 더했을 때 최솟점을 비교하세요.">Minimize (w − 2)²/2 plus either 3|w| or 3w²/2.</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">L1 → 0     ·     L2 → 0.5</div><p><span data-ko="L1에서는 2에서 3을 뺀 뒤 0보다 작으면 0으로 정하므로 max(2 − 3, 0) = 0입니다. L2에서는 미분한 값 w − 2 + 3w를 0으로 놓으면 4w = 2, 즉 w = 0.5입니다.">L1 soft-thresholds 2 by 3, giving max(2 − 3, 0) = 0. For L2, set the derivative w − 2 + 3w to zero. That gives 4w = 2 and w = 0.5.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-regularization"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-regularization" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article><article class="topic" id="features">
+    <h3><a href="#features"><span data-ko="특징 변환, 커널과 신경망">Feature maps, kernels and neural networks</span></a></h3>
+    <p><span data-ko="가중치에 대해 선형인 모형도 입력에 대해서는 비선형일 수 있습니다. 커널은 특징 변환 후의 내적입니다. 무작위 푸리에 특징은 특정 커널을 근사합니다. 신경망은 은닉 특징 자체를 데이터에서 학습할 수 있습니다.">A model linear in its weights can still be nonlinear in its input. A kernel measures an inner product after a feature transformation. Random Fourier features approximate certain kernels. A neural network can instead learn its hidden features.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="φ(x) = (x, x²)일 때 2와 −1의 커널값은 얼마일까요?">For φ(x) = (x, x²), what is the kernel at 2 and −1?</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">K(x,z) = xz + x²z²</div><p><span data-ko="입력을 (2, 4)와 (−1, 1)로 바꾸면 내적은 −2 + 4 = 2입니다. 원래 입력의 부호가 서로 달라도 제곱한 특징의 곱은 양수입니다.">Transform the inputs to (2, 4) and (−1, 1). The inner product is −2 + 4 = 2. The squared feature contributes positively even though the raw inputs have opposite signs.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-features"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-features" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article><article class="topic" id="tree-splits">
+    <h3><a href="#tree-splits"><span data-ko="결정 트리와 랜덤 포레스트">Decision trees and random forests</span></a></h3>
+    <p><span data-ko="회귀 트리는 잎 안의 제곱 오차를 줄이는 분할을 찾습니다. 랜덤 포레스트는 재표집한 자료와 무작위로 선택한 특징으로 만든 나무들의 예측을 평균해 공통 오차를 줄이려 합니다.">A regression tree chooses a split by reducing squared error within its leaves. A random forest averages trees trained with resampling and random feature subsets to limit shared errors.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="한 잎의 값이 1, 3, 7, 9입니다. 앞의 두 값과 뒤의 두 값으로 나누면 제곱 오차 합이 얼마나 줄어들까요?">A leaf contains 1, 3, 7 and 9. What is the reduction in squared error if we split it into two adjacent pairs?</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">Gain = 40 − (2 + 2) = 36</div><p><span data-ko="원래 평균은 5이고 제곱 오차 합은 16 + 4 + 4 + 16입니다. 새 평균은 2와 8입니다. 잔차 네 개의 절댓값이 모두 1이므로 제곱 오차 합은 36만큼 줄어듭니다.">The original mean is 5 and the squared errors sum to 16 + 4 + 4 + 16. The new means are 2 and 8. Each of the four residuals now has magnitude 1. The split reduces the sum by 36.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-tree-splits"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-tree-splits" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article><article class="topic" id="boosting">
+    <h3><a href="#boosting"><span data-ko="경사 부스팅과 축소율">Gradient boosting and shrinkage</span></a></h3>
+    <p><span data-ko="부스팅은 현재 예측기에 작은 보정 항을 더합니다. 새 나무는 손실의 음의 기울기에 적합합니다. 제곱 오차를 2로 나눈 손실에서는 음의 기울기가 잔차와 같습니다.">Boosting adds a small correction to the current predictor. A new tree fits the negative gradient of the loss. For half squared error the negative gradient equals the residual.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="현재 예측이 4일 때 새 나무가 3을 보정하라고 합니다. 학습률이 0.2이고 목표값이 7이면 어떻게 변할까요?">A tree predicts a correction of 3 when the current prediction is 4. What happens with a learning rate of 0.2 and a target of 7?</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">Fₜ₊₁ = Fₜ + ηhₜ</div><p><span data-ko="보정량은 0.2 × 3 = 0.6입니다. 예측은 4.6으로 바뀌고 잔차는 2.4로 줄어듭니다. 제곱 오차를 2로 나눈 손실은 4.5에서 2.88로 감소합니다. 나무를 언제까지 추가할지는 검증 손실로 판단합니다.">The update is 0.2 × 3 = 0.6. The prediction becomes 4.6 and the residual drops to 2.4. Half squared error falls from 4.5 to 2.88. Monitor validation loss to choose when to stop adding trees.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-boosting"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-boosting" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article></section><section class="unit" id="causality"><h2><span data-ko="인과추론">Causality</span></h2><article class="topic" id="observation-intervention">
+    <h3><a href="#observation-intervention"><span data-ko="관측과 개입의 차이">Prediction and intervention</span></a></h3>
+    <p><span data-ko="구조적 인과모형은 변수마다 값이 정해지는 규칙을 둔다. 관측은 그 규칙에 따라 A가 특정 값이 된 사례를 고른다. 개입은 A의 규칙만 바꾸고 나머지 규칙은 그대로 둔다.">A structural causal model gives each variable a rule. Observing A selects cases where its rule produced that value. An intervention replaces the rule for A and leaves the other rules in place.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="학생 절반은 사전 경험이 있고 그들만 워크숍에 참여한다. 경험 여부 U와 참여 여부 A는 둘 다 0 또는 1이고 A = U다. 점수가 Y = 5 + 2U + A라면 관측된 점수 차이와 전원 참여·전원 불참의 차이는 각각 얼마일까?">Half the students have prior experience U = 1. Only those students take a workshop, so A = U. Scores follow Y = 5 + 2U + A. How does the observed gap compare with the effect of making everyone attend?</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">E[Y | A=1] = 8    E[Y | do(A=1)] = 7</div><p><span data-ko="참여자는 8점, 불참자는 5점으로 3점 차이다. 모두 참여하면 평균 7점이고 모두 불참하면 6점이다. 인과효과는 1점이다. 관측만으로 알 수 없는 비교를 여기서는 주어진 모형으로 계산했다.">Attendees score 8 and others score 5, a gap of 3. If everyone attends, the mean is 7. If nobody attends, it is 6. The causal effect is 1 point. Here the model supplies information missing from the observations.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-observation-intervention"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-observation-intervention" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article><article class="topic" id="dag-paths">
+    <h3><a href="#dag-paths"><span data-ko="어떤 경로가 열릴까?">Which paths stay open?</span></a></h3>
+    <p><span data-ko="방향성 비순환 그래프에서 사슬이나 갈림길의 가운데 변수를 조건으로 고정하면 경로가 닫힌다. 충돌점이나 그 자손을 고정하면 경로가 열릴 수 있다. 모든 경로가 닫히는 d-분리가 성립하면 그래프의 마르코프 가정 아래 조건부 독립이다.">In a directed acyclic graph, conditioning on the middle node blocks a chain or a fork. Conditioning on a collider or its descendant can open a path. When all paths are blocked, d-separation implies conditional independence under the graph&#x27;s Markov assumption.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="독립인 두 센서가 각각 ½의 확률로 작동한다. 어느 하나라도 작동하면 경보가 울린다. 경보가 울렸고 첫 번째 센서는 작동하지 않았다면 두 번째 센서가 작동했을 확률은?">Two independent sensors each fire with probability ½. An alarm sounds if either fires. Given that the alarm sounded and the first sensor stayed silent, how likely is the second to have fired?</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">X → Alarm ← Y    P(Y=1 | Alarm=1, X=0) = 1</div><p><span data-ko="두 번째 센서가 반드시 작동했다. 경보만 알 때는 가능한 세 경우 중 두 경우에서 두 번째 센서가 작동했다. 첫 번째가 멈췄다는 조건을 더하면 확률이 ⅔에서 1로 오른다. 경보를 조건으로 두 센서가 연결된 것이다.">The second sensor must have fired. Given the alarm alone, it fires in two of three equally likely cases. Learning the first sensor was silent raises the probability from ⅔ to 1. Selecting on the alarm links the sensors.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-dag-paths"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-dag-paths" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article><article class="topic" id="ate-att">
+    <h3><a href="#ate-att"><span data-ko="누구의 평균 효과일까?">Whose treatment effect?</span></a></h3>
+    <p><span data-ko="잠재결과 Y(1)과 Y(0)을 비교한다. 일관성, 조건부 교환가능성, 양의 확률 조건이 성립하면 뒷문 경로를 차단하는 적절한 처치 전 변수들로 보정할 수 있다. 플러그인 추정은 두 조건에서 예측한 결과의 차이를 평균한다.">Compare potential outcomes Y(1) and Y(0). With consistency, conditional exchangeability and overlap, we can adjust for a valid set of pre-treatment variables blocking backdoor paths. A plug-in estimate averages fitted outcome differences.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="튜토리얼 효과는 입문자에게 6점, 상급자에게 2점이다. 입문자가 전체의 절반, 참여자의 ¼이라면 전체 평균 처치효과와 참여자 평균 처치효과는 각각 얼마일까?">A tutorial adds 6 points for beginners and 2 for advanced learners. Beginners make up half of all learners and a quarter of participants. What are the average effects for everyone and for those who took the tutorial?</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">ATE = ½×6 + ½×2    ATT = ¼×6 + ¾×2</div><p><span data-ko="전체 평균 처치효과 ATE는 4점, 참여자 평균 처치효과 ATT는 3점이다. 두 집단에 적용한 효과는 같다. ATT에서는 참여자의 ¾를 차지하는 상급자의 비중이 더 크다.">The ATE is 4 points and the ATT is 3. Both use the same two effects. The ATT gives more weight to advanced learners because they account for three quarters of participants.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-ate-att"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-ate-att" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article><article class="topic" id="inverse-weighting">
+    <h3><a href="#inverse-weighting"><span data-ko="성향점수와 역확률 가중치">Propensity scores and inverse weights</span></a></h3>
+    <p><span data-ko="성향점수 e(X)는 X가 주어졌을 때 처치를 받을 확률이다. 전원이 처치를 받았을 때의 평균을 추정하려면 처치받은 사람의 관측값에 1/e(X)를 곱한다. 하예크 추정량은 이 가중치의 합으로 나눈다.">The propensity score e(X) is the probability of receiving treatment given X. To estimate the treated potential outcome mean for everyone, weight each observed treated outcome by 1/e(X). The Hájek estimator normalizes by the sum of these weights.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="5명 중 처치받은 두 사람의 결과가 3과 9이고 성향점수가 각각 ¼과 ½이다. 역확률 가중 추정과 정규화한 추정의 차이는?">In a sample of five, the two treated people have outcomes 3 and 9 and propensity scores ¼ and ½. How do the standard inverse probability estimate and the normalized estimate differ?</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">4×3 + 2×9 = 30    30/5 = 6    30/6 = 5</div><p><span data-ko="가중치는 4와 2다. 기본 역확률 가중법은 30을 전체 표본 수 5로 나눠 6을 얻는다. 하예크 방식은 가중치 합 6으로 나눠 5를 얻는다. 두 방식 모두 성향점수가 작으면 한 관측값의 영향이 커질 수 있다.">The weights are 4 and 2. Standard IPTW divides 30 by the sample size, giving 6. Hájek divides by the weight sum, giving 5. A small propensity score can give one observation a large influence in either estimator.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-inverse-weighting"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-inverse-weighting" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article><article class="topic" id="doubly-robust">
+    <h3><a href="#doubly-robust"><span data-ko="결과 예측에 잔차를 더하는 이유">Correcting an outcome prediction</span></a></h3>
+    <p><span data-ko="증강 역확률 가중법은 각 사람이 처치를 받았을 때의 결과 예측값 m에서 시작한다. 실제 처치를 받은 사람에게는 관측값과 예측값의 차이를 성향점수 e로 나누어 더한다.">Augmented inverse probability weighting starts with a prediction m for each person&#x27;s outcome under treatment. For people who received treatment, it adds the observed prediction error divided by their propensity score e.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="처치받은 사람의 예측값은 7, 관측값은 8, 성향점수는 ¼이다. 처치받지 않은 사람도 처치를 받았다면 예측값이 7이다. 두 사람은 전원 처치 시 평균을 추정할 때 각각 어떤 값을 더할까?">A treated person has prediction 7, outcome 8 and e = ¼. An untreated person has the same treated-outcome prediction. What does each contribute to the estimate of the mean under treatment?</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">m + A(Y − m)/e    7 + (8 − 7)/¼ = 11</div><p><span data-ko="두 사람의 기여값은 11과 7이고 평균은 9다. 식별 가정과 필요한 정규성 조건을 만족할 때 성향점수 모형이나 결과 모형 중 하나만 올바르게 지정해도 평균 추정량이 참값에 수렴한다. 이를 이중 강건성이라고 한다.">Their contributions are 11 and 7, averaging 9. Under identification and regularity assumptions, the mean estimator is consistent if either the propensity model or the outcome model is correct. This is double robustness.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-doubly-robust"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-doubly-robust" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article><article class="topic" id="cross-fitting-bootstrap">
+    <h3><a href="#cross-fitting-bootstrap"><span data-ko="교차 적합과 부트스트랩 신뢰구간">Cross-fitting and bootstrap intervals</span></a></h3>
+    <p><span data-ko="교차 적합에서는 다른 폴드로 보조 모형을 학습한 뒤 남겨 둔 폴드를 평가한다. 부트스트랩은 독립인 단위를 복원추출해 표본 변동을 근사한다. 한 사람의 여러 방문 기록은 두 단계 모두에서 함께 다룬다.">Cross-fitting learns nuisance models on other folds before scoring a held-out group. A bootstrap approximates sampling variation by resampling independent units. Keep each person&#x27;s repeated visits together in both steps.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="서로 독립인 120명이 세 번씩 방문했다. 5개 폴드로 똑같이 나누면 폴드당 몇 명일까? 사람 단위 부트스트랩에서 추정값의 2.5백분위수가 0.4, 97.5백분위수가 2.1이면 신뢰구간은?">A study tracks 120 independent people for three visits each. How many units go into each of five equal folds? A person-level bootstrap gives 2.5th and 97.5th percentiles of 0.4 and 2.1. What interval do you report?</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">120/5 = 24    95% CI ≈ [0.4, 2.1]</div><p><span data-ko="24명의 방문 기록 72개를 한꺼번에 남겨 두고 나머지 96명으로 학습한다. 각 폴드에 대해 반복한다. 백분위수 방식의 95% 신뢰구간은 [0.4, 2.1]이다. 사람 단위로 뽑으면 방문 간 의존성이 유지된다.">Hold out 24 people with all 72 visits and train on the other 96 people. Repeat for each fold. The percentile interval is [0.4, 2.1]. Resampling people preserves the dependence among visits.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-cross-fitting-bootstrap"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-cross-fitting-bootstrap" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article></section><section class="unit" id="fairness"><h2><span data-ko="공정성">Fairness</span></h2><article class="topic" id="group-rates">
+    <h3><a href="#group-rates"><span data-ko="어떤 분모로 공정성을 비교할까?">Which denominator defines fairness?</span></a></h3>
+    <p><span data-ko="인구통계적 동등성은 전체 중 선발 비율을 비교한다. 기회균등은 실제 양성 중 양성으로 예측한 비율을 비교한다. 균등 오즈는 집단 간 참양성률과 거짓양성률이 모두 같을 것을 요구한다.">Demographic parity compares overall selection rates. Equality of opportunity compares true positive rates among actual positives. Equalized odds requires both true positive rates and false positive rates to match across groups.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="두 집단에 각각 자격 충족자 50명과 미충족자 50명이 있다. 두 집단 모두 충족자 40명을 선발했고 미충족자는 A에서 5명, B에서 15명을 선발했다. 어떤 기준이 성립할까?">Each group has 50 qualified and 50 unqualified applicants. Both select 40 qualified applicants. Group A also selects 5 unqualified applicants and B selects 15. Which criteria hold?</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">TPR = 80%    FPR = 10% vs 30%</div><p><span data-ko="두 집단 모두 충족자의 80%를 선발해 기회균등이 성립한다. 거짓양성률이 달라 균등 오즈는 성립하지 않는다. 전체 선발률도 45%와 55%로 달라 인구통계적 동등성이 성립하지 않는다.">Both groups select 80% of qualified applicants, so equality of opportunity holds. False positive rates differ, so equalized odds fails. Overall selection rates are 45% and 55%, so demographic parity also fails.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-group-rates"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-group-rates" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article><article class="topic" id="predictive-parity">
+    <h3><a href="#predictive-parity"><span data-ko="예측 동등성과 잔차">Predictive parity and residuals</span></a></h3>
+    <p><span data-ko="예측 동등성은 양성으로 예측한 사례 중 실제 양성의 비율을 비교한다. 이진 예측이 1인 사례만 모으면 평균 잔차 Y − 1은 정밀도에서 1을 뺀 값이다. 이때 분모는 선발된 사람 수다.">Predictive parity compares the fraction of predicted positives that are truly positive. For a binary prediction of 1, the mean residual Y − 1 among selected cases equals precision minus one. The denominator is the selected group.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="각 100명인 두 집단의 실제 양성 수는 각각 50명과 20명이다. 두 집단 모두 참양성률이 80%, 거짓양성률이 20%다. 정밀도도 같을까?">Two groups each have 100 people. One has 50 actual positives and the other has 20. In both groups the true positive rate is 80% and the false positive rate is 20%. Does precision match?</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">40/(40+10) = 80%    16/(16+16) = 50%</div><p><span data-ko="첫 집단의 정밀도는 80%, 둘째는 50%다. 선발된 사례의 평균 잔차는 각각 −0.2와 −0.5다. 실제 양성 비율이 다르면 균등 오즈를 만족해도 정밀도는 달라질 수 있다.">Precision is 80% in the first group and 50% in the second. Their selected-case mean residuals are −0.2 and −0.5. Different underlying positive rates can produce different precision even when equalized odds holds.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-predictive-parity"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-predictive-parity" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article><article class="topic" id="measurement-error">
+    <h3><a href="#measurement-error"><span data-ko="측정값에 집단 정보가 남을 때">When a measurement carries group information</span></a></h3>
+    <p><span data-ko="민감속성 Z를 입력에서 빼는 접근을 비인지 공정성이라고 한다. Z가 기록된 측정값 X에 영향을 주면 X를 사용하는 규칙도 Z에 반응할 수 있다. 인과 그래프를 그리면 이 간접 경로가 보인다.">Fairness through unawareness omits a sensitive attribute Z from a model. If Z affects a recorded measurement X, a rule using X can still respond to Z. A causal graph makes this indirect path explicit.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="실제 점수 P가 똑같이 7인 두 사람이 있다. 집단을 나타내는 Z가 0 또는 1일 때 기기는 X = P + 2Z를 기록한다. X가 8 이상이면 통과하는 규칙에서 누가 통과할까?">Two people have the same underlying score P = 7. A device records X = P + 2Z for a binary group indicator Z. A rule accepts anyone with X ≥ 8. Who passes?</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">P → X ← Z    X → decision</div><p><span data-ko="Z가 0이면 기록값이 7이라 탈락하고, 1이면 9라 통과한다. 두 결과가 갈린 지점은 측정 과정이다. 입력값을 점검할 때는 그 값이 어떻게 수집됐는지도 살펴야 한다.">For Z = 0 the recorded score is 7, so the rule rejects. For Z = 1 it is 9, so the rule accepts. The measurement process introduces the difference. Auditing the inputs must include how they were collected.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-measurement-error"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-measurement-error" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article><article class="topic" id="attribute-marginalization">
+    <h3><a href="#attribute-marginalization"><span data-ko="민감속성에 대해 평균내기">Averaging over a sensitive attribute</span></a></h3>
+    <p><span data-ko="이진 민감속성을 주변화하려면 다른 입력은 고정하고 민감속성의 두 값에서 점수를 각각 계산한다. 모든 사람에게 같은 기준 가중치를 적용한다. 어떤 항이 상쇄되는지는 점수 함수와 가중치에 달려 있다.">To marginalize a binary sensitive attribute, evaluate a score at both values while holding the other inputs fixed. Use the same reference weights for everyone. Which terms cancel depends on the score function and on those weights.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="p가 0.1에서 0.9 사이이고 점수 함수가 f(p,z) = p + 0.1(2z − 1)이다. p가 0.6일 때 z가 0인 점수와 1인 점수의 평균은? 범위 안의 모든 p에서도 같은 방식으로 항이 사라질까?">Consider a score f(p,z) = p + 0.1(2z − 1) for p between 0.1 and 0.9. With p = 0.6, what does averaging over z = 0 and z = 1 with equal weights give? Does the cancellation hold for every p in this range?</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">½(p − 0.1) + ½(p + 0.1) = p</div><p><span data-ko="두 점수는 0.5와 0.7이고 평균은 0.6이다. 더하고 빼는 값의 크기가 같고 부호가 반대라 모든 p에서 상쇄된다. 다만 p 자체에 집단별 측정 오차가 반영돼 있다면 그 영향은 남을 수 있다.">The scores are 0.5 and 0.7. Their mean is 0.6. The two offsets cancel for every p because they have equal size and opposite signs. If p itself reflects group-dependent measurement error, that dependence can remain.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-attribute-marginalization"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-attribute-marginalization" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article></section><section class="unit" id="hw1"><h2><span data-ko="HW1">HW1</span></h2><article class="topic" id="hw1-rain">
+    <h3><a href="#hw1-rain"><span data-ko="예보와 결정">A forecast and a decision</span></a></h3>
+    <p><span data-ko="적절한 점수 규칙에서는 실제 확률을 그대로 예측할 때 평균 손실이 가장 작다. 어떤 행동을 할지 정하려면 결과마다 얻거나 잃는 값도 알아야 한다.">A proper scoring rule rewards honest probabilities on average. Choosing an action takes one more ingredient, the payoff in each possible outcome.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="비가 올 확률은 0.30이다. 예보 0.30과 0.50의 기대 로그 손실을 비교하자. 천막을 치면 비가 올 때 6점을 얻고 맑을 때 2점을 잃는다. 안 치면 0점이다. 천막을 칠까?">Rain has probability 0.30. Compare forecasts of 0.30 and 0.50 by expected log loss. A canopy earns 6 points in rain and costs 2 in dry weather. Skipping it earns zero. Should you set it up?</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">L(q) = −0.3 ln q − 0.7 ln(1−q)</div><p><span data-ko="각 확률을 넣으면 L(0.30) ≈ 0.611, L(0.50) ≈ 0.693으로 첫 예보가 낫다. 천막의 기대점수는 0.3 × 6 − 0.7 × 2 = 0.4점이다. 맑을 가능성이 더 커도 천막을 치는 편이 이득이다.">Plug in each forecast. L(0.30) ≈ 0.611 beats L(0.50) ≈ 0.693. The canopy earns 0.3 × 6 − 0.7 × 2 = 0.4 points on average. Set it up even though rain is less likely than dry weather.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-hw1-rain"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-hw1-rain" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article><article class="topic" id="hw1-links">
+    <h3><a href="#hw1-links"><span data-ko="두 연결함수로 한 번씩 경사하강하기">One gradient step with two links</span></a></h3>
+    <p><span data-ko="로짓과 프로빗은 점수가 0일 때 모두 확률 0.5를 준다. 그 지점에서 기울기가 다르므로 같은 관측값으로 자동미분해도 가중치가 바뀌는 폭은 다르다.">A logit and a probit model both assign probability 0.5 at a score of zero. Their local slopes differ, so automatic differentiation gives different updates for the same observation.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="양성 표본 하나에서 x = 2, 점수 z = wx, 초기 w = 0이다. 학습률은 0.1이다. 0에서 로짓 모형의 확률 기울기는 0.25, 프로빗은 0.3989다. 한 번 갱신한 가중치를 각각 구해 보자.">Take one positive example with x = 2, score z = wx, and w = 0. Use a learning rate of 0.1. The link slopes at zero are 0.25 for logit and 0.3989 for probit. Find both new weights.</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">L = −ln p(z)     dL/dw = −x p′(z) / p(z)</div><p><span data-ko="0에서 기울기는 −2p′(0)/0.5다. 로짓은 −1, 프로빗은 −1.5956이다. 초기값 0에서 각 기울기의 0.1배를 빼면 새 가중치는 각각 0.100과 약 0.160이다.">At zero, the gradient is −2p′(0)/0.5. This gives −1 for logit and −1.5956 for probit. Subtract 0.1 times each gradient from zero. The new weights are 0.100 and about 0.160.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-hw1-links"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-hw1-links" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article><article class="topic" id="hw1-tails">
+    <h3><a href="#hw1-tails"><span data-ko="큰 잔차가 예측을 끌어당기는 힘">The pull of a large residual</span></a></h3>
+    <p><span data-ko="정규 Q–Q 그림에서 양 끝점이 직선을 벗어나면 꼬리가 두꺼운지 살펴보자. 스튜던트 t 손실은 큰 잔차의 영향력을 줄인다. 큰 오차 하나만으로 잔차 분포를 단정할 수는 없다.">A normal Q–Q plot can reveal unusually heavy tails. A Student t loss gives extreme residuals less influence on a fitted location. One large error alone cannot establish the residual distribution.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="실제값이 12인데 예측값은 8이다. 제곱오차의 절반과 자유도 3, 척도 1인 스튜던트 t 손실을 각각 예측값으로 미분하면 기울기는 얼마일까?">A model predicts 8 for an observation of 12. Compare the loss gradients with respect to the prediction for half squared error and a Student t model with 3 degrees of freedom and scale 1.</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">r = y − ŷ     L₁ = r²/2     L₂ = 2 ln(1 + r²/3)</div><p><span data-ko="잔차는 12 − 8 = 4다. dr/dŷ = −1이므로 첫 기울기는 −4다. 둘째는 −4r/(3 + r²) = −16/19 ≈ −0.84다. 경사하강을 하면 예측값이 둘 다 커지지만 두 번째는 더 적게 움직인다.">The residual is 12 − 8 = 4. Since dr/dŷ = −1, the first gradient is −4. The second is −4r/(3 + r²) = −16/19 ≈ −0.84. Both updates raise the prediction, but the second moves it less.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-hw1-tails"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-hw1-tails" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article></section><section class="unit" id="hw2"><h2><span data-ko="HW2">HW2</span></h2><article class="topic" id="hw2-spread">
+    <h3><a href="#hw2-spread"><span data-ko="평균이 같아도 달라지는 대기 시간">The same mean, different wait times</span></a></h3>
+    <p><span data-ko="이분산 모형은 입력에 따라 다른 표준편차를 학습한다. 정규분포의 음의 로그우도는 표준편차를 키울 때와 그에 비해 오차가 클 때 각각 비용을 부과한다.">A heteroscedastic model learns a separate spread for each input. The Gaussian likelihood charges a price for inflating that spread and a second price for errors large relative to it.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="두 줄의 대기 시간은 평균 10분인 정규분포를 따르고 표준편차는 각각 2분과 4분이다. 14분 넘게 기다릴 확률을 구하자. 실제로 14분 기다렸다면 어느 모형의 손실이 더 작을까?">Two queues have Gaussian wait times with mean 10 minutes and standard deviations 2 and 4. What is the chance of waiting over 14 minutes in each? Which assigns lower loss to a 14-minute wait?</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">z = (14−10)/σ     L = ln σ + z²/2 + C</div><p><span data-ko="표준화하면 z는 2와 1이다. 오른쪽 꼬리 확률은 각각 2.28%와 15.87%다. 공통 상수를 빼면 손실은 ln 2 + 2 ≈ 2.69와 ln 4 + 0.5 ≈ 1.89다. 이번 관측값은 폭이 넓은 모형이 더 잘 설명한다.">Standardizing gives z = 2 and 1. Their upper tails are 2.28% and 15.87%. Drop the shared constant. The losses are ln 2 + 2 ≈ 2.69 and ln 4 + 0.5 ≈ 1.89. The wider model fits this wait better.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-hw2-spread"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-hw2-spread" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article><article class="topic" id="hw2-encoding">
+    <h3><a href="#hw2-encoding"><span data-ko="한 번만 나타난 범주">A category seen only once</span></a></h3>
+    <p><span data-ko="타깃 인코딩은 범주를 결과의 평균으로 바꾼다. 각 학습 폴드에서 평균을 구한 뒤 검증 폴드에 적용한다. 처음 보는 범주에 쓸 대체값도 학습 자료에서 구해야 한다.">Target encoding replaces a label with an average outcome. Fit the encoder on each training fold and apply it to the held-out fold. A new category needs a fallback computed on the training side.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="학습 자료의 매출은 A가 6과 10, B가 14다. 검증 자료는 A가 20, C가 40이다. 학습 평균과 전체 학습 평균으로 검증 범주를 바꿔 보자. 다섯 행을 먼저 합치면 어떤 문제가 생길까?">Training sales are A = 6, A = 10, B = 14. Held-out sales are A = 20 and C = 40. Encode the held-out categories using training means and a global fallback. What goes wrong if all rows are pooled?</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">A → (6+10)/2     C → (6+10+14)/3</div><p><span data-ko="A는 8이다. 처음 보는 C는 전체 학습 평균 30/3 = 10이다. 먼저 합치면 A는 36/3 = 12, C는 40이 된다. C의 입력값에 예측해야 할 정답이 그대로 들어간다.">A maps to 8. C is unseen, so it maps to 30/3 = 10. Pooling the rows changes A to 36/3 = 12 and C to 40. The feature for C now tells the model the exact answer it should predict.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-hw2-encoding"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-hw2-encoding" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article><article class="topic" id="hw2-features">
+    <h3><a href="#hw2-features"><span data-ko="고정한 특징과 학습하는 특징">Frozen and learned features</span></a></h3>
+    <p><span data-ko="Random Kitchen Sinks는 무작위로 뽑은 특징을 고정하고 출력 가중치를 맞춘다. 다층 퍼셉트론은 은닉층 가중치까지 바꿀 수 있다. 특징 하나만 놓고 차이를 살펴보자.">Random Kitchen Sinks keeps randomly drawn features fixed and fits the output weights. A multilayer perceptron can update its hidden weights too. A one-feature example isolates the difference.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="고정 특징값이 1과 2이고 정답이 2와 4다. 제곱오차 합에 b²을 더한 릿지 계수를 구하자. 다음엔 둘째 점 x = 2에 ŷ = ReLU(wx)를 쓰고 w = 1에서 제곱오차의 절반을 학습률 0.1로 한 번 줄여 보자.">A fixed feature has values 1 and 2 for targets 2 and 4. Find its ridge coefficient with penalty b². Then try a trainable feature ŷ = ReLU(wx) at w = 1 on the second point with half squared loss and step 0.1.</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">b = Σϕᵢyᵢ / (Σϕᵢ² + 1)     w′ = w − 0.1 ∂L/∂w</div><p><span data-ko="릿지 계수는 (2 + 8)/(1 + 4 + 1) = 5/3이고 특징은 1과 2로 고정된다. 활성화된 ReLU는 2를 예측해 기울기가 (2 − 4) × 2 = −4다. 은닉 가중치는 1.4, 둘째 특징값은 2.8이 된다.">Ridge gives b = (2 + 8)/(1 + 4 + 1) = 5/3. Its features stay at 1 and 2. The active ReLU predicts 2, so the gradient is (2 − 4) × 2 = −4. The hidden weight rises to 1.4 and the feature to 2.8.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-hw2-features"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-hw2-features" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article></section><section class="unit" id="hw3"><h2><span data-ko="HW3">HW3</span></h2><article class="topic" id="hw3-poisson">
+    <h3><a href="#hw3-poisson"><span data-ko="횟수 자료에 나무 한 그루 더하기">One tree for count data</span></a></h3>
+    <p><span data-ko="포아송 부스팅은 평균의 로그에 나무를 더한다. 각 잎은 음의 기울기 평균을 학습할 수 있다. 로그에서 더한 값은 원래 평균에서 곱셈이 되므로 예상 횟수가 양수로 유지된다.">Poisson boosting adds a tree to a log mean. Each leaf can fit the average negative gradient. An additive step on the log scale multiplies the expected count and keeps it positive.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="가게 네 곳의 주문 수가 0, 2, 5, 5건이다. 현재 예측 평균은 모두 2건이다. 첫 두 곳과 뒤 두 곳을 나누고 각 잎에 음의 기울기 평균을 넣자. 학습률 0.2로 갱신한 평균을 구해 보자.">Four shops receive 0, 2, 5 and 5 orders. The current predicted mean is 2 everywhere. A tree separates the first pair from the second. Fit the negative gradients by leaf averages and take a step of 0.2.</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">μ = exp(f)     −∂L/∂f = y−μ     μ′ = μ exp(0.2h)</div><p><span data-ko="각 주문 수에서 2를 빼면 −2, 0, 3, 3이다. 잎별 평균은 −1과 3이다. 왼쪽은 2에 exp(−0.2)를, 오른쪽은 2에 exp(0.6)을 곱한다. 새 평균은 약 1.64건과 3.64건이다.">Subtract 2 from each count to get −2, 0, 3, 3. The leaf averages are −1 and 3. Multiply 2 by exp(−0.2) on the left and exp(0.6) on the right. The new means are about 1.64 and 3.64.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-hw3-poisson"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-hw3-poisson" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article><article class="topic" id="hw3-selection">
+    <h3><a href="#hw3-selection"><span data-ko="모형을 고른 뒤 생기는 낙관 편향">Optimism after model selection</span></a></h3>
+    <p><span data-ko="검증 자료로 모형을 고르면 가장 낮은 오차에 우연한 행운까지 섞이기 쉽다. 선택이 끝난 뒤 처음 쓰는 시험 자료로 새 관측값에 대한 성능을 추정한다.">A validation set helps choose a model. Its lowest observed error often includes a lucky fluctuation. A fresh test set estimates how the selected model performs on unseen observations.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="두 모형의 실제 오류율은 모두 20%다. 두 검증 오류율이 서로 독립이고 각각 10% 또는 30%가 될 확률이 절반씩이라고 하자. 더 작은 값을 골라 보고하면 그 기댓값은 얼마일까?">Two models each have true error 20%. Assume their validation errors independently equal 10% or 30% with equal chances. If you pick the smaller error, what do you expect to report?</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">P(min = 30%) = 0.5²     P(min = 10%) = 1 − 0.5²</div><p><span data-ko="둘 다 30%여야 최솟값도 30%이므로 확률은 1/4이다. 나머지 3/4에서는 10%다. 기댓값은 0.25 × 30% + 0.75 × 10% = 15%다. 실제보다 5%포인트 낮다.">Only two high draws make the minimum 30%, with probability 1/4. Otherwise it is 10%. The expected minimum is 0.25 × 30% + 0.75 × 10% = 15%. This understates true error by 5 percentage points.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-hw3-selection"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-hw3-selection" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article><article class="topic" id="hw3-confidence">
+    <h3><a href="#hw3-confidence"><span data-ko="정확도가 같은데 손실이 커지는 이유">Accuracy stays flat as loss rises</span></a></h3>
+    <p><span data-ko="분류 규칙은 확률을 하나의 범주로 바꾼다. 로그 손실은 예측에 담긴 확신도 반영한다. 오답 하나를 강하게 확신하면 여러 정답에서 조금씩 얻은 이득이 사라질 수 있다.">A classification rule turns a probability into a label. Log loss still sees how confidently a model makes each prediction. A single confidently wrong example can outweigh several small gains.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="정답은 1, 1, 0이다. 부스팅 초반에는 모두 0.6, 후반에는 모두 0.9를 양성 확률로 예측한다. 기준값 0.5에서 정확도와 평균 로그 손실을 비교하자.">The true labels are 1, 1, 0. An early boosting stage predicts 0.6 for every point. A later stage predicts 0.9 for all three. Compare accuracy at threshold 0.5 and average log loss.</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">L(p) = −[2 ln p + ln(1−p)]/3</div><p><span data-ko="두 단계 모두 세 점을 양성으로 예측하므로 정확도는 2/3이다. 초반 손실은 약 0.646, 후반은 약 0.838이다. 음성인 마지막 점에 정답 확률을 0.4에서 0.1로 줄인 영향이 크다.">Both stages label all three points positive, giving 2/3 accuracy. The early loss is about 0.646. The later loss is about 0.838 because the probability assigned to the true negative falls from 0.4 to 0.1.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-hw3-confidence"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-hw3-confidence" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article></section><section class="unit" id="hw4"><h2><span data-ko="HW4">HW4</span></h2><article class="topic" id="hw4-selection">
+    <h3><a href="#hw4-selection"><span data-ko="선택이 독립적인 원인을 연결하는 방식">Selection connects independent causes</span></a></h3>
+    <p><span data-ko="두 원인 중 하나만 있어도 경보가 울린다면 경보가 울린 경우만 모을 때 두 원인이 연관된다. 인과 그래프에서 두 화살표가 모이는 결과를 충돌변수라고 한다.">When either of two causes can trigger an alert, selecting alerts creates a link between the causes. In a causal graph the shared outcome is called a collider.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="센서 A와 B는 서로 독립이고 각각 0.5의 확률로 켜진다. 하나라도 켜지면 경보가 울린다. 경보가 울렸을 때 A가 꺼져 있다면 B가 켜져 있을 확률은 얼마일까? A가 켜져 있다면 어떨까?">Sensors A and B independently switch on with probability 0.5 each. An alert sounds if either is on. Among alerts, how likely is B to be on when A is off? What if A is on?</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">A → alert ← B     (A,B) ∈ {(0,1), (1,0), (1,1)}</div><p><span data-ko="처음 네 조합의 확률은 각각 1/4이다. (0,0)을 빼면 같은 확률의 세 조합이 남는다. A가 꺼지면 (0,1)뿐이라 답은 1이다. A가 켜지면 두 조합 중 하나에서 B가 켜지므로 1/2이다.">The four pairs each have probability 1/4. Excluding (0,0) leaves three equally likely pairs. When A is off, only (0,1) remains, giving 1. When A is on, one of two pairs has B on, giving 1/2.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-hw4-selection"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-hw4-selection" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article><article class="topic" id="hw4-att">
+    <h3><a href="#hw4-att"><span data-ko="처치를 받은 집단을 위한 비교">A comparison for the treated group</span></a></h3>
+    <p><span data-ko="처치군 평균 처치효과는 실제로 처치를 받은 사람들의 특성 분포를 기준으로 한다. 대조군 모형으로 각 사람이 처치를 받지 않았을 때의 결과를 추정한다.">The average treatment effect on the treated uses the treated group’s own mix of characteristics. A control model estimates the missing untreated outcome for each treated person.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="교육 참여자 세 명의 소득은 18, 23, 28이다. 교육이 없었다면 예측 소득은 15, 21, 23이다. 공통 지지, 조건부 교환가능성, 일관성을 가정하자. ATT와 예측값을 고정해 1, 1, 3번을 다시 뽑은 추정값을 구하자.">Three trainees earn 18, 23 and 28 units. A control model predicts 15, 21 and 23 without training. Under overlap, conditional exchangeability and consistency, estimate the ATT and one bootstrap draw using rows 1, 1, 3 with predictions fixed.</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">ATT estimate = mean(Yᵢ − m₀(Xᵢ) | Tᵢ = 1)</div><p><span data-ko="교육이 없을 때의 예측을 빼면 3, 2, 5다. 평균은 10/3 ≈ 3.33이다. 다시 뽑은 차이는 3, 3, 5이므로 평균은 11/3 ≈ 3.67이다. 이번 계산은 대조군 모형을 학습할 때 생기는 불확실성을 제외했다.">Subtract the untreated predictions to get 3, 2, 5. Their mean is 10/3 ≈ 3.33. The resampled differences are 3, 3, 5, giving 11/3 ≈ 3.67. This draw omits uncertainty from fitting the control model.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-hw4-att"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-hw4-att" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article><article class="topic" id="hw4-fairness">
+    <h3><a href="#hw4-fairness"><span data-ko="집단을 비교하는 서로 다른 기준">Different ways to compare groups</span></a></h3>
+    <p><span data-ko="집단 전체의 평균 점수와 양성으로 기록된 사람들의 평균 점수는 서로 다른 질문에 답한다. 예측을 그대로 둬도 기록 오류 하나로 두 번째 값이 달라질 수 있다.">A group’s average score and the average score among its recorded positives answer different questions. A mistaken label can change the second number without changing any predictions.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="A 집단의 점수는 0.9와 0.1, B는 0.6과 0.4다. 각 집단의 첫 사람만 양성이다. 전체와 양성 집단에서 A 평균에서 B 평균을 빼자. B의 둘째 사람도 양성으로 기록하면 어떻게 될까?">Group A has scores 0.9 and 0.1. Group B has 0.6 and 0.4. In each group only the first case is positive. Find both A minus B gaps. Then record B’s second case as positive too.</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">Δ = mean(S | A) − mean(S | B)</div><p><span data-ko="전체 평균은 둘 다 0.5라서 차이가 0이다. 양성끼리 비교하면 0.9 − 0.6 = 0.3이다. 기록을 바꾸면 B의 양성 평균이 0.5가 된다. 양성 간 격차는 0.4로 늘지만 전체 격차는 여전히 0이다.">Both group means are 0.5, so the overall gap is 0. Among positives the gap is 0.9 − 0.6 = 0.3. With the extra label, B’s positive mean becomes 0.5. The conditional gap rises to 0.4 while the overall gap stays zero.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-hw4-fairness"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-hw4-fairness" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article></section><section class="unit" id="midterm"><h2><span data-ko="중간고사">Midterm</span></h2><article class="topic" id="midterm-exponential">
+    <h3><a href="#midterm-exponential"><span data-ko="대기 시간으로 발생률 추정하기">A rate from waiting times</span></a></h3>
+    <p><span data-ko="독립적인 대기 시간이 지수분포를 따르면 발생률의 단위는 단위 시간당 사건 수다. 대기 시간을 모두 끝까지 관측했다면 표본 수와 총 대기 시간으로 발생률을 추정할 수 있다.">For independent exponential waiting times, the rate is measured in events per unit time. The sum of the observed waits is enough to estimate the rate when all waits are complete.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="대기 시간을 끝까지 관측한 결과 1분, 2분, 3분이 걸렸다. 최대우도법으로 지수분포의 발생률을 구하자. 다음 대기 시간이 4분을 넘길 확률은 얼마일까?">Three complete waits last 1, 2 and 3 minutes. Fit an exponential rate by maximum likelihood. Use it to estimate the probability that the next wait exceeds 4 minutes.</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">ℓ(λ) = 3 ln λ − 6λ     P(T &gt; t) = exp(−λt)</div><p><span data-ko="3/λ − 6 = 0을 풀면 λ는 분당 0.5다. 이차 도함수 −3/λ²이 음수라서 최댓값이다. 생존함수에 4분을 넣으면 exp(−2) ≈ 0.1353이다. 약 13.53%다.">Set 3/λ − 6 = 0 to get λ = 0.5 per minute. The second derivative −3/λ² is negative, so this is a maximum. Substitute 4 minutes into the survival function. exp(−2) ≈ 0.1353, or 13.53%.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-midterm-exponential"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-midterm-exponential" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article><article class="topic" id="midterm-threshold">
+    <h3><a href="#midterm-threshold"><span data-ko="계수 축소와 의사결정 기준">Shrinkage and a decision threshold</span></a></h3>
+    <p><span data-ko="정규화는 모형이 내는 점수를 바꾼다. 오경보와 누락에 드는 비용은 행동을 결정하는 확률 기준을 정한다. 두 단계를 따져 보면 계수 축소가 언제 결정을 바꾸는지 알 수 있다.">Regularization changes fitted scores. The costs of false alarms and missed events set the probability threshold for action. Checking both steps shows when shrinking a coefficient changes a decision.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="x = 1, 1, 1이고 y = 1, 0, 0이다. 절편 없는 p = bx에서 제곱오차 합에 λb²을 더해 λ가 0일 때와 3일 때를 비교하자. x = 1의 예측을 확률로 본다. 오경보 비용은 1, 누락은 3, 정답은 0일 때 경보를 울릴까?">Fit p = bx with no intercept to x = 1, 1, 1 and y = 1, 0, 0. Minimize squared error plus λb² at λ = 0 and 3. Treat the scores at x = 1 as probabilities. A false alarm costs 1 and a miss costs 3. Correct decisions cost zero.</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">b = Σxᵢyᵢ / (Σxᵢ² + λ)     1−p &lt; 3p</div><p><span data-ko="계수는 1/(3 + λ)이므로 각각 1/3과 1/6이다. 경보의 기대비용은 1−p, 침묵의 기대비용은 3p다. p가 1/4을 넘으면 경보를 울린다. 벌점이 없을 때만 경보가 울린다.">The coefficient is 1/(3 + λ), giving 1/3 and 1/6. Sounding an alarm costs 1−p on average. Staying quiet costs 3p. Sound the alarm above 1/4, so only the unpenalized model triggers it.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-midterm-threshold"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-midterm-threshold" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article><article class="topic" id="midterm-vote">
+    <h3><a href="#midterm-vote"><span data-ko="다수결과 위험의 상한">Majority voting and a risk bound</span></a></h3>
+    <p><span data-ko="여러 분류기의 오류가 독립이면 다수결로 일부 오류를 상쇄할 수 있다. 미리 정한 여러 투표 규칙 중 하나를 고를 때는 후보 수를 반영하는 동시 상한도 필요하다.">Independent errors can cancel in a majority vote. Choosing among several fixed voting rules introduces a second issue. A simultaneous bound accounts for how many rules could have won.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="독립인 분류기 셋이 각각 0.2의 확률로 틀린다. 다수결 오류율을 구하자. 별도로 투표 규칙 10개를 미리 정하고 독립인 검증 표본 400개에서 최저 오류율 0.10을 얻었다. 95% 회프딩 상한을 구하자.">Three independent voters each err with probability 0.2. Find their majority error. Separately, choose among 10 fixed voting rules on 400 independent validation cases. The best error is 0.10. Find its 95% Hoeffding upper bound.</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">ε = √[ln(2M/δ)/(2n)]     R ≤ R̂ + ε</div><p><span data-ko="두 명 또는 세 명이 틀리면 다수결이 실패한다. 확률은 3 × 0.2² × 0.8 + 0.2³ = 0.104다. 선택한 규칙의 ε는 √[ln(400)/800] ≈ 0.0865다. 0.10을 더하면 상한은 약 18.65%다.">A majority fails on two or three errors. Its probability is 3 × 0.2² × 0.8 + 0.2³ = 0.104. For the selected rule, ε = √[ln(400)/800] ≈ 0.0865. Adding 0.10 gives an upper bound of 18.65%.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-midterm-vote"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-midterm-vote" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article></section><section class="unit" id="final"><h2><span data-ko="기말고사">Final</span></h2><article class="topic" id="final-distribution">
+    <h3><a href="#final-distribution"><span data-ko="값과 불확실성을 함께 예측하기">Predicting a value and its uncertainty</span></a></h3>
+    <p><span data-ko="제곱오차는 점 예측을 평가한다. 정규분포 로그 점수는 예측의 중심과 폭을 함께 평가한다. 같은 관측값을 두고도 두 기준이 선호하는 예측은 달라질 수 있다.">Squared error evaluates a point prediction. A Gaussian log score evaluates both the predicted center and the spread. These criteria can prefer different forecasts for the same observation.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="소포가 12시간 만에 도착했다. 정규분포 예보 A의 평균은 11, 표준편차는 0.25다. B의 평균은 10, 표준편차는 2다. 제곱오차와 음의 로그우도 기준에서 각각 어느 쪽이 나을까?">A parcel takes 12 hours to arrive. Forecast A is Gaussian with mean 11 and standard deviation 0.25. Forecast B has mean 10 and standard deviation 2. Which wins by squared error and by negative log likelihood?</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">SE = (12−μ)²     NLL − C = ln σ + SE/(2σ²)</div><p><span data-ko="제곱오차는 A가 1, B가 4라서 A가 낫다. 공통 상수를 뺀 손실은 A가 ln 0.25 + 8 ≈ 6.61, B가 ln 2 + 0.5 ≈ 1.19다. 실제값이 A의 중심에서 표준편차 네 배나 떨어져 있어 두 번째 기준에서는 B가 낫다.">A has squared error 1 and B has 4, so A wins on location. For A the adjusted loss is ln 0.25 + 8 ≈ 6.61. For B it is ln 2 + 0.5 ≈ 1.19. B wins because A’s observation is four standard deviations from its center.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-final-distribution"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-final-distribution" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article><article class="topic" id="final-boosting">
+    <h3><a href="#final-boosting"><span data-ko="부스팅 한 단계와 검증 오차">A boosting step and a held-out check</span></a></h3>
+    <p><span data-ko="부스팅 나무는 학습 자료의 기울기를 따라간다. 같은 잎에 들어온 검증 자료는 새 예측에서 오히려 멀어질 수 있다. 두 손실을 비교하면 나무를 언제 그만 추가할지 판단할 수 있다.">A boosting tree follows training gradients. A separate validation observation can move farther from the new prediction. Comparing both losses helps decide when to stop adding trees.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="한 잎의 현재 예측은 5이고 학습 정답은 7과 9, 검증 정답은 4다. 제곱오차의 절반을 손실로 삼아 평균 잔차를 학습률 0.5로 더하자. 전후의 학습 및 검증 평균제곱오차를 비교하자.">A squared-loss model predicts 5 in a leaf. Training targets there are 7 and 9. A validation target is 4. Fit the mean residual for half squared loss and use step size 0.5. Compare training and validation MSE before and after.</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">h = [(7−5) + (9−5)] / 2     f′ = 5 + 0.5h</div><p><span data-ko="잎의 보정값은 3이고 새 예측은 6.5다. 학습 MSE는 (4 + 16)/2 = 10에서 (0.25 + 6.25)/2 = 3.25로 낮아진다. 검증 MSE는 1에서 6.25로 높아져 이 검증 사례에서는 앞 모형이 낫다.">The leaf correction is 3, giving 6.5. Training MSE falls from (4 + 16)/2 = 10 to (0.25 + 6.25)/2 = 3.25. Validation MSE rises from 1 to 6.25. This validation case favors the earlier model.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-final-boosting"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-final-boosting" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article><article class="topic" id="final-overlap">
+    <h3><a href="#final-overlap"><span data-ko="추정한 효과는 누구의 효과일까?">Which population does the effect describe?</span></a></h3>
+    <p><span data-ko="처치군 평균 효과에서는 처치군 안의 각 하위 집단 비율을 가중치로 쓴다. 한 집단에 비교할 대조군이 없어 그 집단을 제외하면 추정한 효과가 가리키는 대상도 바뀐다.">A treated-group effect weights each subgroup by its share of treated people. If one subgroup has no comparable controls, restricting the comparison changes the population the estimate describes.</span></p>
+    <div class="worked"><h4><span data-ko="연습 문제">Try it</span></h4>
+     <p><span data-ko="처치군 10명 중 초보자가 8명, 숙련자가 2명이다. 처치군과 대조군의 평균은 초보자에서 16과 12, 숙련자에서 29와 28이다. 각 집단에서 효과를 식별할 수 있다고 가정하고 ATT를 구하자. 숙련 대조군을 모두 빼면 어떨까?">Of 10 treated workers, 8 are novices and 2 are experts. Within-group treated and control means are 16 and 12 for novices, 29 and 28 for experts. Estimate the ATT assuming identification within groups. Then remove all expert controls.</span></p>
+     <details class="solution">
+      <summary><span data-ko="풀이 보기">Worked solution</span></summary>
+      <div><div class="working">ATT = 0.8(16−12) + 0.2(29−28)</div><p><span data-ko="집단 안에서 빼면 효과는 4와 1이다. 각각 0.8과 0.2를 곱해 더하면 3.4다. 숙련 대조군이 사라지면 초보자의 효과 4만 직접 비교할 수 있다. 전체 ATT를 얻으려면 추가 가정이나 자료가 필요하다.">Subtract within each group to get 4 and 1. Weight them by 0.8 and 0.2 to get 3.4. Without expert controls, only the novice comparison of 4 remains supported. Recovering the full ATT now requires extra assumptions or data.</span></p></div>
+     </details>
+    </div>
+    <div class="entry-actions"><button class="memo-toggle" type="button" aria-expanded="false" aria-controls="memo-final-overlap"><span data-ko="내 메모">My note</span></button></div>
+    <div class="memo-box" id="memo-final-overlap" hidden>
+     <label><span data-ko="개인 메모 · 이 브라우저에만 저장">Personal note · stored in this browser only</span><textarea rows="4"></textarea></label>
+     <small role="status"></small>
+    </div>
+   </article></section>
+   </div>
+  </div>
+  <section class="sheet course-row book-lab" id="lab">
+    <p class="kicker"><span data-ko="실습">Interactive examples</span></p>
+    <div class="course-example lesson" id="foundations-example" data-topic="foundations" aria-label="Normal tails" data-ko-label="정규분포의 꼬리">
+     <div class="example-copy"><h2><span data-ko="평균 30분이면 충분할까요?">Is the average trip fast enough?</span></h2>
+    <p><span data-ko="두 경로 모두 평균 30분이 걸리고, 약속까지는 35분이 남았어요. 이동 시간의 표준편차를 2분에서 10분으로 늘려 보세요.">Two routes both take 30 minutes on average. You have 35 minutes to get there. Try changing the standard deviation from 2 to 10 minutes.</span></p>
+    <p class="lesson-key"><span data-ko="이동 시간을 정규분포로 가정한 예시예요. 점선 오른쪽의 색칠한 영역이 지각할 확률입니다.">This example assumes normally distributed travel times. The shaded area to the right of the dashed line represents the chance of being late.</span></p></div>
+     <div class="lesson-demo">
+    <div class="lesson-reading" aria-live="polite"><span class="lesson-value" id="trip-prob">20.23%</span> <span data-ko="지각할 확률">chance of being late</span></div>
+    <svg viewBox="0 0 432 178" aria-hidden="true">
+      <path d="M16 141H416 M216 8V141" stroke="#b4c6e4"/>
+      <path id="trip-area" fill="#80a6ff"/>
+      <path id="trip-density" stroke="currentColor" stroke-width="2.5" fill="none"/>
+      <path stroke="#103f8d" stroke-dasharray="4 4" d="M249.33 20V141"/>
+      <g font-size="16" text-anchor="middle" fill="#364769"><text x="16" y="165">0</text><text x="216" y="165">30</text><text x="249" y="165">35</text><text x="396" y="165" data-ko="60분">60 min</text></g>
+    </svg>
+    <div class="lesson-range"><label for="trip-sigma"><span data-ko="표준편차">Std. deviation</span></label>
+      <input type="range" min="2" max="10" value="6" step="1" id="trip-sigma">
+      <output for="trip-sigma" id="trip-sd">6 min</output>
+    </div>
+  </div>
+    </div><div class="course-example lesson" id="predictive-variance" data-topic="predictive-variance" aria-label="Predicting variance" data-ko-label="분산 예측">
+     <div class="example-copy"><h2 data-ko="왜 관측치마다 다른 분산을 예측할까?">Why learn a different variance for each example?</h2><p data-ko="시간표가 일정한 열차와 교통 체증에 큰 영향을 받는 버스에서 같은 10분 오차가 갖는 의미는 다릅니다. 모델은 각 이동의 예상 시간 μ와 불확실성을 나타내는 양수 σ를 함께 예측할 수 있습니다.">A ten-minute error means something different on a predictable train route than it does on a bus route with erratic traffic. A model can learn both a typical duration μ and a positive scale σ for each trip.</p><p class="lesson-key" data-ko="정규분포를 가정하면 σ를 키울수록 제곱 오차 항은 작아지고 log σ는 커집니다. 0이 아닌 잔차 r을 고정하고 손실을 σ로 미분하면 σ = |r|에서 최솟값을 얻습니다. 실제 학습에서는 여러 관측치가 같은 모델의 모수를 공유합니다.">For a Gaussian model, increasing σ shrinks the squared error term, but log σ grows. With a fixed nonzero residual r, differentiating the loss with respect to σ gives a minimum at σ = |r|. In practice, many trips share the same model parameters.</p></div>
+     <div class="lesson-demo math-example">
+    <p class="sample-label" data-ko="상수항을 뺀 정규분포 손실">Gaussian loss, up to a constant</p>
+    <div class="tune">
+           <div class="lesson-range"><label for="loss-sigma">σ</label>
+            <input id="loss-sigma" type="range" min="1" max="8" step=".5" value="4">
+            <output for="loss-sigma" id="loss-read">4</output></div>
+           <div class="lesson-reading"><span data-ko="손실">Loss</span> <output id="loss-value" class="lesson-value" for="loss-sigma">1.89</output></div>
+        </div><div class="formula">log σ + r² / (2σ²)</div>
+    <p data-ko="r = 4라면 σ가 1에서 4로 커질 때 손실은 8.00에서 1.89로 줄고, σ가 8이 되면 다시 2.20으로 늘어납니다.">For r = 4, the loss falls from 8.00 at σ = 1 to 1.89 at σ = 4. It climbs to 2.20 at σ = 8.</p>
+  </div>
+    </div><div class="course-example lesson" id="target-leakage" data-topic="target-leakage" aria-label="Target leakage" data-ko-label="타깃 누수">
+     <div class="example-copy"><h2 data-ko="특징 하나에 어떻게 정답이 담길까?">When does a feature give away the answer?</h2><p data-ko="상품의 범주별 평균 판매가를 특징으로 사용해 판매가를 예측한다고 가정해 봅시다. 한 번만 판매된 범주라면 평균값이 곧 예측해야 할 정답입니다.">Suppose a model predicts sale prices using the mean price of each product category. If a category contains a single sale, its mean is exactly the price the model is supposed to predict.</p><p class="lesson-key" data-ko="훈련 자료를 여러 폴드로 나눕니다. 각 폴드의 범주 평균은 나머지 폴드로 계산하고 처음 등장하는 범주에는 나머지 폴드의 전체 평균을 씁니다. 검증과 시험 자료에는 훈련 자료에서 계산한 값만 적용합니다.">Split the training set into folds. Encode each fold using category means from the other folds, with their overall mean as a fallback. For validation and test rows, compute the lookup table from training data alone.</p></div>
+     <div class="lesson-demo math-example">
+    <p class="sample-label" data-ko="한 번만 판매된 범주">One sale in a category</p>
+    <table class="data-example">
+         <thead><tr><th><span data-ko="범주">Category</span></th><th><span data-ko="가격">Price</span></th><th><span data-ko="평균">Mean</span></th></tr></thead>
+         <tbody><tr><td>A</td><td>$12, $18</td><td>$15</td></tr>
+          <tr><td>B</td><td class="lesson-pick">$42</td><td class="lesson-pick">$42</td></tr></tbody>
+        </table><div class="formula">$42 → $42</div>
+    <p data-ko="전체 자료에서 평균을 내면 42달러라는 정답이 노출됩니다. 해당 행을 빼면 다른 자료로 계산한 대체값을 쓰게 됩니다.">A category mean calculated on all rows leaks the $42 sale price. Leaving that row out forces the model to use a fallback.</p>
+  </div>
+    </div>
+    <div class="turn-page" hidden>
+     <button type="button" data-shift="-1" aria-label="Previous example" data-ko-label="이전 예시"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+     <div class="turn-dots"><a href="#lab" aria-label="Normal tails" data-ko-label="정규분포의 꼬리" title="Normal tails" aria-current="true"></a><a href="#predictive-variance" aria-label="Predicting variance" data-ko-label="분산 예측" title="Predicting variance"></a><a href="#target-leakage" aria-label="Target leakage" data-ko-label="타깃 누수" title="Target leakage"></a></div>
+     <button type="button" data-shift="1" aria-label="Next example" data-ko-label="다음 예시"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+    
+    <a href="#main" class="read-all"><span data-ko="목차로 돌아가기 ↑">Back to chapters ↑</span></a>
+  </section>
+ </div>
+  </main>
+  <footer class="shell footer"><span>© 2026 Elina Lee</span>
+  <div class="links"><a href="mailto:elianalee@uchicago.edu">elianalee@uchicago.edu</a>
+<a href="#top" data-ko="맨 위로">Back to top</a></div>
+  </footer>
+</body>
+</html>

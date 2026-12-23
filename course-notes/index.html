@@ -16,8 +16,8 @@
     } catch { /* Storage unavailable. Hover remains available. */ }
   </script>
   <link rel="preload" as="image" href="/assets/img/elina-yeon-lee.png">
-  <link rel="stylesheet" href="/assets/archive.css?v=20261223-ink-notes">
-  <script src="/assets/archive.js?v=20261223-ink-notes" defer></script>
+  <link rel="stylesheet" href="/assets/archive.css?v=20261223-library">
+  <script src="/assets/archive.js?v=20261223-library" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main" data-ko="본문으로 이동">Skip to content</a>
@@ -49,15 +49,16 @@
     <button type="button" class="lang" id="lang" lang="ko" hidden>한국어</button>
   </header>
   <main class="shell" id="main">
-<div class="pageHead"><p class="kicker" data-ko="시카고대학교 · 2026년 가을">University of Chicago · Autumn 2026</p><h1 data-ko="수업 노트">Course Notes</h1></div><nav class="course-index" aria-label="Course index" data-ko-label="과목별 목차" id="contents"><div><span class="course-code">37711</span><h2 data-ko="인공지능의 기초">Foundations of AI</h2><ul><li><a href="#foundations" data-ko="정규분포의 꼬리">Normal tails</a></li><li><a href="#predictive-variance" data-ko="분산 예측">Predicting variance</a></li><li><a href="#target-leakage" data-ko="타깃 누수">Target leakage</a></li></ul></div><div><span class="course-code">35200</span><h2 data-ko="딥러닝 시스템">Deep Learning Systems</h2><ul><li><a href="#convolution-channels" data-ko="합성곱의 채널">Convolution channels</a></li><li><a href="#graph-normalization" data-ko="그래프 정규화">Graph normalization</a></li><li><a href="#deep-learning-systems" data-ko="채점자 비교">Comparing judges</a></li></ul></div><div><span class="course-code">30300</span><h2 data-ko="인간과 컴퓨터의 상호작용">Human–Computer Interaction</h2><ul><li><a href="#hci" data-ko="제스처 인식">Gesture detection</a></li><li><a href="#counterbalancing" data-ko="순서 효과">Order effects</a></li><li><a href="#audio-feedback" data-ko="청각 피드백">Auditory feedback</a></li></ul></div></nav>
-<section class="sheet lesson" id="foundations">
-  <div>
-    <p class="kicker">37711 &nbsp;·&nbsp; <span data-ko="인공지능의 기초">Foundations of AI</span></p>
-    <h2><span data-ko="평균 30분이면 충분할까요?">Is the average trip fast enough?</span></h2>
+<div class="pageHead"><p class="kicker" data-ko="시카고대학교 · 2026년 가을">University of Chicago · Autumn 2026</p><h1 data-ko="수업 노트">Course Notes</h1></div><section class="sheet course-row" id="foundations" aria-label="Foundations of AI" data-ko-label="인공지능의 기초">
+    <div class="course-title">
+     <a class="kicker" href="/course-notes/foundations/">37711 &nbsp;·&nbsp; <span data-ko="인공지능의 기초">Foundations of AI</span></a>
+     <span class="resources"><a class="resource-github" href="https://github.com/yeona-lee-researcher/Foundation-of-AI-2026-Fall" aria-label="Foundations of AI · GitHub repository" data-ko-label="인공지능의 기초 · GitHub 저장소" title="Foundations of AI · GitHub repository" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span aria-hidden="true" data-ko="GitHub 저장소">GitHub repository</span></a><a class="resource-pdf" href="/course-notes/foundations/guide.pdf" aria-label="Foundations of AI · Downloadable PDF" data-ko-label="인공지능의 기초 · 한영 PDF" title="Foundations of AI · Downloadable PDF" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10V2h9l5 5v3M14 2v5h5M5 20v2h14v-2"/><path d="M3 18v-6h2a1.8 1.8 0 0 1 0 3.6H3M10 12v6h1a3 3 0 0 0 0-6h-1M18 18v-6h4M18 15h3"/></svg><span aria-hidden="true" data-ko="한영 PDF">Downloadable PDF</span></a><a class="resource-app" href="/course-notes/foundations/#lab" aria-label="Foundations of AI · Interactive programs" data-ko-label="인공지능의 기초 · 프로그램 실습" title="Foundations of AI · Interactive programs"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.8" y="3" width="20.4" height="16.5" rx="2"/><path d="M2 7h20M5 5.1h.1M8 5.1h.1"/><path d="M10 10.3l5 3-5 3z" fill="currentColor" stroke-width="1.25"/></svg><span aria-hidden="true" data-ko="프로그램 실습">Interactive programs</span></a><a class="resource-book" href="/course-notes/foundations/" aria-label="Foundations of AI · Full HTML notes" data-ko-label="인공지능의 기초 · 전체 HTML 복습서" title="Foundations of AI · Full HTML notes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6q-4-3.1-10-2.2v15q5.9-1 10 2.2 4-3.2 10-2.2v-15q-6-.9-10 2.2ZM12 6v14"/></svg><span aria-hidden="true" data-ko="전체 HTML 복습서">Full HTML notes</span></a></span>
+    </div>
+    <div class="course-example lesson" id="foundations-example" data-topic="foundations" aria-label="Normal tails" data-ko-label="정규분포의 꼬리">
+     <div class="example-copy"><h2><span data-ko="평균 30분이면 충분할까요?">Is the average trip fast enough?</span></h2>
     <p><span data-ko="두 경로 모두 평균 30분이 걸리고, 약속까지는 35분이 남았어요. 이동 시간의 표준편차를 2분에서 10분으로 늘려 보세요.">Two routes both take 30 minutes on average. You have 35 minutes to get there. Try changing the standard deviation from 2 to 10 minutes.</span></p>
-    <p class="lesson-key"><span data-ko="이동 시간을 정규분포로 가정한 예시예요. 점선 오른쪽의 색칠한 영역이 지각할 확률입니다.">This example assumes normally distributed travel times. The shaded area to the right of the dashed line represents the chance of being late.</span></p>
-  </div>
-  <div class="lesson-demo">
+    <p class="lesson-key"><span data-ko="이동 시간을 정규분포로 가정한 예시예요. 점선 오른쪽의 색칠한 영역이 지각할 확률입니다.">This example assumes normally distributed travel times. The shaded area to the right of the dashed line represents the chance of being late.</span></p></div>
+     <div class="lesson-demo">
     <div class="lesson-reading" aria-live="polite"><span class="lesson-value" id="trip-prob">20.23%</span> <span data-ko="지각할 확률">chance of being late</span></div>
     <svg viewBox="0 0 432 178" aria-hidden="true">
       <path d="M16 141H416 M216 8V141" stroke="#b4c6e4"/>
@@ -71,59 +72,47 @@
       <output for="trip-sigma" id="trip-sd">6 min</output>
     </div>
   </div>
-</section>
-<section class="sheet lesson" id="predictive-variance">
-  <div>
-    <p class="kicker">37711 &nbsp;·&nbsp; <span data-ko="인공지능의 기초">Foundations of AI</span></p>
-    <h2 data-ko="왜 관측치마다 다른 분산을 예측할까?">Why learn a different variance for each example?</h2><p data-ko="시간표가 일정한 열차와 교통 체증에 큰 영향을 받는 버스에서 같은 10분 오차가 갖는 의미는 다릅니다. 모델은 각 이동의 예상 시간 μ와 불확실성을 나타내는 양수 σ를 함께 예측할 수 있습니다.">A ten-minute error means something different on a predictable train route than it does on a bus route with erratic traffic. A model can learn both a typical duration μ and a positive scale σ for each trip.</p><p class="lesson-key" data-ko="정규분포를 가정하면 σ를 키울수록 제곱 오차 항은 작아지고 log σ는 커집니다. 0이 아닌 잔차 r을 고정하고 손실을 σ로 미분하면 σ = |r|에서 최솟값을 얻습니다. 실제 학습에서는 여러 관측치가 같은 모델의 모수를 공유합니다.">For a Gaussian model, increasing σ shrinks the squared error term, but log σ grows. With a fixed nonzero residual r, differentiating the loss with respect to σ gives a minimum at σ = |r|. In practice, many trips share the same model parameters.</p>
-  </div>
-  <div class="lesson-demo math-example">
+    </div><div class="course-example lesson" id="predictive-variance" data-topic="predictive-variance" aria-label="Predicting variance" data-ko-label="분산 예측">
+     <div class="example-copy"><h2 data-ko="왜 관측치마다 다른 분산을 예측할까?">Why learn a different variance for each example?</h2><p data-ko="시간표가 일정한 열차와 교통 체증에 큰 영향을 받는 버스에서 같은 10분 오차가 갖는 의미는 다릅니다. 모델은 각 이동의 예상 시간 μ와 불확실성을 나타내는 양수 σ를 함께 예측할 수 있습니다.">A ten-minute error means something different on a predictable train route than it does on a bus route with erratic traffic. A model can learn both a typical duration μ and a positive scale σ for each trip.</p><p class="lesson-key" data-ko="정규분포를 가정하면 σ를 키울수록 제곱 오차 항은 작아지고 log σ는 커집니다. 0이 아닌 잔차 r을 고정하고 손실을 σ로 미분하면 σ = |r|에서 최솟값을 얻습니다. 실제 학습에서는 여러 관측치가 같은 모델의 모수를 공유합니다.">For a Gaussian model, increasing σ shrinks the squared error term, but log σ grows. With a fixed nonzero residual r, differentiating the loss with respect to σ gives a minimum at σ = |r|. In practice, many trips share the same model parameters.</p></div>
+     <div class="lesson-demo math-example">
     <p class="sample-label" data-ko="상수항을 뺀 정규분포 손실">Gaussian loss, up to a constant</p>
-    <div class="formula">log σ + r² / (2σ²)</div>
+    <div class="tune">
+           <div class="lesson-range"><label for="loss-sigma">σ</label>
+            <input id="loss-sigma" type="range" min="1" max="8" step=".5" value="4">
+            <output for="loss-sigma" id="loss-read">4</output></div>
+           <div class="lesson-reading"><span data-ko="손실">Loss</span> <output id="loss-value" class="lesson-value" for="loss-sigma">1.89</output></div>
+        </div><div class="formula">log σ + r² / (2σ²)</div>
     <p data-ko="r = 4라면 σ가 1에서 4로 커질 때 손실은 8.00에서 1.89로 줄고, σ가 8이 되면 다시 2.20으로 늘어납니다.">For r = 4, the loss falls from 8.00 at σ = 1 to 1.89 at σ = 4. It climbs to 2.20 at σ = 8.</p>
   </div>
-</section>
-<section class="sheet lesson" id="target-leakage">
-  <div>
-    <p class="kicker">37711 &nbsp;·&nbsp; <span data-ko="인공지능의 기초">Foundations of AI</span></p>
-    <h2 data-ko="특징 하나에 어떻게 정답이 담길까?">When does a feature give away the answer?</h2><p data-ko="상품의 범주별 평균 판매가를 특징으로 사용해 판매가를 예측한다고 가정해 봅시다. 한 번만 판매된 범주라면 평균값이 곧 예측해야 할 정답입니다.">Suppose a model predicts sale prices using the mean price of each product category. If a category contains a single sale, its mean is exactly the price the model is supposed to predict.</p><p class="lesson-key" data-ko="훈련 자료를 여러 폴드로 나눕니다. 각 폴드의 범주 평균은 나머지 폴드로 계산하고 처음 등장하는 범주에는 나머지 폴드의 전체 평균을 씁니다. 검증과 시험 자료에는 훈련 자료에서 계산한 값만 적용합니다.">Split the training set into folds. Encode each fold using category means from the other folds, with their overall mean as a fallback. For validation and test rows, compute the lookup table from training data alone.</p>
-  </div>
-  <div class="lesson-demo math-example">
+    </div><div class="course-example lesson" id="target-leakage" data-topic="target-leakage" aria-label="Target leakage" data-ko-label="타깃 누수">
+     <div class="example-copy"><h2 data-ko="특징 하나에 어떻게 정답이 담길까?">When does a feature give away the answer?</h2><p data-ko="상품의 범주별 평균 판매가를 특징으로 사용해 판매가를 예측한다고 가정해 봅시다. 한 번만 판매된 범주라면 평균값이 곧 예측해야 할 정답입니다.">Suppose a model predicts sale prices using the mean price of each product category. If a category contains a single sale, its mean is exactly the price the model is supposed to predict.</p><p class="lesson-key" data-ko="훈련 자료를 여러 폴드로 나눕니다. 각 폴드의 범주 평균은 나머지 폴드로 계산하고 처음 등장하는 범주에는 나머지 폴드의 전체 평균을 씁니다. 검증과 시험 자료에는 훈련 자료에서 계산한 값만 적용합니다.">Split the training set into folds. Encode each fold using category means from the other folds, with their overall mean as a fallback. For validation and test rows, compute the lookup table from training data alone.</p></div>
+     <div class="lesson-demo math-example">
     <p class="sample-label" data-ko="한 번만 판매된 범주">One sale in a category</p>
-    <div class="formula">$42 → $42</div>
+    <table class="data-example">
+         <thead><tr><th><span data-ko="범주">Category</span></th><th><span data-ko="가격">Price</span></th><th><span data-ko="평균">Mean</span></th></tr></thead>
+         <tbody><tr><td>A</td><td>$12, $18</td><td>$15</td></tr>
+          <tr><td>B</td><td class="lesson-pick">$42</td><td class="lesson-pick">$42</td></tr></tbody>
+        </table><div class="formula">$42 → $42</div>
     <p data-ko="전체 자료에서 평균을 내면 42달러라는 정답이 노출됩니다. 해당 행을 빼면 다른 자료로 계산한 대체값을 쓰게 됩니다.">A category mean calculated on all rows leaks the $42 sale price. Leaving that row out forces the model to use a fallback.</p>
   </div>
-</section>
-<section class="sheet lesson" id="convolution-channels">
-  <div>
-    <p class="kicker">35200 &nbsp;·&nbsp; <span data-ko="딥러닝 시스템">Deep Learning Systems</span></p>
-    <h2 data-ko="입력 채널 두 개가 어떻게 네 개가 될까?">How can two channels become four?</h2><p data-ko="각 필터는 두 입력 채널을 모두 봅니다. 그래서 3 × 3 필터 하나에는 18개의 가중치가 있고 출력 맵 하나가 만들어집니다. 필터 네 개를 쓰면 출력 맵도 네 개입니다.">Each filter spans both input channels. A 3 × 3 filter therefore has 18 weights and returns one output map. Four filters produce four output maps.</p><p class="lesson-key" data-ko="보폭을 1로 두고 가장자리에 한 픽셀씩 0을 채우면 원래 픽셀마다 필터가 한 번씩 자리합니다. 너비와 높이는 그대로이고 채널 수만 달라집니다.">With stride 1 and one pixel of zero padding on each edge, the window has one position for every original pixel. Width and height stay fixed while the channel count changes.</p>
-  </div>
-  <div class="lesson-demo math-example">
-    <p class="sample-label" data-ko="가중치와 편향">Weights plus biases</p>
-    <div class="formula">4 × (2 × 3² + 1) = 76</div>
-    <p data-ko="32 × 32 × 2 입력은 32 × 32 × 4가 됩니다. 이 층에서 학습하는 값은 가중치 72개와 편향 4개입니다.">A 32 × 32 × 2 input becomes 32 × 32 × 4. The layer learns 72 weights and four biases.</p>
-  </div>
-</section>
-<section class="sheet lesson" id="graph-normalization">
-  <div>
-    <p class="kicker">35200 &nbsp;·&nbsp; <span data-ko="딥러닝 시스템">Deep Learning Systems</span></p>
-    <h2 data-ko="이웃 노드의 값은 얼마나 반영될까?">How much does a neighbor contribute?</h2><p data-ko="A, B, C를 일렬로 연결하고 모든 노드에 자기 자신으로 돌아오는 연결을 하나씩 추가합니다. 이 인접 행렬의 행 합은 순서대로 2, 3, 2입니다.">Connect A, B and C in a line. Add a self-loop to each node. The row sums of the resulting adjacency matrix are 2, 3 and 2.</p><p class="lesson-key" data-ko="대칭 정규화에서는 양쪽 노드 차수의 제곱근으로 간선 가중치를 각각 나눕니다. 각 간선의 원래 가중치가 1이면 A가 B에 주는 가중치는 1/√6, B가 자기 자신에게 주는 가중치는 1/3입니다.">Symmetric normalization multiplies each edge weight by the inverse square roots of both endpoint degrees. With unit edge weights, A contributes to B with weight 1/√6. B’s own contribution has weight 1/3.</p>
-  </div>
-  <div class="lesson-demo math-example">
-    <p class="sample-label" data-ko="가운데 노드 B에서">At the middle node B</p>
-    <div class="formula">A / √6 + B / 3 + C / √6</div>
-    <p data-ko="노드 값이 1, 0, 1일 때 학습한 변환을 적용하기 전 B에 모인 값은 약 0.816입니다.">If the node values are 1, 0 and 1, the aggregated value at B is about 0.816 before the learned transformation.</p>
-  </div>
-</section>
-<section class="sheet lesson" id="deep-learning-systems">
-  <div>
-    <p class="kicker">35200 &nbsp;·&nbsp; <span data-ko="딥러닝 시스템">Deep Learning Systems</span></p>
-    <h2><span data-ko="점수가 왜 10점 올랐을까요?">Where did the extra ten points come from?</span></h2>
+    </div>
+    <div class="turn-page" hidden>
+     <button type="button" data-shift="-1" aria-label="Previous example" data-ko-label="이전 예시"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+     <div class="turn-dots"><a href="#foundations" aria-label="Normal tails" data-ko-label="정규분포의 꼬리" title="Normal tails" aria-current="true"></a><a href="#predictive-variance" aria-label="Predicting variance" data-ko-label="분산 예측" title="Predicting variance"></a><a href="#target-leakage" aria-label="Target leakage" data-ko-label="타깃 누수" title="Target leakage"></a></div>
+     <button type="button" data-shift="1" aria-label="Next example" data-ko-label="다음 예시"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+    <a class="read-all" href="/course-notes/foundations/"><span data-ko="전체 복습서 열기">Open full notes</span> <span aria-hidden="true">→</span></a>
+  </section><section class="sheet course-row" id="deep-learning-systems" aria-label="Deep Learning Systems" data-ko-label="딥러닝 시스템">
+    <div class="course-title">
+     <a class="kicker" href="/course-notes/deep-learning-systems/">35200 &nbsp;·&nbsp; <span data-ko="딥러닝 시스템">Deep Learning Systems</span></a>
+     <span class="resources"><a class="resource-github" href="https://github.com/yeona-lee-researcher/yeona-lee-researcher.github.io/blob/main/course-notes/deep-learning-systems/dls_examples.py" aria-label="Deep Learning Systems · GitHub examples" data-ko-label="딥러닝 시스템 · GitHub 실습 코드" title="Deep Learning Systems · GitHub examples" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span aria-hidden="true" data-ko="GitHub 실습 코드">GitHub examples</span></a><a class="resource-pdf" href="/course-notes/deep-learning-systems/guide.pdf" aria-label="Deep Learning Systems · Downloadable PDF" data-ko-label="딥러닝 시스템 · 한영 PDF" title="Deep Learning Systems · Downloadable PDF" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10V2h9l5 5v3M14 2v5h5M5 20v2h14v-2"/><path d="M3 18v-6h2a1.8 1.8 0 0 1 0 3.6H3M10 12v6h1a3 3 0 0 0 0-6h-1M18 18v-6h4M18 15h3"/></svg><span aria-hidden="true" data-ko="한영 PDF">Downloadable PDF</span></a><a class="resource-app" href="/course-notes/deep-learning-systems/#lab" aria-label="Deep Learning Systems · Interactive programs" data-ko-label="딥러닝 시스템 · 프로그램 실습" title="Deep Learning Systems · Interactive programs"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.8" y="3" width="20.4" height="16.5" rx="2"/><path d="M2 7h20M5 5.1h.1M8 5.1h.1"/><path d="M10 10.3l5 3-5 3z" fill="currentColor" stroke-width="1.25"/></svg><span aria-hidden="true" data-ko="프로그램 실습">Interactive programs</span></a><a class="resource-book" href="/course-notes/deep-learning-systems/" aria-label="Deep Learning Systems · Full HTML notes" data-ko-label="딥러닝 시스템 · 전체 HTML 복습서" title="Deep Learning Systems · Full HTML notes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6q-4-3.1-10-2.2v15q5.9-1 10 2.2 4-3.2 10-2.2v-15q-6-.9-10 2.2ZM12 6v14"/></svg><span aria-hidden="true" data-ko="전체 HTML 복습서">Full HTML notes</span></a></span>
+    </div>
+    <div class="course-example lesson" id="deep-learning-systems-example" data-topic="deep-learning-systems" aria-label="Comparing judges" data-ko-label="채점자 비교">
+     <div class="example-copy"><h2><span data-ko="점수가 왜 10점 올랐을까요?">Where did the extra ten points come from?</span></h2>
     <p><span data-ko="가상의 실험에서 채점자 A는 초안에 70점을, B는 수정본에 80점을 줬어요. 답안과 채점자가 모두 바뀌었죠. 같은 채점자가 두 답안에 준 점수를 비교해 보세요.">In this toy experiment, Judge A gave the draft 70 points. Judge B gave the revision 80. Both the answer and the judge changed. Compare the two answers under one judge.</span></p>
     <p class="lesson-key"><span data-ko="같은 답안에서도 B가 A보다 8점을 더 줬어요. 두 채점자 모두 수정본에는 2점을 더 줬습니다.">Judge B scored each answer eight points higher than Judge A. Both judges gave the revision two more points than the draft.</span></p>
-<div class="links"><a href="/research/#agent-garden" data-ko="Agent Garden 연구 보기 →">Agent Garden research →</a></div>  </div>
-  <div class="lesson-demo">
+<div class="links"><a href="/research/#agent-garden" data-ko="Agent Garden 연구 보기 →">Agent Garden research →</a></div></div>
+     <div class="lesson-demo">
     <div class="lesson-choices" id="judge-choices">
       <button type="button" data-case="both" aria-pressed="true"><span data-ko="두 조건 변경">Both change</span></button>
       <button type="button" data-case="a" aria-pressed="false"><span data-ko="채점자 A 고정">Judge A</span></button>
@@ -138,15 +127,40 @@
     </table>
     <div class="lesson-reading" aria-live="polite"><span class="lesson-value" id="judge-change">+10</span><span id="judge-eq">80 − 70</span></div>
   </div>
-</section>
-<section class="sheet lesson" id="hci">
-  <div>
-    <p class="kicker">30300 &nbsp;·&nbsp; <span data-ko="인간과 컴퓨터의 상호작용">Human–Computer Interaction</span></p>
-    <h2><span data-ko="걸으면서도 잘 인식할까요?">Does a gesture still work while walking?</span></h2>
+    </div><div class="course-example lesson" id="convolution-channels" data-topic="convolution-channels" aria-label="Convolution channels" data-ko-label="합성곱의 채널">
+     <div class="example-copy"><h2 data-ko="입력 채널 두 개가 어떻게 네 개가 될까?">How can two channels become four?</h2><p data-ko="각 필터는 두 입력 채널을 모두 봅니다. 그래서 3 × 3 필터 하나에는 18개의 가중치가 있고 출력 맵 하나가 만들어집니다. 필터 네 개를 쓰면 출력 맵도 네 개입니다.">Each filter spans both input channels. A 3 × 3 filter therefore has 18 weights and returns one output map. Four filters produce four output maps.</p><p class="lesson-key" data-ko="보폭을 1로 두고 가장자리에 한 픽셀씩 0을 채우면 원래 픽셀마다 필터가 한 번씩 자리합니다. 너비와 높이는 그대로이고 채널 수만 달라집니다.">With stride 1 and one pixel of zero padding on each edge, the window has one position for every original pixel. Width and height stay fixed while the channel count changes.</p></div>
+     <div class="lesson-demo math-example">
+    <p class="sample-label" data-ko="가중치와 편향">Weights plus biases</p>
+    <svg viewBox="0 0 360 125" aria-hidden="true"><g transform="translate(36 10)"><rect width="77" height="60" fill="#dbe7ff" stroke="#244e95" rx="2"/><path d="M19 0V60 M38 0V60 M57 0V60 M0 15H77 M0 30H77 M0 45H77" stroke="#96afdc"/></g><g transform="translate(27 16)"><rect width="77" height="60" fill="#dbe7ff" stroke="#244e95" rx="2"/><path d="M19 0V60 M38 0V60 M57 0V60 M0 15H77 M0 30H77 M0 45H77" stroke="#96afdc"/></g><g transform="translate(259 10)"><rect width="77" height="60" fill="#dbe7ff" stroke="#244e95" rx="2"/><path d="M19 0V60 M38 0V60 M57 0V60 M0 15H77 M0 30H77 M0 45H77" stroke="#96afdc"/></g><g transform="translate(250 16)"><rect width="77" height="60" fill="#dbe7ff" stroke="#244e95" rx="2"/><path d="M19 0V60 M38 0V60 M57 0V60 M0 15H77 M0 30H77 M0 45H77" stroke="#96afdc"/></g><g transform="translate(241 22)"><rect width="77" height="60" fill="#dbe7ff" stroke="#244e95" rx="2"/><path d="M19 0V60 M38 0V60 M57 0V60 M0 15H77 M0 30H77 M0 45H77" stroke="#96afdc"/></g><g transform="translate(232 28)"><rect width="77" height="60" fill="#dbe7ff" stroke="#244e95" rx="2"/><path d="M19 0V60 M38 0V60 M57 0V60 M0 15H77 M0 30H77 M0 45H77" stroke="#96afdc"/></g>
+        <path d="M135 50H208l-9 -8m9 8-9 8" stroke="currentColor" stroke-width="2" fill="none"/>
+        <g text-anchor="middle" fill="#153265" font-size="16"><text x="68" y="113">32 × 32 × 2</text><text x="280" y="113">32 × 32 × 4</text><text x="172" y="35">3 × 3</text></g></svg><div class="formula">4 × (2 × 3² + 1) = 76</div>
+    <p data-ko="32 × 32 × 2 입력은 32 × 32 × 4가 됩니다. 이 층에서 학습하는 값은 가중치 72개와 편향 4개입니다.">A 32 × 32 × 2 input becomes 32 × 32 × 4. The layer learns 72 weights and four biases.</p>
+  </div>
+    </div><div class="course-example lesson" id="graph-normalization" data-topic="graph-normalization" aria-label="Graph normalization" data-ko-label="그래프 정규화">
+     <div class="example-copy"><h2 data-ko="이웃 노드의 값은 얼마나 반영될까?">How much does a neighbor contribute?</h2><p data-ko="A, B, C를 일렬로 연결하고 모든 노드에 자기 자신으로 돌아오는 연결을 하나씩 추가합니다. 이 인접 행렬의 행 합은 순서대로 2, 3, 2입니다.">Connect A, B and C in a line. Add a self-loop to each node. The row sums of the resulting adjacency matrix are 2, 3 and 2.</p><p class="lesson-key" data-ko="대칭 정규화에서는 양쪽 노드 차수의 제곱근으로 간선 가중치를 각각 나눕니다. 각 간선의 원래 가중치가 1이면 A가 B에 주는 가중치는 1/√6, B가 자기 자신에게 주는 가중치는 1/3입니다.">Symmetric normalization multiplies each edge weight by the inverse square roots of both endpoint degrees. With unit edge weights, A contributes to B with weight 1/√6. B’s own contribution has weight 1/3.</p></div>
+     <div class="lesson-demo math-example">
+    <p class="sample-label" data-ko="가운데 노드 B에서">At the middle node B</p>
+    <svg viewBox="0 0 360 104" aria-hidden="true"><path d="M38 73H322" stroke="#89a5d7" stroke-width="2"/><g transform="translate(38 73)"><path d="M-12 -17 C-59 -81 59 -81 12 -17" stroke="#89a5d7" stroke-width="2" fill="none"/><circle r="21" fill="#456fab"/><text y="6" font-size="18" fill="#fff" text-anchor="middle">A</text></g><g transform="translate(180 73)"><path d="M-12 -17 C-59 -81 59 -81 12 -17" stroke="#89a5d7" stroke-width="2" fill="none"/><circle r="21" fill="#214eaa"/><text y="6" font-size="18" fill="#fff" text-anchor="middle">B</text></g><g transform="translate(322 73)"><path d="M-12 -17 C-59 -81 59 -81 12 -17" stroke="#89a5d7" stroke-width="2" fill="none"/><circle r="21" fill="#456fab"/><text y="6" font-size="18" fill="#fff" text-anchor="middle">C</text></g><g font-size="16" fill="currentColor" text-anchor="middle"><text x="109" y="62">1/√6</text><text x="251" y="62">1/√6</text><text x="180" y="45">1/3</text></g></svg><div class="formula">A / √6 + B / 3 + C / √6</div>
+    <p data-ko="노드 값이 1, 0, 1일 때 학습한 변환을 적용하기 전 B에 모인 값은 약 0.816입니다.">If the node values are 1, 0 and 1, the aggregated value at B is about 0.816 before the learned transformation.</p>
+  </div>
+    </div>
+    <div class="turn-page" hidden>
+     <button type="button" data-shift="-1" aria-label="Previous example" data-ko-label="이전 예시"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+     <div class="turn-dots"><a href="#deep-learning-systems" aria-label="Comparing judges" data-ko-label="채점자 비교" title="Comparing judges" aria-current="true"></a><a href="#convolution-channels" aria-label="Convolution channels" data-ko-label="합성곱의 채널" title="Convolution channels"></a><a href="#graph-normalization" aria-label="Graph normalization" data-ko-label="그래프 정규화" title="Graph normalization"></a></div>
+     <button type="button" data-shift="1" aria-label="Next example" data-ko-label="다음 예시"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+    <a class="read-all" href="/course-notes/deep-learning-systems/"><span data-ko="전체 복습서 열기">Open full notes</span> <span aria-hidden="true">→</span></a>
+  </section><section class="sheet course-row" id="hci" aria-label="Human–Computer Interaction" data-ko-label="인간과 컴퓨터의 상호작용">
+    <div class="course-title">
+     <a class="kicker" href="/course-notes/hci/">30300 &nbsp;·&nbsp; <span data-ko="인간과 컴퓨터의 상호작용">Human–Computer Interaction</span></a>
+     <span class="resources"><a class="resource-github" href="https://github.com/yeona-lee-researcher/AugmentedScubaDiving" aria-label="Human–Computer Interaction · Diving project on GitHub" data-ko-label="인간과 컴퓨터의 상호작용 · 다이빙 GitHub 저장소" title="Human–Computer Interaction · Diving project on GitHub" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span aria-hidden="true" data-ko="다이빙 GitHub 저장소">Diving project on GitHub</span></a><a class="resource-pdf" href="/course-notes/hci/guide.pdf" aria-label="Human–Computer Interaction · Downloadable PDF" data-ko-label="인간과 컴퓨터의 상호작용 · 한영 PDF" title="Human–Computer Interaction · Downloadable PDF" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10V2h9l5 5v3M14 2v5h5M5 20v2h14v-2"/><path d="M3 18v-6h2a1.8 1.8 0 0 1 0 3.6H3M10 12v6h1a3 3 0 0 0 0-6h-1M18 18v-6h4M18 15h3"/></svg><span aria-hidden="true" data-ko="한영 PDF">Downloadable PDF</span></a><a class="resource-app" href="/projects/#hci" aria-label="Human–Computer Interaction · Interactive programs" data-ko-label="인간과 컴퓨터의 상호작용 · 프로그램 실습" title="Human–Computer Interaction · Interactive programs"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.8" y="3" width="20.4" height="16.5" rx="2"/><path d="M2 7h20M5 5.1h.1M8 5.1h.1"/><path d="M10 10.3l5 3-5 3z" fill="currentColor" stroke-width="1.25"/></svg><span aria-hidden="true" data-ko="프로그램 실습">Interactive programs</span></a><a class="resource-book" href="/course-notes/hci/" aria-label="Human–Computer Interaction · Full HTML notes" data-ko-label="인간과 컴퓨터의 상호작용 · 전체 HTML 복습서" title="Human–Computer Interaction · Full HTML notes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6q-4-3.1-10-2.2v15q5.9-1 10 2.2 4-3.2 10-2.2v-15q-6-.9-10 2.2ZM12 6v14"/></svg><span aria-hidden="true" data-ko="전체 HTML 복습서">Full HTML notes</span></a></span>
+    </div>
+    <div class="course-example lesson" id="hci-example" data-topic="hci" aria-label="Gesture detection" data-ko-label="제스처 인식">
+     <div class="example-copy"><h2><span data-ko="걸으면서도 잘 인식할까요?">Does a gesture still work while walking?</span></h2>
     <p><span data-ko="두 상황에서 각각 손동작을 20번 시도한 뒤, 손동작을 하지 않고 10분을 보냈다고 가정해요. 앉아 있을 때와 걸을 때 인식률과 오작동 빈도를 비교해 보세요.">Imagine trying a gesture 20 times, then spending 10 minutes without making it. Compare how often the detector recognizes a gesture and how often it interrupts you while seated or walking.</span></p>
     <p class="lesson-key"><span data-ko="인식률은 시도 횟수로, 오작동 빈도는 동작을 하지 않은 시간으로 나눠요. 이 예시에서 인식률은 5%p 떨어지고 분당 오작동은 5배가 됩니다.">Divide successful detections by attempts and false activations by idle minutes. In this example, detection falls by five percentage points while interruptions become five times as frequent.</span></p>
-<div class="links"><a href="/projects/#hci" data-ko="HCI 프로젝트 보기 →">Explore HCI projects →</a></div>  </div>
-  <div class="lesson-demo">
+<div class="links"><a href="/projects/#hci" data-ko="HCI 프로젝트 보기 →">Explore HCI projects →</a></div></div>
+     <div class="lesson-demo">
     <div class="lesson-choices" id="gesture-choices">
       <button type="button" data-case="seated" aria-pressed="true"><span data-ko="앉아 있을 때">Seated</span></button>
       <button type="button" data-case="walking" aria-pressed="false"><span data-ko="걸을 때">Walking</span></button>
@@ -158,29 +172,32 @@
       <div class="lesson-reading"><span class="lesson-value" id="gesture-frequency">0.1</span><span data-ko="회 / 분">per minute</span></div>
     </div>
   </div>
-</section>
-<section class="sheet lesson" id="counterbalancing">
-  <div>
-    <p class="kicker">30300 &nbsp;·&nbsp; <span data-ko="인간과 컴퓨터의 상호작용">Human–Computer Interaction</span></p>
-    <h2 data-ko="동작이 쉬웠을까, 연습 효과였을까?">Did the gesture get easier, or did people get better?</h2><p data-ko="모든 참가자가 휴대폰을 먼저 흔들고 나중에 비튼다면 두 번째 동작에는 연습 효과가 섞입니다. 반대로 피로가 쌓여 더 어려워질 수도 있습니다.">If every participant shakes the phone first and twists it second, the second gesture benefits from practice. It might also suffer from fatigue.</p><p class="lesson-key" data-ko="참가자를 반으로 나눠 두 그룹의 순서를 바꾸고 각 참가자 안에서 두 동작의 결과를 비교합니다. 같은 사람이 여러 번 시도한 기록은 묶어서 분석합니다.">Give half the participants each order and compare the two gestures within each person. Keeping individual trials grouped by participant avoids counting repeated attempts as independent people.</p><div class="links"><a href="/projects/#robust-gestures" data-ko="휴대폰 제스처 프로젝트 보기 →">Robust Phone Gestures →</a></div>
-  </div>
-  <div class="lesson-demo math-example">
+    </div><div class="course-example lesson" id="counterbalancing" data-topic="counterbalancing" aria-label="Order effects" data-ko-label="순서 효과">
+     <div class="example-copy"><h2 data-ko="동작이 쉬웠을까, 연습 효과였을까?">Did the gesture get easier, or did people get better?</h2><p data-ko="모든 참가자가 휴대폰을 먼저 흔들고 나중에 비튼다면 두 번째 동작에는 연습 효과가 섞입니다. 반대로 피로가 쌓여 더 어려워질 수도 있습니다.">If every participant shakes the phone first and twists it second, the second gesture benefits from practice. It might also suffer from fatigue.</p><p class="lesson-key" data-ko="참가자를 반으로 나눠 두 그룹의 순서를 바꾸고 각 참가자 안에서 두 동작의 결과를 비교합니다. 같은 사람이 여러 번 시도한 기록은 묶어서 분석합니다.">Give half the participants each order and compare the two gestures within each person. Keeping individual trials grouped by participant avoids counting repeated attempts as independent people.</p><div class="links"><a href="/projects/#robust-gestures" data-ko="휴대폰 제스처 프로젝트 보기 →">Robust Phone Gestures →</a></div></div>
+     <div class="lesson-demo math-example">
     <p class="sample-label" data-ko="두 그룹의 동작 순서">Two balanced orders</p>
-    <div class="formula">A → B  /  B → A</div>
+    <table><thead><tr><th><span data-ko="그룹">Group</span></th><th><span data-ko="처음">First</span></th><th><span data-ko="다음">Second</span></th></tr></thead>
+         <tbody><tr><th>1</th><td class="lesson-pick"><span data-ko="흔들기">Shake</span></td><td><span data-ko="비틀기">Twist</span></td></tr>
+         <tr><th>2</th><td><span data-ko="비틀기">Twist</span></td><td class="lesson-pick"><span data-ko="흔들기">Shake</span></td></tr></tbody></table><div class="formula">A → B  /  B → A</div>
     <p data-ko="동작 순서를 뒤집었을 때 어느 쪽이 유리한지도 바뀌는지 확인합니다. 결과가 뒤집히면 연습이나 피로의 영향을 살펴봅니다.">Check whether the apparent advantage switches with the order. A reversal is a reason to investigate practice or fatigue.</p>
   </div>
-</section>
-<section class="sheet lesson" id="audio-feedback">
-  <div>
-    <p class="kicker">30300 &nbsp;·&nbsp; <span data-ko="인간과 컴퓨터의 상호작용">Human–Computer Interaction</span></p>
-    <h2 data-ko="공의 높이와 거리를 어떻게 소리로 전달할까?">How can a player hear both height and distance?</h2><p data-ko="Audio Pong에서는 패들을 어느 방향으로 움직일지, 공이 얼마나 빨리 도착할지 알아야 합니다. 신호 하나에 두 정보를 함께 담으면 의미가 모호해지기 쉽습니다.">In Audio Pong, a player needs to know which way to move the paddle and how soon the ball will arrive. One cue can easily become ambiguous if it carries both messages.</p><p class="lesson-key" data-ko="음높이는 패들에 대한 공의 상대적 높이를 나타냅니다. 공이 가까워질수록 신호 사이의 간격을 줄입니다. 한쪽을 고정하면 다른 단서를 제대로 알아듣는지 따로 확인할 수 있습니다.">Pitch encodes the ball’s height relative to the paddle. The interval between beeps gets shorter as the ball approaches. Holding one cue fixed makes it easier to test the other.</p><div class="links"><a href="/projects/#audio-pong" data-ko="Audio Pong 소리 듣기 →">Listen to Audio Pong →</a></div>
-  </div>
-  <div class="lesson-demo math-example">
+    </div><div class="course-example lesson" id="audio-feedback" data-topic="audio-feedback" aria-label="Auditory feedback" data-ko-label="청각 피드백">
+     <div class="example-copy"><h2 data-ko="공의 높이와 거리를 어떻게 소리로 전달할까?">How can a player hear both height and distance?</h2><p data-ko="Audio Pong에서는 패들을 어느 방향으로 움직일지, 공이 얼마나 빨리 도착할지 알아야 합니다. 신호 하나에 두 정보를 함께 담으면 의미가 모호해지기 쉽습니다.">In Audio Pong, a player needs to know which way to move the paddle and how soon the ball will arrive. One cue can easily become ambiguous if it carries both messages.</p><p class="lesson-key" data-ko="음높이는 패들에 대한 공의 상대적 높이를 나타냅니다. 공이 가까워질수록 신호 사이의 간격을 줄입니다. 한쪽을 고정하면 다른 단서를 제대로 알아듣는지 따로 확인할 수 있습니다.">Pitch encodes the ball’s height relative to the paddle. The interval between beeps gets shorter as the ball approaches. Holding one cue fixed makes it easier to test the other.</p><div class="links"><a href="/projects/#audio-pong" data-ko="Audio Pong 소리 듣기 →">Listen to Audio Pong →</a></div></div>
+     <div class="lesson-demo math-example">
     <p class="sample-label" data-ko="두 가지 신호 구별하기">Try listening for two cues</p>
-    <div class="formula">♪    ♪   ♪  ♪</div>
+    <svg viewBox="0 0 360 102" aria-hidden="true">
+          <path d="M12 79H348" stroke="#92acd8" stroke-width="1.3"/>
+          <g fill="currentColor"><rect x="25" y="65" width="5" height="13" rx="2"/><rect x="32" y="48" width="5" height="30" rx="2"/><rect x="39" y="21" width="5" height="57" rx="2"/><rect x="46" y="49" width="5" height="29" rx="2"/><rect x="53" y="62" width="5" height="16" rx="2"/><rect x="148" y="65" width="5" height="13" rx="2"/><rect x="155" y="48" width="5" height="30" rx="2"/><rect x="162" y="21" width="5" height="57" rx="2"/><rect x="169" y="49" width="5" height="29" rx="2"/><rect x="176" y="62" width="5" height="16" rx="2"/><rect x="245" y="65" width="5" height="13" rx="2"/><rect x="252" y="48" width="5" height="30" rx="2"/><rect x="259" y="21" width="5" height="57" rx="2"/><rect x="266" y="49" width="5" height="29" rx="2"/><rect x="273" y="62" width="5" height="16" rx="2"/><rect x="308" y="65" width="5" height="13" rx="2"/><rect x="315" y="48" width="5" height="30" rx="2"/><rect x="322" y="21" width="5" height="57" rx="2"/><rect x="329" y="49" width="5" height="29" rx="2"/><rect x="336" y="62" width="5" height="16" rx="2"/></g></svg><div class="formula">♪    ♪   ♪  ♪</div>
     <p data-ko="점점 빨라지는 높은음은 공이 패들 위쪽에서 다가오고 있다는 뜻입니다. Audio Pong 예시에서 소리를 들어 보세요.">A high pitch with quickening beeps means the ball is above the paddle and getting closer. Try the sound preview in Audio Pong.</p>
   </div>
-</section>
+    </div>
+    <div class="turn-page" hidden>
+     <button type="button" data-shift="-1" aria-label="Previous example" data-ko-label="이전 예시"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+     <div class="turn-dots"><a href="#hci" aria-label="Gesture detection" data-ko-label="제스처 인식" title="Gesture detection" aria-current="true"></a><a href="#counterbalancing" aria-label="Order effects" data-ko-label="순서 효과" title="Order effects"></a><a href="#audio-feedback" aria-label="Auditory feedback" data-ko-label="청각 피드백" title="Auditory feedback"></a></div>
+     <button type="button" data-shift="1" aria-label="Next example" data-ko-label="다음 예시"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+    <a class="read-all" href="/course-notes/hci/"><span data-ko="전체 복습서 열기">Open full notes</span> <span aria-hidden="true">→</span></a>
+  </section>
   </main>
   <footer class="shell footer"><span>© 2026 Elina Lee</span>
   <div class="links"><a href="mailto:elianalee@uchicago.edu">elianalee@uchicago.edu</a>
