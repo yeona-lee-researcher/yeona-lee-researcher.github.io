@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-ko="수업 노트 · Elina Lee">Course Notes · Elina Lee</title>
+  <meta name="description" content="Elina Lee, University of Chicago. Machine learning for semiconductor manufacturing, clinical prediction and collective reasoning.">
+  <link rel="icon" href="/assets/img/eden-icon-32.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/eden-icon-180.png">
+  <link rel="stylesheet" href="/assets/archive.css?v=20261223">
+  <script src="/assets/archive.js?v=20261223" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main" data-ko="본문으로 이동">Skip to content</a>
+  <header class="mast shell">
+    <a class="signature" href="/" aria-label="Elina Lee home" data-ko-label="Elina Lee 홈"><img src="/assets/elina-lee.svg" alt="Elina Lee" width="158" height="49"></a>
+    <nav class="nav" aria-label="Main navigation" data-ko-label="주요 메뉴"><a href="/#work" data-ko="경력">Work</a>
+<a href="/research/" data-ko="연구">Research</a>
+<a href="/course-notes/" aria-current="page" data-ko="수업 노트">Course Notes</a>
+<a href="/about/" data-ko="소개">About</a>
+</nav>
+    <button type="button" class="lang" id="lang" lang="ko" hidden>한국어</button>
+  </header>
+  <main class="shell" id="main">
+<div class="pageHead"><p class="kicker" data-ko="시카고대학교 · 2026년 가을">University of Chicago · Autumn 2026</p><h1 data-ko="수업 노트">Course Notes</h1></div><section class="sheet lesson" id="foundations">
+  <div>
+    <p class="kicker">37711 &nbsp;·&nbsp; <span data-ko="인공지능의 기초">Foundations of AI</span></p>
+    <h2><span data-ko="평균 30분이면 충분할까요?">Is the average trip fast enough?</span></h2>
+    <p><span data-ko="두 경로 모두 평균 30분이 걸리고, 약속까지는 35분이 남았어요. 이동 시간의 표준편차를 2분에서 10분으로 늘려 보세요.">Two routes both take 30 minutes on average. You have 35 minutes to get there. Try changing the standard deviation from 2 to 10 minutes.</span></p>
+    <p class="lesson-key"><span data-ko="이동 시간을 정규분포로 가정한 예시예요. 점선 오른쪽의 색칠한 영역이 지각할 확률입니다.">This example assumes normally distributed travel times. The shaded area to the right of the dashed line represents the chance of being late.</span></p>
+  </div>
+  <div class="lesson-demo">
+    <div class="lesson-reading" aria-live="polite"><span class="lesson-value" id="trip-prob">20.23%</span> <span data-ko="지각할 확률">chance of being late</span></div>
+    <svg viewBox="0 0 432 178" aria-hidden="true">
+      <path d="M16 141H416 M216 8V141" stroke="#b4c6e4"/>
+      <path id="trip-area" fill="#80a6ff"/>
+      <path id="trip-density" stroke="currentColor" stroke-width="2.5" fill="none"/>
+      <path stroke="#103f8d" stroke-dasharray="4 4" d="M249.33 20V141"/>
+      <g font-size="16" text-anchor="middle" fill="#364769"><text x="16" y="165">0</text><text x="216" y="165">30</text><text x="249" y="165">35</text><text x="396" y="165" data-ko="60분">60 min</text></g>
+    </svg>
+    <div class="lesson-range"><label for="trip-sigma"><span data-ko="표준편차">Std. deviation</span></label>
+      <input type="range" min="2" max="10" value="6" step="1" id="trip-sigma">
+      <output for="trip-sigma" id="trip-sd">6 min</output>
+    </div>
+  </div>
+</section>
+<section class="sheet lesson" id="deep-learning-systems">
+  <div>
+    <p class="kicker">35200 &nbsp;·&nbsp; <span data-ko="딥러닝 시스템">Deep Learning Systems</span></p>
+    <h2><span data-ko="점수가 왜 10점 올랐을까요?">Where did the extra ten points come from?</span></h2>
+    <p><span data-ko="가상의 실험에서 채점자 A는 초안에 70점을, B는 수정본에 80점을 줬어요. 답안과 채점자가 모두 바뀌었죠. 같은 채점자가 두 답안에 준 점수를 비교해 보세요.">In this toy experiment, Judge A gave the draft 70 points. Judge B gave the revision 80. Both the answer and the judge changed. Compare the two answers under one judge.</span></p>
+    <p class="lesson-key"><span data-ko="같은 답안에서도 B가 A보다 8점을 더 줬어요. 두 채점자 모두 수정본에는 2점을 더 줬습니다.">Judge B scored each answer eight points higher than Judge A. Both judges gave the revision two more points than the draft.</span></p>
+  </div>
+  <div class="lesson-demo">
+    <div class="lesson-choices" id="judge-choices">
+      <button type="button" data-case="both" aria-pressed="true"><span data-ko="두 조건 변경">Both change</span></button>
+      <button type="button" data-case="a" aria-pressed="false"><span data-ko="채점자 A 고정">Judge A</span></button>
+      <button type="button" data-case="b" aria-pressed="false"><span data-ko="채점자 B 고정">Judge B</span></button>
+    </div>
+    <table>
+      <thead><tr><th scope="col"><span data-ko="채점자">Judge</span></th><th scope="col"><span data-ko="초안">Draft</span></th><th scope="col"><span data-ko="수정본">Revision</span></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A</th><td class="lesson-pick" id="score-ad">70</td><td id="score-ar">72</td></tr>
+        <tr><th scope="row">B</th><td id="score-bd">78</td><td class="lesson-pick" id="score-br">80</td></tr>
+      </tbody>
+    </table>
+    <div class="lesson-reading" aria-live="polite"><span class="lesson-value" id="judge-change">+10</span><span id="judge-eq">80 − 70</span></div>
+  </div>
+</section>
+<section class="sheet lesson" id="hci">
+  <div>
+    <p class="kicker">30300 &nbsp;·&nbsp; <span data-ko="인간과 컴퓨터의 상호작용">Human–Computer Interaction</span></p>
+    <h2><span data-ko="걸으면서도 잘 인식할까요?">Does a gesture still work while walking?</span></h2>
+    <p><span data-ko="두 상황에서 각각 손동작을 20번 시도한 뒤, 손동작을 하지 않고 10분을 보냈다고 가정해요. 앉아 있을 때와 걸을 때 인식률과 오작동 빈도를 비교해 보세요.">Imagine trying a gesture 20 times, then spending 10 minutes without making it. Compare how often the detector recognizes a gesture and how often it interrupts you while seated or walking.</span></p>
+    <p class="lesson-key"><span data-ko="인식률은 시도 횟수로, 오작동 빈도는 동작을 하지 않은 시간으로 나눠요. 이 예시에서 인식률은 5%p 떨어지고 분당 오작동은 5배가 됩니다.">Divide successful detections by attempts and false activations by idle minutes. In this example, detection falls by five percentage points while interruptions become five times as frequent.</span></p>
+  </div>
+  <div class="lesson-demo">
+    <div class="lesson-choices" id="gesture-choices">
+      <button type="button" data-case="seated" aria-pressed="true"><span data-ko="앉아 있을 때">Seated</span></button>
+      <button type="button" data-case="walking" aria-pressed="false"><span data-ko="걸을 때">Walking</span></button>
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+      <div class="lesson-stat"><span data-ko="시도한 동작 인식률">Gestures detected</span><span id="gesture-count">19 / 20</span></div>
+      <div class="lesson-reading"><span class="lesson-value" id="gesture-rate">95%</span></div>
+      <div class="lesson-stat"><span data-ko="동작이 없을 때 오작동">False activations</span><span id="gesture-errors">1 / 10 min</span></div>
+      <div class="lesson-reading"><span class="lesson-value" id="gesture-frequency">0.1</span><span data-ko="회 / 분">per minute</span></div>
+    </div>
+  </div>
+</section>
+
+  </main>
+  <footer class="shell footer"><span>© 2026 Elina Lee</span>
+  <div class="links"><a href="mailto:elianalee@uchicago.edu">elianalee@uchicago.edu</a>
+<a href="#top" data-ko="맨 위로">Back to top</a></div>
+  </footer>
+</body>
+</html>
