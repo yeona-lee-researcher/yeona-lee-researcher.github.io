@@ -18,6 +18,8 @@
   <link rel="preload" as="image" href="/assets/img/elina-yeon-lee.png">
   <link rel="stylesheet" href="/assets/archive.css?v=20261223-library">
   <script src="/assets/archive.js?v=20261223-library" defer></script>
+  <link rel="stylesheet" href="/assets/agent-garden.css?v=1">
+  <script defer src="/assets/agent-garden.js?v=1"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main" data-ko="본문으로 이동">Skip to content</a>
@@ -183,7 +185,8 @@
   <div class="answer">
     <p data-ko="딥러닝 시스템 수업에서 여섯 AI 에이전트로 구성된 팀이 최종 의사결정자에게 추론을 전달하는 과정을 추적했습니다. 틀린 주장의 영향은 키우지 않으면서 유용한 소수 의견을 요약에 남길 방법을 연구하고 있습니다.">In a Deep Learning Systems project, I tracked how six-member teams of AI agents shared their reasoning with a council. I’m exploring whether a summary can keep a useful dissenting argument without giving more space to an incorrect one.</p>
     <p class="tools">Multi-agent systems · Evaluation</p>
-    <div class="links"><a href="/course-notes/#deep-learning-systems" data-ko="채점 예시 실습">Try the scoring example</a></div>
+    <div class="links"><a href="/course-notes/#deep-learning-systems" data-ko="채점 예시 실습">Try the scoring example</a>
+<a href="/projects/#multi-agent-architecture" data-ko="협업 구조 실습">Explore the architecture</a></div>
   </div>
 </details>
 <details id="longitudinal">
@@ -212,7 +215,7 @@
 
 <section id="projects" class="sheet showcase">
   <div class="head"><h2 data-ko="주요 프로젝트">Selected Projects</h2><a href="/projects/" data-ko="프로젝트 상세 보기">All project details</a></div>
-  <div class="demo-picker" aria-label="Selected projects" data-ko-label="주요 프로젝트"><a href="#alpha-helix" id="choose-alpha-helix">Alpha-Helix</a><a href="#devbridge" id="choose-devbridge">DevBridge</a><a href="#festory" id="choose-festory">Festory</a><a href="#hci" id="choose-hci">HCI</a></div>
+  <div class="demo-picker" aria-label="Selected projects" data-ko-label="주요 프로젝트"><a href="#alpha-helix" id="choose-alpha-helix">Alpha-Helix</a><a href="#multi-agent-architecture" id="choose-multi-agent-architecture">Multi-Agent Architecture</a><a href="#devbridge" id="choose-devbridge">DevBridge</a><a href="#festory" id="choose-festory">Festory</a><a href="#hci" id="choose-hci">HCI</a></div>
   
 <article class="demo-panel" id="alpha-helix">
   <div class="demo-grid">
@@ -236,6 +239,23 @@
     </div>
   </div>
   
+</article>
+
+<article class="demo-panel" id="multi-agent-architecture">
+  <div class="demo-grid">
+    <div>
+     <div class="ag-widget"></div>
+     <noscript><span data-ko="여섯 명이 각자 초안을 씁니다. 둘씩 짝을 이룬 세 마을에서는 각자 동료 세 명의 글을 읽고 한 번 수정합니다. 진행자가 수정본을 종합합니다.">Six writers draft independently. In three pairs, each reviews three peers and revises once. A chair combines the revisions.</span></noscript>
+     <p class="ag-note"><span data-ko="설명용 연결 예시입니다. 횟수는 그림의 규칙으로 계산합니다.">Illustrative routing. Counts follow from the rules shown here.</span></p>
+    </div>
+    <div class="demo-description">
+      <p class="demo-kind">Agent Garden &nbsp; · &nbsp; Deep Learning Systems</p>
+      <h3 data-ko="한 명만 알아낸 사실이 최종 답까지 갈 수 있을까?">Can one agent’s insight survive the group?</h3>
+      <p data-ko="여섯 에이전트가 초안을 쓰고 한 명의 진행자가 답을 종합하는 시스템을 설계했습니다. 공유 방식 네 가지를 바꿔 보세요. 누가 누구의 초안을 읽는지, 그때 모델을 몇 번 호출하는지 따로 볼 수 있습니다.">I designed a system in which six agents draft answers and a chair combines them. Switch between four review rules to see who reads each draft and how many times the system calls a model.</p>
+      <p data-ko="동료의 글을 읽는 효과가 궁금하다면 혼자 수정하는 경우와 전체 공유를 비교해 보세요. 두 경우 모두 한 번씩 고칠 기회가 있습니다.">To isolate the value of peer input, compare private revision with all-peer review. Both give each writer one chance to revise.</p>
+      <div class="ag-actions"><a href="/projects/#multi-agent-architecture" data-ko="프로젝트 상세 보기 →">Project details →</a><a href="/course-notes/deep-learning-systems/study/#council" data-ko="구조를 손으로 계산하기 →">Work through the architecture →</a></div>
+    </div>
+  </div>
 </article>
 <article class="demo-panel" id="devbridge">
   <div class="demo-grid">
