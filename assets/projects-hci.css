@@ -1,0 +1,78 @@
+/* Keep these overrides local to the Projects page. */
+#projects .demo-picker {
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 0;
+}
+#projects .demo-picker a {
+  margin-bottom: 0;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+#projects .demo-picker a:hover,
+#projects .demo-picker a:focus-visible {
+  color: var(--blue);
+  background: #eaf2ff;
+  border-color: #c8d8ef;
+}
+#projects .demo-picker a[aria-selected="true"] {
+  color: var(--blue);
+  background: #e2edff;
+  border-color: #a9c1e6;
+  font-weight: 650;
+}
+#projects .demo-picker a:focus-visible {
+  outline: 2px solid #6286bd;
+  outline-offset: 2px;
+}
+
+/* Use the same media and copy columns as the other project demos. */
+#hci .hci-program {
+  padding: 30px 0 38px;
+  border-bottom: 1px solid var(--line);
+}
+#hci .program-body {
+  display: block;
+  min-width: 0;
+  margin: 0;
+}
+#hci .hci-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--blue);
+}
+#hci .hci-heading h3 {
+  font: 400 clamp(1.95rem, 2.85vw, 2.45rem)/1.1 var(--serif);
+  letter-spacing: -.032em;
+}
+#hci .hci-heading span {
+  font-size: .95rem;
+  font-weight: 630;
+}
+#hci .question {
+  display: block;
+  margin-top: 12px;
+  font-size: 1.1rem;
+  line-height: 1.35;
+  color: var(--blue);
+}
+#hci .program-body p { margin-top: 12px; }
+#hci .hci-example { min-width: 0; max-width: none; }
+#hci .hci-photo { padding: 0; overflow: hidden; }
+/* Preserve both halves of the wide Audio Pong screenshot. */
+#hci .hci-photo img { display: block; width: 100%; height: auto; }
+
+@media (max-width: 800px) {
+  #hci .hci-program { row-gap: 18px; padding: 26px 0 32px; }
+  #hci .hci-heading {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 12px;
+  }
+}

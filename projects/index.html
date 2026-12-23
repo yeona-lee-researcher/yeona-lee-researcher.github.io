@@ -20,6 +20,7 @@
   <script src="/assets/archive.js?v=20261223-library" defer></script>
   <link rel="stylesheet" href="/assets/agent-garden.css?v=1">
   <script defer src="/assets/agent-garden.js?v=1"></script>
+  <link rel="stylesheet" href="/assets/projects-hci.css?v=1">
 </head>
 <body id="top">
   <a class="skip" href="#main" data-ko="본문으로 이동">Skip to content</a>
@@ -177,95 +178,97 @@
     <h2 data-ko="인간과 컴퓨터의 상호작용">Human–Computer Interaction</h2>
     <a href="/course-notes/#hci" data-ko="HCI 수업 노트 →">HCI course notes →</a>
   </div>
-  
-  <details id="robust-gestures" class="hci-program">
-    <summary>
-      <span class="label"><b>Robust Phone Gestures</b><span data-ko="팀 연구">Team study</span></span>
+
+  <section id="robust-gestures" class="hci-program demo-grid">
+    <div class="hci-example hci-photo">
+      <img src="/assets/img/Robust-Phone-Gestures-screenshot.png" width="2056" height="1160" alt="The Gesture Robustness Study mobile web app on a phone">
+    </div>
+    <div class="program-body">
+      <div class="hci-heading">
+        <h3>Robust Phone Gestures</h3>
+        <span data-ko="모바일 웹 연구">Mobile web study</span>
+      </div>
       <span class="question" data-ko="휴대폰은 의도한 흔들기와 가방 속 진동을 구분할 수 있을까?">Can a phone tell a deliberate shake from a jolt in a bag?</span>
-    </summary>
-    <div class="program-body">
-      <div><p data-ko="휴대폰을 세 번 흔드는 동작과 비틀었다가 되돌리는 동작을 비교하는 모바일 웹 앱을 팀으로 만들었습니다. 앉거나 뛰면서 시도한 동작을 얼마나 잘 감지하는지, 주머니나 가방에서 얼마나 자주 오작동하는지 Python으로 분석했습니다.">Our team built a mobile web app to compare a triple shake with a twist and return. I used Python to analyze which gestures the phone caught while people sat or jumped, and how often a phone in a pocket or bag triggered by accident.</p><span class="tags"><span class="tag tech"><span>Mobile web</span></span>
-<span class="tag tech"><span>Motion sensors</span></span>
-<span class="tag tech"><span>Python</span></span></span><div class="links"><a href="/course-notes/#hci" data-ko="제스처 인식 노트 →">Gesture detection notes →</a></div></div>
-      <div class="hci-example">
-        <div class="signal-title"><b data-ko="동작 신호">Motion signals</b><span data-ko="예시">Illustration</span></div>
-        <svg viewBox="0 0 360 102" aria-hidden="true">
-        <path class="ruler" d="M10 51H350M60 8V93M180 8V93M300 8V93"/>
-        <path data-display="shake" class="trace" d="M10 51H31C38 51 38 15 46 15S55 87 64 87S72 51 82 51H148C156 51 156 15 164 15S173 87 182 87S190 51 200 51H266C274 51 274 15 282 15S291 87 300 87S308 51 318 51H350"/>
-        <path data-display="twist" hidden="" class="trace" d="M10 51H55C90 51 85 16 120 16S152 51 166 51H194C208 51 205 86 240 86S270 51 305 51H350"/>
-        </svg>
-        <div class="signal-picker" role="group" aria-label="Motion signals" data-ko-label="동작 신호"><button type="button" aria-pressed="true" data-signal="shake"><span data-ko="세 번 흔들기">Triple shake</span></button><button type="button" aria-pressed="false" data-signal="twist"><span data-ko="비틀고 되돌리기">Twist and return</span></button></div>
-        <div class="signal-reading"><span aria-live="polite"><span data-display="shake" data-ko="가속도 변화가 세 번 나타납니다.">Three bursts of acceleration</span><span data-display="twist" hidden data-ko="휴대폰이 돌아오면서 회전 방향이 바뀝니다.">Rotation reverses as the phone returns.</span></span></div>
+      <p data-ko="팀은 가속도 기반의 세 번 흔들기와 각운동을 이용한 비틀고 되돌리기를 비교하는 모바일 웹 연구를 만들었습니다. 파일럿에서는 실시간 센서 값을 확인하고, 앉은 상태와 점프 중의 제스처뿐 아니라 가방과 주머니 움직임에서의 의도치 않은 활성화도 살펴봤습니다. 조건별 데이터를 CSV로 내려받은 뒤 설문을 진행했습니다. 저는 휴대폰 모션 데이터를 수집하고 Python으로 통계 분석했습니다.">Our team built a mobile web study to compare an acceleration-based triple shake with a twist and return using angular motion. The pilot checked live sensor values and compared the gestures while seated and jumping, alongside bag and pocket movement conditions to test accidental activation. Each condition produced a downloadable CSV, followed by a questionnaire. I collected phone motion data and used Python for statistical analysis.</p>
+      <span class="tags">
+        <span class="tag tech">Mobile web</span>
+        <span class="tag tech">Motion sensors</span>
+        <span class="tag tech">Python</span>
+      </span>
+      <div class="links">
+        <a href="/course-notes/#hci" data-ko="제스처 인식 노트 →">Gesture detection notes →</a>
       </div>
     </div>
-  </details>
-  <details id="scuba-diving" class="hci-program">
-    <summary>
-      <span class="label"><b>Augmented Scuba Diving</b><span data-ko="팀 프로젝트">Team project</span></span>
+  </section>
+
+  <section id="scuba-diving" class="hci-program demo-grid">
+    <div class="hci-example hci-photo">
+      <img src="/assets/img/Augmented-Scuba-Diving-screenshot.png" width="2056" height="1160" alt="Screenshot of the Augmented Scuba Diving Unity program">
+    </div>
+    <div class="program-body">
+      <div class="hci-heading">
+        <h3>Augmented Scuba Diving</h3>
+        <span data-ko="Unity 프로그램">Unity program</span>
+      </div>
       <span class="question" data-ko="물속이 흐려지면 동료를 어떻게 찾을까?">How do you find a teammate when the water turns cloudy?</span>
-    </summary>
-    <div class="program-body">
-      <div><p data-ko="손목에서 산호초 지도와 무전기를 조작하는 Quest용 다이빙 도우미를 팀으로 개발했습니다. 지도와 손동작 조작을 개선하고 거북이, 상어, 보물찾기를 추가했습니다. 시야가 흐려질 때 손전등을 켜면 손이 가리키는 방향이 더 선명해집니다.">Our Quest diving assistant puts the reef map and radio on the diver’s wrist. I refined the map and hand controls, added turtles, sharks and a treasure hunt, and made the hand pointer easier to see when the flashlight is on.</p><span class="tags"><span class="tag tech"><span>Unity</span></span>
-<span class="tag tech"><span>C#</span></span>
-<span class="tag tech"><span>Meta Quest</span></span>
-<span class="tag tech"><span>Hand tracking</span></span></span><div class="links"><a href="https://github.com/yeona-lee-researcher/AugmentedScubaDiving" data-ko="GitHub에서 보기 ↗">View on GitHub ↗</a></div></div>
-      <div class="hci-example">
-        <div class="signal-title"><b data-ko="손목 지도">Wrist map</b><span data-ko="예시">Illustration</span></div>
-        <svg viewBox="0 0 360 102" aria-hidden="true">
-        <path d="M23 14H337M23 51H337M23 88H337M50 5V97M115 5V97M180 5V97M245 5V97M310 5V97" class="ruler"/>
-        <path d="M1 27Q66 5 88 48T187 93M9 48Q55 19 79 61T154 101M227 0Q213 21 235 41T352 78M252 0Q220 26 302 46L359 63" fill="none" stroke="#bdcde3" stroke-width="1.5"/>
-        <path data-display="crew" d="M170 77L62 29" class="route"/>
-        <path data-display="gold" hidden="" d="M170 77L290 32" class="route"/>
-        <circle cx="62" cy="29" r="7" fill="#1d73a3" stroke="white" stroke-width="2"/>
-        <path d="M290 21L300 32L290 43L280 32Z" fill="#c18720" stroke="white" stroke-width="2"/>
-        <path d="M170 65L179 85L170 81L161 85Z" fill="#214eaa" stroke="white" stroke-width="1.4"/>
-        </svg>
-        <div class="signal-picker" role="group" aria-label="Wrist map" data-ko-label="손목 지도"><button type="button" aria-pressed="true" data-signal="crew"><span data-ko="동료 찾기">Find a diver</span></button><button type="button" aria-pressed="false" data-signal="gold"><span data-ko="보물 찾기">Find treasure</span></button></div>
-        <div class="signal-reading"><span aria-live="polite"><span data-display="crew" data-ko="파란 점은 동료의 위치입니다.">The blue dot marks a crewmate.</span><span data-display="gold" hidden data-ko="금색 마름모는 보물의 위치입니다.">The gold diamond marks a treasure cache.</span></span></div>
+      <p data-ko="우리 팀은 손 추적만으로 사용하는 Quest 다이빙 도우미를 만들었습니다. Unity/C# 구조는 손 제스처와 버튼 선택, 지도와 대원 탐색, 시뮬레이션 통화를 분리합니다. 저는 지도와 손 조작을 다듬고 거북이, 상어와 보물찾기를 추가했습니다. 물이 흐려질 때 손전등을 켜면 포인터가 더 밝고 굵어지도록 했습니다. 손 추적이 끊기면 입력은 중립으로 돌아가며, 통화는 실제 네트워크가 아닌 녹음된 음성입니다.">Our team built a hands-only Quest diving assistant with a wrist map and radio. The Unity/C# structure separates hand gestures and button selection from map and crew navigation and simulated calls. I refined the map and hand controls, added turtles, sharks and a treasure hunt, and made the pointer brighter and thicker with the flashlight for muddy water. Lost hand tracking returns input to neutral; calls use recorded voices in the simulation rather than a live network.</p>
+      <span class="tags">
+        <span class="tag tech">Unity</span>
+        <span class="tag tech">C#</span>
+        <span class="tag tech">Meta Quest</span>
+        <span class="tag tech">Hand tracking</span>
+      </span>
+      <div class="links">
+        <a href="https://github.com/yeona-lee-researcher/AugmentedScubaDiving" data-ko="GitHub에서 보기 ↗">View on GitHub ↗</a>
+        <a href="https://youtu.be/bLmm0EXXwOc" data-ko="영상 보기">Watch video ↗</a>
       </div>
     </div>
-  </details>
-  <details id="audio-pong" class="hci-program">
-    <summary>
-      <span class="label"><b>Audio Pong</b><span data-ko="개인 프로젝트">Individual project</span></span>
+  </section>
+
+  <section id="audio-pong" class="hci-program demo-grid">
+    <div class="hci-example hci-photo">
+      <img src="/assets/img/Audio-Pong-screenshot.png" width="1628" height="460" alt="Audio Pong test with a blindfolded player">
+    </div>
+    <div class="program-body">
+      <div class="hci-heading">
+        <h3>Audio Pong</h3>
+        <span data-ko="개인 프로젝트">Individual project</span>
+      </div>
       <span class="question" data-ko="소리만 듣고 목소리로 패들을 움직일 수 있을까?">Can you play by ear and steer with your voice?</span>
-    </summary>
-    <div class="program-body">
-      <div><p data-ko="음성 명령으로 패들을 움직이는 Python 클라이언트를 만들었습니다. 음높이는 공이 패들보다 위에 있는지 아래에 있는지 알려 주고, 공이 가까워질수록 신호음 간격이 짧아집니다. 혼자 연습할 수 있는 컴퓨터 상대도 구현했습니다.">I built a Python client that lets players steer a paddle with voice commands. Pitch tells them whether the ball is above or below the paddle. The beeps come faster as the ball approaches. I also built a computer opponent for practice.</p><span class="tags"><span class="tag tech"><span>Python</span></span>
-<span class="tag tech"><span>OSC</span></span>
-<span class="tag tech"><span>Voice control</span></span>
-<span class="tag tech"><span>Audio feedback</span></span></span></div>
-      <div class="hci-example">
-        <div class="signal-title"><b data-ko="음높이 신호">Pitch cues</b><span data-ko="예시">Illustration</span></div>
-        <svg viewBox="0 0 360 102" aria-hidden="true">
-         <path d="M10 6H350V96H10ZM180 6V96M10 51H350" class="ruler"/>
-         <rect x="28" y="33" width="7" height="36" rx="3.5" fill="#1a3870"/>
-         <g data-display="above"><circle cx="123" cy="21" r="7"/><path class="route" d="M134 21H292"/></g>
-         <g data-display="center" hidden=""><circle cx="123" cy="51" r="7"/><path class="route" d="M134 51H292"/></g>
-         <g data-display="below" hidden=""><circle cx="123" cy="81" r="7"/><path class="route" d="M134 81H292"/></g>
-        </svg>
-        <div class="signal-picker" role="group" aria-label="Pitch cues" data-ko-label="음높이 신호"><button type="button" aria-pressed="true" data-signal="above"><span data-ko="위">Above</span></button><button type="button" aria-pressed="false" data-signal="center"><span data-ko="중앙">Level</span></button><button type="button" aria-pressed="false" data-signal="below"><span data-ko="아래">Below</span></button></div>
-        <div class="signal-reading"><span aria-live="polite"><span data-display="above" data-ko="높은음 · 위로 이동">High tone · Move up</span><span data-display="center" hidden data-ko="중간음 · 위치 유지">Middle tone · Hold steady</span><span data-display="below" hidden data-ko="낮은음 · 아래로 이동">Low tone · Move down</span></span><button type="button" class="play-tone"><span data-ko="신호음 듣기">Play cue</span></button></div>
+      <p data-ko="수업에서 제공된 Python OSC 클라이언트를 수정해 음성으로 위아래와 작은 단위 이동을 제어하고, 연습용 자동 상대를 별도로 구현했습니다. 다가오는 공이 패들보다 위, 아래 또는 같은 높이에 있는지 위치 음으로 알려 주고, 서로 다른 효과음과 음성으로 게임 상황, 점수와 레벨을 전달합니다. 의도치 않은 이동을 줄이기 위해 반복된 인식을 정규화하고 관련 없는 구절은 무시했습니다. 이동 잠금과 사운드 큐로 제어와 피드백이 서로 막히지 않도록 했으며, 수업에서 제공된 호스트는 수정하지 않았습니다.">I adapted a course-provided Python OSC client so a human player can steer with spoken up/down and small-step commands, and built a separate automatic opponent for practice. Positional audio indicates whether the approaching ball is above, below or aligned with the paddle; distinct tones and spoken score and level report game events. To reduce unintended movement, the client normalizes repeated recognition and rejects unrelated phrases. A movement lock and sound queue keep control and feedback responsive; the course host remains unmodified.</p>
+      <span class="tags">
+        <span class="tag tech">Python</span>
+        <span class="tag tech">OSC</span>
+        <span class="tag tech">Voice control</span>
+        <span class="tag tech">Audio feedback</span>
+      </span>
+      <div class="links">
+        <a href="https://youtu.be/YazaTEPrTpA" target="_blank" rel="noopener noreferrer" data-ko="영상 보기">Watch video ↗</a>
       </div>
     </div>
-  </details>
-  <details id="vibrosort" class="hci-program">
-    <summary>
-      <span class="label"><b>VibroSort</b><span data-ko="추가 프로젝트">Optional project</span></span>
+  </section>
+
+  <section id="vibrosort" class="hci-program demo-grid">
+    <div class="hci-example">
+      <div class="signal-title"><b data-ko="진동 패턴">Vibration patterns</b><span data-ko="예시">Illustration</span></div>
+      <svg viewBox="0 0 360 102" aria-hidden="true"><path class="ruler" d="M10 51H350"/><g data-display="1" ><path class="trace" d="M163 51h3l4 -12l5 32l5 -53l5 66l5 -43l4 10h3"/></g><g data-display="2" hidden=""><path class="trace" d="M134 51h3l4 -12l5 32l5 -53l5 66l5 -43l4 10h3"/><path class="trace" d="M192 51h3l4 -12l5 32l5 -53l5 66l5 -43l4 10h3"/></g><g data-display="3" hidden=""><path class="trace" d="M105 51h3l4 -12l5 32l5 -53l5 66l5 -43l4 10h3"/><path class="trace" d="M163 51h3l4 -12l5 32l5 -53l5 66l5 -43l4 10h3"/><path class="trace" d="M221 51h3l4 -12l5 32l5 -53l5 66l5 -43l4 10h3"/></g><g data-display="4" hidden=""><path class="trace" d="M76 51h3l4 -12l5 32l5 -53l5 66l5 -43l4 10h3"/><path class="trace" d="M134 51h3l4 -12l5 32l5 -53l5 66l5 -43l4 10h3"/><path class="trace" d="M192 51h3l4 -12l5 32l5 -53l5 66l5 -43l4 10h3"/><path class="trace" d="M250 51h3l4 -12l5 32l5 -53l5 66l5 -43l4 10h3"/></g><g data-display="5" hidden=""><path class="trace" d="M47 51h3l4 -12l5 32l5 -53l5 66l5 -43l4 10h3"/><path class="trace" d="M105 51h3l4 -12l5 32l5 -53l5 66l5 -43l4 10h3"/><path class="trace" d="M163 51h3l4 -12l5 32l5 -53l5 66l5 -43l4 10h3"/><path class="trace" d="M221 51h3l4 -12l5 32l5 -53l5 66l5 -43l4 10h3"/><path class="trace" d="M279 51h3l4 -12l5 32l5 -53l5 66l5 -43l4 10h3"/></g></svg>
+      <div class="signal-picker" role="group" aria-label="Vibration patterns" data-ko-label="진동 패턴"><button type="button" aria-pressed="true" data-signal="1"><span data-ko="1">1</span></button><button type="button" aria-pressed="false" data-signal="2"><span data-ko="2">2</span></button><button type="button" aria-pressed="false" data-signal="3"><span data-ko="3">3</span></button><button type="button" aria-pressed="false" data-signal="4"><span data-ko="4">4</span></button><button type="button" aria-pressed="false" data-signal="5"><span data-ko="5">5</span></button></div>
+      <div class="signal-reading"><span aria-live="polite"><span data-display="1" data-ko="진동 1회 · 1번 통">1 pulse · Bin 1</span><span data-display="2" hidden data-ko="진동 2회 · 2번 통">2 pulses · Bin 2</span><span data-display="3" hidden data-ko="진동 3회 · 3번 통">3 pulses · Bin 3</span><span data-display="4" hidden data-ko="진동 4회 · 4번 통">4 pulses · Bin 4</span><span data-display="5" hidden data-ko="진동 5회 · 5번 통">5 pulses · Bin 5</span></span></div>
+    </div>
+    <div class="program-body">
+      <div class="hci-heading">
+        <h3>VibroSort</h3>
+        <span data-ko="추가 프로젝트">Optional project</span>
+      </div>
       <span class="question" data-ko="빛이 없어도 촉감으로 물건을 분류할 수 있을까?">Can you sort objects by touch in the dark?</span>
-    </summary>
-    <div class="program-body">
-      <div><p data-ko="물체 열두 개를 다섯 개의 통에 분류하는 Unity 프로그램을 구현했습니다. 물체와 짝이 맞는 통에서는 같은 횟수의 진동이 울립니다. 먼저 눈으로 보며 연습하고, 불을 끈 뒤에는 촉감으로 분류합니다.">I programmed a Unity task in which players sort twelve objects into five bins. Each object and its matching bin give the same number of vibration pulses. Players practice with the lights on, then rely on touch in the dark.</p><span class="tags"><span class="tag tech"><span>Unity</span></span>
-<span class="tag tech"><span>C#</span></span>
-<span class="tag tech"><span>Haptics</span></span></span></div>
-      <div class="hci-example">
-        <div class="signal-title"><b data-ko="진동 패턴">Vibration patterns</b><span data-ko="예시">Illustration</span></div>
-        <svg viewBox="0 0 360 102" aria-hidden="true"><path class="ruler" d="M10 51H350"/><g data-display="1" ><path class="trace" d="M163 51h3l4 -12l5 32l5 -53l5 66l5 -43l4 10h3"/></g><g data-display="2" hidden=""><path class="trace" d="M134 51h3l4 -12l5 32l5 -53l5 66l5 -43l4 10h3"/><path class="trace" d="M192 51h3l4 -12l5 32l5 -53l5 66l5 -43l4 10h3"/></g><g data-display="3" hidden=""><path class="trace" d="M105 51h3l4 -12l5 32l5 -53l5 66l5 -43l4 10h3"/><path class="trace" d="M163 51h3l4 -12l5 32l5 -53l5 66l5 -43l4 10h3"/><path class="trace" d="M221 51h3l4 -12l5 32l5 -53l5 66l5 -43l4 10h3"/></g><g data-display="4" hidden=""><path class="trace" d="M76 51h3l4 -12l5 32l5 -53l5 66l5 -43l4 10h3"/><path class="trace" d="M134 51h3l4 -12l5 32l5 -53l5 66l5 -43l4 10h3"/><path class="trace" d="M192 51h3l4 -12l5 32l5 -53l5 66l5 -43l4 10h3"/><path class="trace" d="M250 51h3l4 -12l5 32l5 -53l5 66l5 -43l4 10h3"/></g><g data-display="5" hidden=""><path class="trace" d="M47 51h3l4 -12l5 32l5 -53l5 66l5 -43l4 10h3"/><path class="trace" d="M105 51h3l4 -12l5 32l5 -53l5 66l5 -43l4 10h3"/><path class="trace" d="M163 51h3l4 -12l5 32l5 -53l5 66l5 -43l4 10h3"/><path class="trace" d="M221 51h3l4 -12l5 32l5 -53l5 66l5 -43l4 10h3"/><path class="trace" d="M279 51h3l4 -12l5 32l5 -53l5 66l5 -43l4 10h3"/></g></svg>
-        <div class="signal-picker" role="group" aria-label="Vibration patterns" data-ko-label="진동 패턴"><button type="button" aria-pressed="true" data-signal="1"><span data-ko="1">1</span></button><button type="button" aria-pressed="false" data-signal="2"><span data-ko="2">2</span></button><button type="button" aria-pressed="false" data-signal="3"><span data-ko="3">3</span></button><button type="button" aria-pressed="false" data-signal="4"><span data-ko="4">4</span></button><button type="button" aria-pressed="false" data-signal="5"><span data-ko="5">5</span></button></div>
-        <div class="signal-reading"><span aria-live="polite"><span data-display="1" data-ko="진동 1회 · 1번 통">1 pulse · Bin 1</span><span data-display="2" hidden data-ko="진동 2회 · 2번 통">2 pulses · Bin 2</span><span data-display="3" hidden data-ko="진동 3회 · 3번 통">3 pulses · Bin 3</span><span data-display="4" hidden data-ko="진동 4회 · 4번 통">4 pulses · Bin 4</span><span data-display="5" hidden data-ko="진동 5회 · 5번 통">5 pulses · Bin 5</span></span></div>
-      </div>
+      <p data-ko="Unity 수업용 기본 프로젝트를 바탕으로 물체와 분류함의 범주를 1~5회의 진동 패턴에 연결했습니다. 진동은 정답 여부가 아니라 범주를 알려줍니다. 다섯 범주가 모두 포함된 12개 물체를 생성하고, 손의 접촉 대상이 바뀔 때 진동이 시작되고 멈추도록 처리했습니다. 분류함 검사와 점수판은 물체와 시간을 추적하고 새 라운드를 초기화합니다. 밝은 Explainer에서 패턴을 익힌 뒤, 어두운 Trials에서 촉각으로 분류합니다.">Building on a Unity course skeleton, I connected each object's and bin's category to a one-to-five-pulse haptic pattern. The vibration signals category, not correctness. I generated 12 objects with every category represented and handled haptic start and stop as hand contact changed. A bin checker and scoreboard track objects and time and reset each round. The visible Explainer teaches the patterns; the dark Trials ask players to sort by touch.</p>
+      <span class="tags">
+        <span class="tag tech">Unity</span>
+        <span class="tag tech">C#</span>
+        <span class="tag tech">Haptics</span>
+      </span>
     </div>
-  </details>
+  </section>
 </article>
 </section>
   </main>
