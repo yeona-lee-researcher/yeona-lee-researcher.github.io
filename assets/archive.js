@@ -9,7 +9,11 @@
     const ko = lang === 'ko';
     document.documentElement.lang = lang;
     for (const node of labels) node.textContent = ko ? node.dataset.ko : original.get(node);
-    for (const node of alternatives) node.setAttribute('aria-label',ko ? node.dataset.koLabel : defaults.get(node));
+    for (const node of alternatives) {
+      const label = ko ? node.dataset.koLabel : defaults.get(node);
+      node.setAttribute('aria-label',label);
+      if(node.hasAttribute('title')) node.title=label;
+    }
     button.textContent = ko ? 'English' : '한국어';
     button.lang = ko ? 'en' : 'ko';
     window.dispatchEvent(new Event('languagechange'));
@@ -46,32 +50,72 @@
       }
     });
   }
+  const picker = document.querySelector('.demo-picker');
+  const tabs = picker ? [...picker.querySelectorAll('a')] : [];
+  const panels = tabs.map(tab=>document.getElementById(tab.hash.slice(1)));
+  function showVideo(index) {
+    tabs.forEach((tab,i)=>{
+      const selected=i===index;
+      tab.tabIndex=selected ? 0 : -1;
+      tab.setAttribute('aria-selected',String(selected));
+      panels[i].hidden=!selected;
+      const player=panels[i].querySelector('.player');
+      const frame=player.querySelector('iframe');
+      // Unmount the old player so it can't keep playing under a different title.
+      if(!selected) frame?.remove();
+      else if(!frame) player.append(player.querySelector('template').content.cloneNode(true));
+    });
+  }
+  function choose(index){
+    showVideo(index);
+    history.replaceState(null,'',tabs[index].hash);
+  }
+  if(picker){
+    picker.setAttribute('role','tablist');
+    tabs.forEach((tab,i)=>{
+      tab.setAttribute('role','tab');
+      tab.setAttribute('aria-controls',panels[i].id);
+      panels[i].setAttribute('role','tabpanel');
+      panels[i].setAttribute('aria-labelledby',tab.id);
+      tab.addEventListener('click',e=>{
+        if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
+        e.preventDefault();
+        choose(i);
+      });
+      tab.addEventListener('keydown',e=>{
+        const n=tabs.length;
+        const dest={ArrowLeft:(i+n-1)%n,ArrowRight:(i+1)%n,Home:0,End:n-1,' ':i}[e.key];
+        if(dest==null)return;
+        e.preventDefault();
+        tabs[dest].focus();
+        choose(dest);
+      });
+    });
+  }
   function followLink(){
-    const hash = location.hash.slice(1);
-    const legacy = /^(?:tab|panel)-(alpha|devbridge|festory)$/.exec(hash);
-    const id = legacy ? (legacy[1] === 'alpha' ? 'alpha-helix' : legacy[1]) : hash;
-    const target = document.getElementById(id);
-    if(document.querySelector('.hero')){
-      const link=document.querySelector('.nav a[href="/#work"]');
-      if(id==='work') link.setAttribute('aria-current','location');
-      else link.removeAttribute('aria-current');
+    const hash=location.hash.slice(1);
+    const legacy=/^(?:tab|panel)-(alpha|devbridge|festory)$/.exec(hash);
+    const id=legacy ? (legacy[1]==='alpha'?'alpha-helix':legacy[1]) : hash;
+    const target=document.getElementById(id);
+    if(location.pathname==='/projects/' && ['work','teaching','dram-optimization','data-platform','causal-ml','robust-rl'].includes(id)){
+      location.replace('/work/#'+id);
+      return;
     }
-    if(target?.tagName === 'DETAILS'){
+    if(picker){
+      const i=panels.indexOf(target);
+      if(i!==-1 || !picker.querySelector('[aria-selected=true]'))showVideo(Math.max(i,0));
+      if(i!==-1){
+        const start=document.querySelector('.hero') ? document.getElementById('projects') : document.body;
+        requestAnimationFrame(()=>start.scrollIntoView({block:'start',behavior:'instant'}));
+      }
+    }
+    if(target?.tagName==='DETAILS'){
       target.open=true;
       requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'instant'}));
     }
   }
   followLink();
   window.addEventListener('hashchange',followLink);
-  document.querySelectorAll('details.inside').forEach(box=>box.addEventListener('toggle',()=>{
-    if(!box.open||box.querySelector('iframe'))return;
-    const frame=document.createElement('iframe');
-    frame.title=box.dataset.title;
-    frame.src=box.dataset.demo;
-    frame.allowFullscreen=true;
-    frame.referrerPolicy='no-referrer';
-    box.append(frame);
-  }));
 })();
 
 ;(() => {
