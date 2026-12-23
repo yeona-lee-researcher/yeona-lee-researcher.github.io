@@ -1,4 +1,25 @@
 (() => {
+  const signature = document.querySelector('.signature');
+  if (signature) {
+    const ink = signature.querySelector('image');
+    const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+    const finish = () => {
+      ink.removeAttribute('mask');
+      signature.classList.remove('writing');
+    };
+    const replay = () => {
+      if (!motion.matches || signature.classList.contains('writing')) return;
+      ink.setAttribute('mask','url(#ink-trail)');
+      signature.classList.add('writing');
+    };
+    signature.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch') replay()});
+    signature.addEventListener('focus',()=>{if(signature.matches(':focus-visible')) replay()});
+    signature.addEventListener('animationend',e=>{
+      if(e.animationName==='write-ink' && e.target.matches('.pen-path:last-child')) finish();
+    });
+    motion.addEventListener?.('change',finish);
+    window.addEventListener('pagehide',finish);
+  }
   const key = 'elina-lee-language';
   const button = document.getElementById('lang');
   const labels = document.querySelectorAll('[data-ko]');
